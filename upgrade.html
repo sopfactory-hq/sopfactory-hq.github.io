@@ -1,198 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unlock Your Custom Clean PDF or Full SOP Ecosystem | SOP Factory</title>
-  <meta name="robots" content="noindex, follow" />
-  <style>
-    :root {
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --text-main: #0F172A;
-      --text-muted: #475569;
-      --border: #E2E8F0;
-      --accent: #0284C7;
-      --accent-hover: #0369A1;
-      --success: #15803D;
-      --success-hover: #166534;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-    }
-    .topbar-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .container {
-      max-width: 920px;
-      margin: 36px auto 64px;
-      padding: 0 20px;
-    }
-    .banner {
-      background: #F0FDF4;
-      border: 1px solid #BBF7D0;
-      color: #14532D;
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 28px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.92rem;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-    }
-    .card.featured {
-      border-color: #38BDF8;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
-    }
-    .tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      width: fit-content;
-    }
-    .price {
-      font-size: 2rem;
-      font-weight: 800;
-      margin: 10px 0 6px;
-      letter-spacing: -0.02em;
-    }
-    ul {
-      list-style: none;
-      margin: 16px 0 24px;
-      display: grid;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-    li strong { color: var(--text-main); }
-    .btn {
-      display: block;
-      text-align: center;
-      padding: 14px 20px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      color: #FFFFFF;
-      transition: background 0.15s ease;
-    }
-    .btn-green { background: var(--success); }
-    .btn-green:hover { background: var(--success-hover); }
-    .btn-blue { background: var(--accent); }
-    .btn-blue:hover { background: var(--accent-hover); }
-    footer {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 22px 20px;
-      margin-top: 48px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your SOP Blueprint is Ready! | SOP Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFC;--card:#FFFFFF;--text:#0F172A;--muted:#64748B;--line:#E2E8F0;--primary:#0284C7;--primary-d:#0369A1;--green:#15803D;--tint:#E0F2FE;--gtint:#DCFCE7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.brand svg{width:32px;height:32px}
+.top-right{display:flex;align-items:center;gap:10px}
+.top-right select{font:inherit;font-size:13px;font-weight:600;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.top-right select:focus,.amt:focus-visible,.cta:focus-visible,input:focus{outline:2px solid var(--primary);outline-offset:2px}
+.help{font-size:13px;font-weight:600;color:var(--primary);background:var(--tint);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.help:hover{background:#BAE6FD}
+main{max-width:1000px;margin:0 auto;padding:40px 20px 24px}
+.hero{text-align:center;margin-bottom:32px}
+.check{width:64px;height:64px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 8px 20px rgba(21,128,61,.25)}
+.check svg{width:34px;height:34px}
+.hero h1{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}
+.hero h1 span{color:var(--primary)}
+.hero p{max-width:600px;margin:0 auto;color:var(--muted);font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(15,23,42,.06);display:grid;grid-template-columns:300px 1fr;overflow:hidden}
+.left{background:linear-gradient(160deg,var(--tint),#F0F9FF);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:36px 24px;text-align:center}
+.badge-circle{width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(2,132,199,.18);border:4px solid #fff}
+.badge-circle svg{width:84px;height:84px}
+.left em{font-style:italic;font-weight:600;color:var(--primary-d);font-size:15px}
+.right{padding:36px}
+.pill{display:inline-block;background:var(--gtint);color:var(--green);font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:14px;letter-spacing:.02em}
+.right h2{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
+.right p.copy{color:var(--muted);font-size:15px;margin-bottom:22px}
+.amts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.amt{position:relative;font:inherit;font-weight:700;font-size:16px;color:var(--text);background:#fff;border:2px solid var(--line);border-radius:12px;padding:16px 6px;cursor:pointer;transition:.15s}
+.amt:hover{border-color:var(--primary)}
+.amt.sel{border-color:var(--primary);background:var(--tint);color:var(--primary-d)}
+.amt .rec{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.custom{display:none;margin-bottom:16px;align-items:center;gap:10px}
+.custom.show{display:flex}
+.custom span{font-weight:700;color:var(--primary-d);min-width:32px}
+.custom input{flex:1;font:inherit;font-size:16px;font-weight:600;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--text)}
+.cta{display:block;width:100%;text-align:center;background:var(--primary);color:#fff;font-weight:700;font-size:17px;padding:16px 20px;border-radius:12px;box-shadow:0 6px 16px rgba(2,132,199,.3);transition:.15s}
+.cta:hover{background:var(--primary-d);transform:translateY(-1px)}
+.note{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.trust b{display:block;font-size:16px;margin-bottom:4px}
+.trust b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px}
+.trust small{color:var(--muted);font-size:13px}
+.exit{margin-top:24px;text-align:center;background:#fff;border:1px dashed #CBD5E1;border-radius:16px;padding:22px}
+.exit p{font-weight:600;margin-bottom:6px}
+.exit a{color:var(--primary);font-weight:700}
+.exit a:hover{text-decoration:underline}
+footer{max-width:1000px;margin:0 auto;padding:24px 20px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)}
+footer a:hover{color:var(--primary)}
+@media(max-width:760px){.card{grid-template-columns:1fr}.right{padding:24px}.amts{grid-template-columns:repeat(2,1fr)}.amt:last-child{grid-column:span 2}.trust{grid-template-columns:1fr}.brand span{display:none}footer{flex-direction:column;text-align:center}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" style="font-weight:800; font-size:1.1rem; color:#0F172A; text-decoration:none; display:flex; align-items:center; gap:8px;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <polyline points="9 12 11 14 15 10"/>
-        </svg>
-        <span>SOP Factory</span>
-      </a>
-      <a href="index.html" style="font-size:0.86rem; font-weight:700; color:#0284C7; text-decoration:none;">&larr; Back to SOP Generator</a>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="banner">
-      <span style="font-size:1.3rem;">&#10003;</span>
-      <div>
-        <strong>Your Protected Watermarked PDF is Ready!</strong> Want a clean, un-watermarked copy for your audit binder—or the complete editable Word, FMEA Excel &amp; Training Slide workspace built automatically from your SOP? Choose an option below:
-      </div>
-    </div>
-
-    <div style="text-align:center; margin-bottom:28px;">
-      <h1 style="font-size:1.85rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:8px;">Upgrade Your Generated SOP Blueprint</h1>
-      <p style="color:var(--text-muted); font-size:0.98rem;">Instant automated email delivery built directly from your generated SOP.</p>
-    </div>
-
-    <div class="grid-2">
-      <!-- TIER 1: VOLUNTARY GIFT CLEAN PDF -->
-      <div class="card">
-        <div>
-          <span class="tag" style="background:#DCFCE7; color:#15803D;">Voluntary Gift &bull; Name Your Price</span>
-          <h2 style="font-size:1.25rem; font-weight:800;">Clean Un-Watermarked A4 PDF</h2>
-          <div class="price">$0+ <span style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Pay What You Want</span></div>
-          <p style="font-size:0.88rem; color:var(--text-muted);">Support SOP Factory with any voluntary contribution you feel is fair and receive your clean PDF as our thank-you gift.</p>
-          <ul>
-            <li>&#10003; <strong>Zero Background Watermark</strong> or anti-OCR wave lines</li>
-            <li>&#10003; <strong>Crisp Vector A4 Layout</strong> ready for audit binders</li>
-            <li>&#10003; <strong>Official SOP Factory Footer</strong> included on every page</li>
-            <li>&#10003; <strong>Instant Email Delivery</strong> right after checkout</li>
-          </ul>
-        </div>
-        <a href="https://payhip.com/b/qCtl9" target="_blank" rel="noopener" class="btn btn-green">Contribute &amp; Claim Clean PDF &rarr;</a>
-      </div>
-
-      <!-- TIER 2: FULL CUSTOM 5-FILE ECOSYSTEM -->
-      <div class="card featured">
-        <div>
-          <span class="tag" style="background:#E0F2FE; color:#0369A1;">Complete Rollout Suite &bull; Best Value</span>
-          <h2 style="font-size:1.25rem; font-weight:800;">Full Custom SOP Execution Ecosystem</h2>
-          <div class="price">$9.50 <span style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">One-Time (~&#8377;800 INR)</span></div>
-          <p style="font-size:0.88rem; color:var(--text-muted);">Everything your team needs to customize, calculate risks, train staff, and pass internal or external audits.</p>
-          <ul>
-            <li>&#10003; <strong>Editable Master SOP Manual</strong> (Google Doc / Word .docx)</li>
-            <li>&#10003; <strong>Auto-Calculating FMEA Risk Register</strong> (Live RPN formulas)</li>
-            <li>&#10003; <strong>Shift Verification Checklist Sheet</strong> (Excel / Google Sheet)</li>
-            <li>&#10003; <strong>Staff Training &amp; Rollout Slide Deck</strong> (Google Slides / PPT)</li>
-            <li>&#10003; <strong>Clean Un-Watermarked A4 PDF</strong> included</li>
-          </ul>
-        </div>
-        <a href="https://payhip.com/b/AGY70" target="_blank" rel="noopener" class="btn btn-blue">Unlock Full Ecosystem ($9.50) &rarr;</a>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <div style="max-width:920px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-      <div style="display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.92rem; color:#0F172A;">
-        <span>Prepared by SOP Factory</span>
-      </div>
-      <a href="https://sopfactory-hq.github.io" style="font-size:0.88rem; font-weight:700; color:#0284C7; text-decoration:none;">https://sopfactory-hq.github.io &rarr;</a>
-    </div>
-  </footer>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html" aria-label="SOP Factory home">
+<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,4 42,14 24,24 6,14" fill="#38BDF8"/><polygon points="6,14 24,24 24,44 6,34" fill="#0284C7"/><polygon points="42,14 24,24 24,44 42,34" fill="#0369A1"/><polygon points="24,24 24,44 6,34 6,14" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/></svg>
+<span>SOP Factory</span></a>
+<div class="top-right">
+<select class="js-cur" aria-label="Region and currency">
+<option>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>AED</option><option>AUD</option><option>CAD</option><option>SGD</option><option>JPY</option>
+</select>
+<a class="help" href="index.html#faqSection">Need Help?</a>
+</div></div></header>
+<main>
+<section class="hero">
+<div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1>Your SOP Blueprint is <span>Ready!</span></h1>
+<p>Thank you for using SOP Factory. If you found it helpful, consider supporting us to keep improving and helping more people.</p>
+</section>
+<section class="card">
+<div class="left">
+<div class="badge-circle"><svg viewBox="0 0 64 64" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 30c-5-4-9-7-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 4-4 7-9 11z" fill="#15803D" stroke="#15803D"/><path d="M4 42h9l9 5h14c3 0 4 4 1 5l-10 1"/><path d="M36 52l17-9c3-1.5 5 1 3 3L40 58H22l-9-3H4"/></svg></div>
+<em>"A small support makes a big difference!"</em>
+</div>
+<div class="right">
+<span class="pill">Voluntary Contribution • Name Your Price</span>
+<h2>A little support goes a long way.</h2>
+<p class="copy">Contributing any amount helps keep SOP Factory free for everyone, and we will deliver your Clean Un-Watermarked A4 PDF (with official SOP Factory footer) straight to your email.</p>
+<div class="amts js-amts"></div>
+<div class="custom js-custom"><span class="js-sym">$</span><input class="js-input" type="number" min="1" step="1" placeholder="Enter your amount"></div>
+<a class="cta js-cta" href="https://payhip.com/b/qCtl9" target="_blank" rel="noopener">Contribute $2 &amp; Get My Clean PDF →</a>
+<p class="note">Secure checkout via Payhip. Your clean PDF is delivered by email.</p>
+</div>
+</section>
+<section class="trust">
+<div><b>Keep it Free</b><small>Your support keeps SOP Factory accessible to all.</small></div>
+<div><b>Build Better</b><small>Funds new templates, features and improvements.</small></div>
+<div><b>Help Others</b><small>Lets us help more people create great SOPs.</small></div>
+</section>
+<section class="exit"><p>Not ready to contribute? No problem.</p><a href="index.html">Continue with Watermarked PDF — Free →</a></section>
+</main>
+<footer><span>Prepared by SOP Factory</span><a href="https://sopfactory-hq.github.io/">https://sopfactory-hq.github.io/</a></footer>
+<script>
+var CUR={
+USD:{s:"$",t:[2,5,10,20],l:"en-US"},INR:{s:"₹",t:[150,399,799,1499],l:"en-IN"},EUR:{s:"€",t:[2,5,10,20],l:"de-DE"},
+GBP:{s:"£",t:[2,4,8,16],l:"en-GB"},AED:{s:"AED ",t:[10,20,40,80],l:"en-AE"},AUD:{s:"A$",t:[3,8,15,30],l:"en-AU"},
+CAD:{s:"C$",t:[3,7,14,28],l:"en-CA"},SGD:{s:"S$",t:[3,7,14,27],l:"en-SG"},JPY:{s:"¥",t:[300,750,1500,3000],l:"ja-JP"}
+};
+var $=function(s){return document.querySelector(s);};
+var sel=$(".js-cur"),box=$(".js-amts"),custom=$(".js-custom"),input=$(".js-input"),cta=$(".js-cta"),sym=$(".js-sym");
+var code="USD",choice=0;
+function fmt(n){return CUR[code].s+Number(n).toLocaleString(CUR[code].l);}
+function detect(){
+var tz="",lang=(navigator.language||"en-US");
+try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
+var region=(lang.split("-")[1]||"").toUpperCase();
+if(/^Asia\/(Kolkata|Calcutta)$/.test(tz)||region==="IN")return "INR";
+if(tz==="Europe/London"||region==="GB")return "GBP";
+if(/^Europe\//.test(tz))return "EUR";
+if(tz==="Asia/Dubai"||region==="AE")return "AED";
+if(/^Australia\//.test(tz)||region==="AU")return "AUD";
+if(/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns)/.test(tz)||region==="CA")return "CAD";
+if(tz==="Asia/Singapore"||region==="SG")return "SGD";
+if(tz==="Asia/Tokyo"||region==="JP")return "JPY";
+return "USD";
+}
+function amountText(){
+if(choice===4){var v=parseFloat(input.value);return v>0?fmt(v):"Amount";}
+return fmt(CUR[code].t[choice]);
+}
+function updateCta(){cta.textContent="Contribute "+amountText()+" & Get My Clean PDF →";}
+function render(){
+box.innerHTML="";
+CUR[code].t.concat(["Other"]).forEach(function(v,i){
+var b=document.createElement("button");b.type="button";b.className="amt"+(i===choice?" sel":"");
+b.textContent=i<4?fmt(v):"Other";
+if(i===0){var r=document.createElement("span");r.className="rec";r.textContent="Recommended";b.appendChild(r);}
+b.onclick=function(){choice=i;custom.classList.toggle("show",i===4);if(i===4)input.focus();render();};
+box.appendChild(b);
+});
+sym.textContent=CUR[code].s.trim();
+updateCta();
+}
+function setCurrency(c){code=CUR[c]?c:"USD";sel.value=code;render();}
+sel.addEventListener("change",function(){setCurrency(sel.value);});
+input.addEventListener("input",updateCta);
+setCurrency(detect());
+</script>
 </body>
 </html>
