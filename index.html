@@ -1154,21 +1154,60 @@ document.getElementById("revBadge").textContent = "Revision " + data.revisionCou
 document.getElementById("sopOutputContainer").innerHTML = data.sopHtml;
 window.scrollTo({ top: 0, behavior: "smooth" });
 }
-async function submitRevision() {
-const notes = document.getElementById("revisionNotes").value.trim();
-if (!notes) return alert("Please enter what you would like modified.");
-const revBtn = document.getElementById("reviseBtn");
-revBtn.disabled = true; revBtn.innerHTML = ' Applying Modifications...';
-document.getElementById("revSpinner").style.display = "block";
-try {
-const res = await fetch(BACKEND_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "revise", recordId: currentRecordId, notes: notes }) });
-const data = await res.json();
-if (data.limitReached) alert("Maximum 3 automated revisions reached.");
-else if (data.success) { document.getElementById("revisionDrawer").style.display = "none"; document.getElementById("revisionNotes").value = ""; renderReviewPage(data); }
-else alert("Revision error: " + (data.error || "Please try again."));
-} catch (err) { alert("Error updating SOP: " + err.message); }
-finally { revBtn.disabled = false; revBtn.innerHTML = 'Regenerate Updated SOP →'; document.getElementById("revSpinner").style.display = "none"; }
-}
+    async function submitRevision() {
+      const notes = document.getElementById("revisionNotes").value.trim();
+      if (!notes) return alert("Please enter what you would like modified.");
+      const revBtn = document.getElementById("reviseBtn");
+      const openRevBtn = document.getElementById("openRevBtn");
+      const approveBtn = document.getElementById("approveBtn");
+      const revSpinner = document.getElementById("revSpinner");
+
+      // Lock ALL action buttons immediately so Approve cannot be clicked mid-revision
+      revBtn.disabled = true;
+      revBtn.innerHTML = '<span class="btn-spinner"></span> Applying Modifications...';
+      if (openRevBtn) { openRevBtn.disabled = true; openRevBtn.style.opacity = "0.5"; }
+      if (approveBtn) { approveBtn.disabled = true; approveBtn.style.opacity = "0.5"; approveBtn.style.cursor = "not-allowed"; }
+      revSpinner.style.display = "block";
+
+      let revPct = 15;
+      revSpinner.textContent = "Updating SOP & compliance controls (15%)...";
+      const revTimer = setInterval(() => {
+        if (revPct < 92) {
+          revPct += Math.max(2, Math.round((92 - revPct) * 0.12));
+          revSpinner.textContent = "Applying targeted edits & re-validating 95+ audit score (" + revPct + "%)...";
+        }
+      }, 900);
+
+      try {
+        const res = await fetch(BACKEND_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "revise", recordId: currentRecordId, notes: notes })
+        });
+        const data = await res.json();
+        clearInterval(revTimer);
+        if (data.limitReached) {
+          alert("Maximum 3 automated revisions reached. Click '2. Approve & Download PDF' to finalize your document.");
+        } else if (data.success) {
+          document.getElementById("revisionDrawer").style.display = "none";
+          document.getElementById("revisionNotes").value = "";
+          renderReviewPage(data);
+        } else {
+          alert("Revision error: " + (data.error || "Please try again."));
+        }
+      } catch (err) {
+        clearInterval(revTimer);
+        alert("Error updating SOP: " + (err.message || "Network timeout. Please try again."));
+      } finally {
+        clearInterval(revTimer);
+        revBtn.disabled = false;
+        revBtn.innerHTML = 'Regenerate Updated SOP &rarr;';
+        if (openRevBtn) { openRevBtn.disabled = false; openRevBtn.style.opacity = "1"; }
+        if (approveBtn) { approveBtn.disabled = false; approveBtn.style.opacity = "1"; approveBtn.style.cursor = "pointer"; }
+        revSpinner.style.display = "none";
+      }
+    }
 async function approveAndDownloadPdf() {
 const btn = document.getElementById("approveBtn");
 btn.disabled = true; btn.textContent = "Locking & Building Protected PDF...";
