@@ -1068,22 +1068,85 @@ document.getElementById("progressPctLabel").textContent = "100%";
 document.getElementById("progressStatusLabel").textContent = "All 6 Stages Validated (95+ Quality Score)!";
 }
 }
-document.getElementById("sopForm").addEventListener("submit", async (e) => {
-e.preventDefault();
-isGenerating = true;
-const btn = document.getElementById("generateBtn"), closeBtn = document.getElementById("modalCloseBtn");
-btn.disabled = true; btn.innerHTML = ' Compiling Multi-Page SOP...';
-if (closeBtn) { closeBtn.disabled = true; closeBtn.style.opacity = "0.4"; }
-document.getElementById("loadingSpinner").style.display = "block";
-startProgressTracker();
-try {
-const fileInput = document.getElementById("refFile");
-let attachmentObj = null;
-if (fileInput && fileInput.files && fileInput.files.length > 0) {
-const file = fileInput.files.at(0), maxBytes = file.type.startsWith("video/") ? 12 * 1024 * 1024 : 4 * 1024 * 1024;
-if (file.size > maxBytes) throw new Error("Attached file exceeds size limit.");
-attachmentObj = await fileToBase64Object(file);
-}
+        let activeWakeLock = null;
+
+    async function requestScreenWakeLock() {
+      try {
+        if ("wakeLock" in navigator && !activeWakeLock) {
+          activeWakeLock = await navigator.wakeLock.request("screen");
+          activeWakeLock.addEventListener("release", () => { activeWakeLock = null; });
+        }
+      } catch (err) {}
+    }
+
+    async function releaseScreenWakeLock() {
+      try {
+        if (activeWakeLock) {
+          await activeWakeLock.release();
+          activeWakeLock = null;
+        }
+      } catch (err) {}
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && isGenerating) {
+        requestScreenWakeLock();
+      }
+    });
+
+    document.getElementById("sopForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      isGenerating = true;
+      const btn = document.getElementById("generateBtn"), closeBtn = document.getElementById("modalCloseBtn");
+      btn.disabled = true; btn.innerHTML = '<span class="btn-spinner"></span> Compiling Multi-Page SOP...';
+      if (closeBtn) { closeBtn.disabled = true; closeBtn.style.opacity = "0.4"; }
+      document.getElementById("loadingSpinner").style.display = "block";
+      startProgressTracker();
+      await requestScreenWakeLock();
+
+      try {
+        const fileInput = document.getElementById("refFile");
+        let attachmentObj = null;
+        if (fileInput && fileInput.files && fileInput.files.length > 0) {
+          const file = fileInput.files.at(0), maxBytes = file.type.startsWith("video/") ? 12 * 1024 * 1024 : 4 * 1024 * 1024;
+          if (file.size > maxBytes) throw new Error("Attached file exceeds size limit.");
+          attachmentObj = await fileToBase64Object(file);
+        }
+        const secVal = document.getElementById("sector").value, stdVal = document.getElementById("standard").value;
+        const payload = {
+          action: "generate",
+          companyName: document.getElementById("companyName").value.trim(),
+          sector: secVal === "Other" ? (document.getElementById("customSector").value.trim() || "General Operations") : secVal,
+          standard: stdVal === "Other" ? (document.getElementById("customStandard").value.trim() || "Internal Standard") : stdVal,
+          bottleneck: document.getElementById("bottleneck").value.trim(),
+          tools: document.getElementById("tools").value.trim(),
+          remarks: document.getElementById("remarks").value.trim(),
+          localLanguage: detectLocalLanguageContext(),
+          attachment: attachmentObj
+        };
+        const res = await fetch(BACKEND_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const data = await res.json();
+        if (data.success) {
+          currentRecordId = data.recordId; isGenerating = false; stopProgressTracker(true); closeFormModal(); renderReviewPage(data);
+        } else {
+          stopProgressTracker(false); alert("Generation Error: " + (data.error || "Please try again."));
+        }
+      } catch (err) {
+        stopProgressTracker(false);
+        const rawMsg = (err && err.message) || "";
+        const friendlyMsg = rawMsg.includes("Failed to fetch") || rawMsg.includes("Load failed") || rawMsg.includes("NetworkError")
+          ? "Connection paused because the screen was locked or switched away. Please keep this window open while generating and click 'Generate Audit-Ready SOP' again."
+          : (rawMsg || "Unexpected error.");
+        alert("Generation Paused: " + friendlyMsg);
+      } finally {
+        isGenerating = false;
+        await releaseScreenWakeLock();
+        btn.disabled = false; btn.innerHTML = 'Generate Audit-Ready SOP &rarr;';
+        if (closeBtn) { closeBtn.disabled = false; closeBtn.style.opacity = "1"; }
+        document.getElementById("loadingSpinner").style.display = "none";
+      }
+    });
+
 const secVal = document.getElementById("sector").value, stdVal = document.getElementById("standard").value;
 const payload = {
 action: "generate",
