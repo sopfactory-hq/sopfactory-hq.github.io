@@ -1146,34 +1146,6 @@ document.getElementById("progressStatusLabel").textContent = "All 6 Stages Valid
         document.getElementById("loadingSpinner").style.display = "none";
       }
     });
-
-const secVal = document.getElementById("sector").value, stdVal = document.getElementById("standard").value;
-const payload = {
-action: "generate",
-companyName: document.getElementById("companyName").value.trim(),
-sector: secVal === "Other" ? (document.getElementById("customSector").value.trim() || "General Operations") : secVal,
-standard: stdVal === "Other" ? (document.getElementById("customStandard").value.trim() || "Internal Standard") : stdVal,
-bottleneck: document.getElementById("bottleneck").value.trim(),
-tools: document.getElementById("tools").value.trim(),
-remarks: document.getElementById("remarks").value.trim(),
-localLanguage: detectLocalLanguageContext(),
-attachment: attachmentObj
-};
-const res = await fetch(BACKEND_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-const data = await res.json();
-if (data.success) {
-currentRecordId = data.recordId; isGenerating = false; stopProgressTracker(true); closeFormModal(); renderReviewPage(data);
-} else {
-stopProgressTracker(false); alert("Generation Error: " + (data.error || "Please try again."));
-}
-} catch (err) {
-stopProgressTracker(false); alert("Generation Error: " + (err.message || "Unexpected error."));
-} finally {
-isGenerating = false; btn.disabled = false; btn.innerHTML = 'Generate Audit-Ready SOP →';
-if (closeBtn) { closeBtn.disabled = false; closeBtn.style.opacity = "1"; }
-document.getElementById("loadingSpinner").style.display = "none";
-}
-});
 function renderReviewPage(data) {
 document.getElementById("landingSection").style.display = "none";
 document.getElementById("reviewSection").style.display = "block";
