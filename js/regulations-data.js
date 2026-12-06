@@ -72,4 +72,32 @@ const REGULATIONS_DB = {
     faqQ: "Does the OSHA SOP include bilingual warnings for factory technicians?",
     faqA: "Yes. Part B outputs high-visibility safety warnings and step-by-step bilingual LOTO instructions for floor technicians."
   }
+    "internal-sops": {
+    code: "Internal SOPs",
+    sector: "All Industries",
+    title: "Internal Company SOP & Workflow Playbook Generator",
+    subtitle: "Standardize employee onboarding, IT support, procurement approvals, and shift handovers into >95/100 step-by-step SOPs.",
+    clauses: [
+      ["HR & Onboarding", "New Hire Day-1 Access, Policy Sign-Off & Role Training"],
+      ["Finance & Procurement", "3-Way Invoice Matching, Vendor Onboarding & Expense Approval"],
+      ["Operations & Maintenance", "Daily Shift Handover, Preventive Maintenance & Escalation Matrix"]
+    ],
+    fmea: ["Missed shift handover causing 4-hour production delay", "S:7 × O:5 × D:3 = RPN 105 (High)"],
+    faqQ: "Can I generate custom internal SOPs without selecting a formal regulatory standard?",
+    faqA: "Yes. Select Custom / Internal SOP in the wizard and describe your exact team workflow to generate a management SOP, RACI chart, and bilingual checklist."
+  },
+  "other-compliances": {
+    code: "Global Compliances",
+    sector: "Multi-Sector",
+    title: "Custom Global Compliance SOP Generator (IATF, AS9100, GDPR & More)",
+    subtitle: "Build audit-ready documentation for IATF 16949, AS9100, ISO 14001, ISO 45001, BRCGS, GDPR, and regional statutory frameworks.",
+    clauses: [
+      ["IATF 16949 / AS9100", "PPAP, Control Plans, FMEA & Aerospace/Automotive Traceability"],
+      ["ISO 14001 / ISO 45001", "Environmental Aspect-Impact & Occupational Health Risk Controls"],
+      ["GDPR / HIPAA / BRCGS", "Data Privacy Breach Protocol, Clinical Privacy & Global Retail Food Safety"]
+    ],
+    fmea: ["Uncontrolled document revision used during external customer audit", "S:8 × O:3 × D:4 = RPN 96 (High)"],
+    faqQ: "How do I generate an SOP for a compliance framework not listed in the main tabs?",
+    faqA: "Click Build Your Custom SOP Now, type the exact standard name (such as IATF 16949 or GDPR) in the wizard, and our AI maps its specific clauses automatically."
+  }
 };
