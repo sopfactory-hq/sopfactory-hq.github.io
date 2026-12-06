@@ -2,10 +2,10 @@
  * js/upgrade-flow.js — Regional Pricing, Dodo Checkout & VIP Lookup
  */
 const FRONTEND_PAY_CONFIG = {
-  BACKEND_URL: "https://google.com",
+  BACKEND_URL: "https://script.google.com/macros/s/AKfycbxdNQoYCGCBGBkOQbWER1ZDV70nsJY2yJw4_3fdflOMrLNdcxAVBStm_6GzByltOy-sSQ/exec",
   DODO_CHECKOUT_URL: "https://test.checkout.dodopayments.com/buy/pdt_0NtW6BRp68zF2Mk3GCqGv?quantity=1&redirect_url=https://sopfactory-hq.github.io%2Fupgrade.html%3Fstatus%3Dsuccess&showDiscounts=false",
   AFFILIATE_URL: "PASTE_YOUR_ZOHO_OR_SAFETYPAL_LINK_HERE",
-  AFFILIATE_ENABLED: false // Change to true next week once Zoho/Safety PAL approves
+  AFFILIATE_ENABLED: false
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -28,7 +28,7 @@ function detectRegionalPrice() {
 
 function checkSuccessRedirect() {
   const params = new URLSearchParams(window.location.search);
-  if (params.get("status") === "success") {
+  if (params.get("status") === "success" || params.get("status") === "active") {
     document.getElementById("successBanner").style.display = "block";
   }
 }
@@ -39,8 +39,7 @@ function startDodoCheckout() {
     alert("Please enter the email address where you want your clean SOP PDF delivered.");
     return;
   }
-  const sep = FRONTEND_PAY_CONFIG.DODO_CHECKOUT_URL.includes("?") ? "&" : "?";
-  window.location.href = `${FRONTEND_PAY_CONFIG.DODO_CHECKOUT_URL}${sep}email=${encodeURIComponent(email)}`;
+  window.location.href = `${FRONTEND_PAY_CONFIG.DODO_CHECKOUT_URL}&email=${encodeURIComponent(email)}`;
 }
 
 function openAffiliatePartner() {
