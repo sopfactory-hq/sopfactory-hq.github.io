@@ -1,1 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="metaTitle">Compliance SOP &amp; FMEA Generator | SOP Factory</title>
+  <meta name="description" id="metaDesc" content="Generate >95/100 audit-ready SOPs, FMEA risk matrices, and bilingual checklists." />
+  <link rel="stylesheet" href="css/brand-ui.css" />
+  <style>
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .pill { background: #fff; border: 1px solid #cbd5e1; color: #1e293b; text-decoration: none; padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+    .pill.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-link" title="Return to SOP Factory Home">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <polygon points="14,2 25,8 14,14 3,8" fill="#3b82f6"/>
+          <polygon points="3,8 14,14 14,26 3,20" fill="#1d4ed8"/>
+          <polygon points="25,8 14,14 14,26 25,20" fill="#1e40af"/>
+        </svg>
+        <span>SOP Factory<span class="brand-sub">Create • Customize • Comply</span></span>
+      </a>
+      <a href="upgrade.html" class="help-pill">30-Day VIP Pass</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="nav-pills" id="hubNav"></nav>
+
+    <section class="card card-hero">
+      <span class="pill-tag" id="stdBadge">ISO 9001:2015</span>
+      <h1 id="heroTitle" style="margin:12px 0 8px;font-size:28px;">Audit-Ready SOP &amp; FMEA Generator</h1>
+      <p id="heroSub" style="color:#334155;font-size:16px;margin:0 0 18px;"></p>
+      <a id="launchWizardBtn" href="index.html" class="btn-pri" style="max-width:340px;">Build Your Custom SOP Now (Free) →</a>
+    </section>
+
+    <div class="pillars">
+      <div class="pillar"><strong>1. The Audit Bottleneck</strong><br/><span style="color:#475569;">Writing compliant SOPs &amp; FMEAs manually takes consultants weeks.</span></div>
+      <div class="pillar"><strong>2. 30-Second AI Blueprint</strong><br/><span style="color:#475569;">Enter your process; our 95+ gate builds Part A, B &amp; C automatically.</span></div>
+      <div class="pillar"><strong>3. Floor-Ready Execution</strong><br/><span style="color:#475569;">Deploy bilingual operator guides &amp; verification logs today.</span></div>
+    </div>
+
+    <section class="card">
+      <h2 style="margin-top:0;">Mandatory Audit Clauses Covered</h2>
+      <table>
+        <thead><tr><th>Standard Clause</th><th>Generated SOP &amp; Checklist Control</th></tr></thead>
+        <tbody id="clauseRows"></tbody>
+      </table>
+    </section>
+
+    <section class="card" style="border-left:5px solid #dc2626;">
+      <h2 style="margin-top:0;font-size:18px;">Sample Auto-Calculated FMEA Risk Entry</h2>
+      <p style="margin:0;font-size:14px;"><strong id="fmeaFailure"></strong><br/><span id="fmeaScore" style="color:#b91c1c;font-weight:700;"></span></p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;font-size:18px;">Compliance FAQ</h2>
+      <h3 id="faqQ" style="font-size:15px;margin-bottom:6px;color:#1d4ed8;"></h3>
+      <p id="faqA" style="color:#334155;margin:0;font-size:14px;"></p>
+    </section>
+  </main>
+
+  <script src="js/regulations-data.js"></script>
+  <script src="js/hub-renderer.js"></script>
+</body>
+</html>
 
