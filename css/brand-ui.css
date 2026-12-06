@@ -1,0 +1,21 @@
+/* css/brand-ui.css — Unified Behavioral UI & Top Brand Header */
+:root { --pri: #1d4ed8; --pri-dark: #1e40af; --bg: #f4f7fb; --ink: #0f172a; --muted: #475569; --card: #ffffff; --line: #dbeafe; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); margin: 0; line-height: 1.6; }
+.topbar { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 24px; position: sticky; top: 0; z-index: 20; }
+.topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.brand-link { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; }
+.brand-sub { display: block; font-size: 11px; font-weight: 500; color: var(--muted); line-height: 1.1; }
+.help-pill { background: #eff6ff; color: var(--pri); border: 1px solid #bfdbfe; padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; text-decoration: none; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
+.card { background: var(--card); border: 1px solid #cbd5e1; border-radius: 16px; padding: 26px; box-shadow: 0 8px 24px rgba(15,23,42,0.04); margin-bottom: 22px; }
+.card-hero { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border: 1.5px solid #93c5fd; }
+.pill-tag { display: inline-block; background: #dbeafe; color: var(--pri-dark); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 99px; }
+.btn-pri { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--pri); color: #fff; border: none; padding: 14px 22px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; transition: 0.15s; }
+.btn-pri:hover { background: var(--pri-dark); transform: translateY(-1px); }
+.btn-out { display: inline-flex; align-items: center; justify-content: center; width: 100%; background: #fff; color: var(--pri); border: 1.5px solid var(--pri); padding: 12px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0; text-align: center; }
+.pillar { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; font-size: 13px; }
+input { width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin: 10px 0; }
+input:focus { outline: none; border-color: var(--pri); }
+@media (max-width: 680px) { .pillars { grid-template-columns: 1fr; } }
