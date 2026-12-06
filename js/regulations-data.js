@@ -1,5 +1,5 @@
 /**
- * js/regulations-data.js — Structured Compliance Hub Data (<100 lines)
+ * js/regulations-data.js — Structured Compliance Hub Data (All 7 Hubs)
  */
 const REGULATIONS_DB = {
   "iso-9001": {
@@ -71,8 +71,8 @@ const REGULATIONS_DB = {
     fmea: ["Stored pneumatic energy release during maintenance", "S:10 × O:3 × D:3 = RPN 90 (Critical)"],
     faqQ: "Does the OSHA SOP include bilingual warnings for factory technicians?",
     faqA: "Yes. Part B outputs high-visibility safety warnings and step-by-step bilingual LOTO instructions for floor technicians."
-  }
-    "internal-sops": {
+  },
+  "internal-sops": {
     code: "Internal SOPs",
     sector: "All Industries",
     title: "Internal Company SOP & Workflow Playbook Generator",
