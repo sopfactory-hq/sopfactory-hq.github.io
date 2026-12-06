@@ -7,8 +7,9 @@
   <meta name="description" id="metaDesc" content="Generate >95/100 audit-ready SOPs, FMEA risk matrices, and bilingual checklists." />
   <link rel="stylesheet" href="css/brand-ui.css" />
   <style>
-    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .pill { background: #fff; border: 1px solid #cbd5e1; color: #1e293b; text-decoration: none; padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+    .nav-bar { max-width: 980px; margin: 10px auto 0; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .pill { background: #f8fafc; border: 1px solid #cbd5e1; color: #1e293b; text-decoration: none; padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
     .pill.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
@@ -27,11 +28,10 @@
       </a>
       <a href="upgrade.html" class="help-pill">30-Day VIP Pass</a>
     </div>
+    <nav class="nav-bar" id="hubNav"></nav>
   </header>
 
   <main class="wrap">
-    <nav class="nav-pills" id="hubNav"></nav>
-
     <section class="card card-hero">
       <span class="pill-tag" id="stdBadge">ISO 9001:2015</span>
       <h1 id="heroTitle" style="margin:12px 0 8px;font-size:28px;">Audit-Ready SOP &amp; FMEA Generator</h1>
@@ -69,4 +69,3 @@
   <script src="js/hub-renderer.js"></script>
 </body>
 </html>
-
