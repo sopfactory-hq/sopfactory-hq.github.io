@@ -3,7 +3,7 @@
  */
 const FRONTEND_PAY_CONFIG = {
   BACKEND_URL: "https://google.com",
-  DODO_CHECKOUT_URL: "https://dodopayments.com",
+  DODO_CHECKOUT_URL: "https://test.checkout.dodopayments.com/buy/pdt_0NtW6BRp68zF2Mk3GCqGv?quantity=1&redirect_url=https://sopfactory-hq.github.io%2Fupgrade.html%3Fstatus%3Dsuccess&showDiscounts=false",
   AFFILIATE_URL: "PASTE_YOUR_ZOHO_OR_SAFETYPAL_LINK_HERE",
   AFFILIATE_ENABLED: false // Change to true next week once Zoho/Safety PAL approves
 };
