@@ -27,7 +27,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function renderNav(activeSlug) {
   const nav = document.getElementById("hubNav");
-  const homeLink = `<a href="index.html" class="pill">← Home Generator</a>`;
   const links = Object.keys(REGULATIONS_DB).map(key => {
     const cls = key === activeSlug ? "pill active" : "pill";
     return `<a href="hub.html?std=${key}" class="${cls}">${REGULATIONS_DB[key].code}</a>`;
