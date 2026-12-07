@@ -7,13 +7,17 @@
   <meta name="description" id="metaDesc" content="Generate SOP Factory Certified 7-step audit SOPs, FMEA risk matrices, and bilingual checklists." />
   <link rel="stylesheet" href="css/brand-ui.css" />
   <style>
-    .nav-bar { max-width: 1040px; margin: 10px auto 0; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { text-decoration: none; color: #475569; font-size: 14px; font-weight: 600; transition: 0.15s; }
+    .nav-links a:hover, .nav-links a.curr { color: #0284c7; }
+    .nav-bar { max-width: 1040px; margin: 10px auto 0; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; }
     .nav-bar::-webkit-scrollbar { display: none; }
-    .pill { background: #f8fafc; border: 1px solid #e2e8f0; color: #334155; text-decoration: none; padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0; transition: 0.15s; }
+    .pill { background: #f8fafc; border: 1px solid #e2e8f0; color: #334155; text-decoration: none; padding: 6px 13px; border-radius: 99px; font-size: 12.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0; transition: 0.15s; }
     .pill:hover { border-color: #38bdf8; color: #0284c7; }
-    .pill.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .pill.active { background: #0284c7 !important; color: #fff !important; border-color: #0284c7 !important; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    @media (max-width: 720px) { .nav-links { display: none; } }
   </style>
 </head>
 <body>
@@ -23,6 +27,11 @@
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><polygon points="14,2 25,8 14,14 3,8" fill="#38bdf8"/><polygon points="3,8 14,14 14,26 3,20" fill="#0284c7"/><polygon points="25,8 14,14 14,26 25,20" fill="#0369a1"/></svg>
         <span>SOP Factory<span class="brand-sub">Create • Customize • Comply</span></span>
       </a>
+      <nav class="nav-links">
+        <a href="hub.html?std=iso-9001" class="curr">Compliance Hubs</a>
+        <a href="index.html#howItWorks">How It Works</a>
+        <a href="index.html#faqSection">FAQ</a>
+      </nav>
       <a href="upgrade.html" class="vip-pill">👑 30-Day VIP Pass</a>
     </div>
     <nav class="nav-bar" id="hubNav"></nav>
@@ -35,26 +44,26 @@
       <p id="heroSub" style="color:#475569;font-size:16px;max-width:640px;margin:0 auto 22px;"></p>
       <a id="launchWizardBtn" href="index.html" class="btn-pri">Create Your Custom SOP Blueprint →</a>
 
-      <div class="visual-flow">
-        <svg viewBox="0 0 720 110" width="100%" height="auto" xmlns="http://w3.org" font-family="system-ui,sans-serif">
-          <rect x="10" y="14" width="195" height="82" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="107" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0284c7">1. YOUR PROCESS INPUT</text>
-          <text x="107" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Equipment &amp; Workflow</text>
-          <text x="107" y="81" text-anchor="middle" font-size="11" fill="#64748b">30-second guided setup</text>
+      <div class="visual-flow" style="max-width:820px;">
+        <svg viewBox="0 0 720 124" width="100%" height="auto" xmlns="http://w3.org" font-family="system-ui,sans-serif">
+          <rect x="8" y="12" width="202" height="100" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="109" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#0284c7">1. YOUR PROCESS INPUT</text>
+          <text x="109" y="68" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Equipment &amp; Workflow</text>
+          <text x="109" y="91" text-anchor="middle" font-size="13" fill="#64748b">30-second guided setup</text>
 
-          <path d="M214 55 L252 55" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><polygon points="252,50 262,55 252,60" fill="#38bdf8"/>
+          <path d="M218 62 L248 62" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/><polygon points="248,56 260,62 248,68" fill="#38bdf8"/>
 
-          <rect x="268" y="14" width="195" height="82" rx="12" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
-          <text x="365" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0284c7">2. SOP FACTORY ENGINE</text>
-          <text x="365" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">AI + Audit Gate Check</text>
-          <text x="365" y="81" text-anchor="middle" font-size="11" fill="#475569">Maps clauses, FMEA &amp; RACI</text>
+          <rect x="266" y="12" width="202" height="100" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+          <text x="367" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#0284c7">2. SOP FACTORY ENGINE</text>
+          <text x="367" y="68" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">AI + Audit Gate Check</text>
+          <text x="367" y="91" text-anchor="middle" font-size="13" fill="#475569">Maps clauses, FMEA &amp; RACI</text>
 
-          <path d="M472 55 L510 55" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/><polygon points="510,50 520,55 510,60" fill="#10b981"/>
+          <path d="M476 62 L506 62" stroke="#10b981" stroke-width="3" stroke-linecap="round"/><polygon points="506,56 518,62 506,68" fill="#10b981"/>
 
-          <rect x="526" y="14" width="184" height="82" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
-          <text x="618" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">3. CERTIFIED OUTPUT</text>
-          <text x="618" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">7-Step Certified SOP</text>
-          <text x="618" y="81" text-anchor="middle" font-size="11" fill="#047857">✓ SOP Factory Certified</text>
+          <rect x="524" y="12" width="188" height="100" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+          <text x="618" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">3. CERTIFIED OUTPUT</text>
+          <text x="618" y="68" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">7-Step Certified SOP</text>
+          <text x="618" y="91" text-anchor="middle" font-size="13" font-weight="600" fill="#047857">✓ SOP Factory Certified</text>
         </svg>
       </div>
     </section>
