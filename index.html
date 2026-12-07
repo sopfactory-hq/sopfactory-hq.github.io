@@ -660,6 +660,7 @@
       if (!window.location.hash) { window.scrollTo(0, 0); }
     });
   </script>
+  <link rel="stylesheet" href="css/preview-shield.css" />
   <meta name="google-site-verification" content="0AaR6HToeiZFARHdxzUEBdrPCwD-pbpYOU4s1ngd40M" />
 </head>
 <body>
@@ -873,9 +874,15 @@
 <section id="reviewSection" class="container">
     <div class="review-header">
       <div><h2 style="font-size:1.35rem; font-weight:800;">Generated Controlled SOP Package</h2><p style="font-size:0.88rem; color:var(--text-muted);">Review Part A (Management SOP &amp; FMEA), Part B (Bilingual Operator Guide), and Part C (Verification Checklist).</p></div>
-      <div class="badges"><span class="badge-score" id="scoreBadge">Audit Score: 98/100</span><span class="badge-rev" id="revBadge">Revision 0 of 3</span></div>
+      <div class="badges"><span class="badge-score" id="scoreBadge">✓ SOP Factory Certified</span></div>
     </div>
-    <div id="sopOutputContainer" class="sop-doc-wrapper" oncontextmenu="return false;" oncopy="return false;"></div>
+  <div class="vip-bar">
+  <div><strong>👑 Active 30-Day VIP Member?</strong><br/><span style="font-size:12px;color:#334155;">Unlock unblurred preview &amp; email Clean PDF immediately:</span></div>
+  <input type="email" id="inlineVipEmail" placeholder="Enter your VIP email" />
+  <button type="button" onclick="unlockInlineVip()">Unlock VIP Access</button>
+  <div id="inlineVipMsg" style="width:100%;font-size:12px;font-weight:600;color:#1d4ed8;"></div>
+</div>
+  <div id="sopOutputContainer" class="sop-doc-wrapper" oncontextmenu="return false;" oncopy="return false;"></div>
     <div class="action-bar" style="width:100%; margin-top:20px; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:12px; padding:18px 22px; box-shadow:0 4px 16px rgba(15,23,42,0.04);">
       <div class="btn-row" id="decisionButtons" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; width:100%;">
         <span style="font-size:0.86rem; font-weight:600; color:#475569;">Review your generated SOP blueprint above before downloading:</span>
@@ -1152,9 +1159,10 @@ document.getElementById("progressStatusLabel").textContent = "All 6 Stages Valid
 function renderReviewPage(data) {
 document.getElementById("landingSection").style.display = "none";
 document.getElementById("reviewSection").style.display = "block";
-document.getElementById("scoreBadge").textContent = "Audit Score: " + data.complianceScore + "/100";
+document.getElementById("scoreBadge").textContent = "✓ SOP Factory Certified";
 document.getElementById("revBadge").textContent = "Revision " + data.revisionCount + " of 3";
 document.getElementById("sopOutputContainer").innerHTML = data.sopHtml;
+if (typeof activatePreviewShield === "function") activatePreviewShield("#sopOutputContainer", document.getElementById("userEmail")?.value || "");
 window.scrollTo({ top: 0, behavior: "smooth" });
 }
     async function submitRevision() {
@@ -1334,6 +1342,7 @@ if (params.get("open") === "1") openFormModal();
     };
   </script>
 <script src="js/url-prefill.js"></script>
+<script src="js/preview-shield.js"></script>
 </body> 
 </html>
 
