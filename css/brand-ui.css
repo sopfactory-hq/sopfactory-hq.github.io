@@ -1,12 +1,15 @@
-/* css/brand-ui.css — Soothing Cerulean Palette Synced with index.html */
+/* css/brand-ui.css — 100% Identical Header, Logo & Palette Across All Pages */
 :root { --pri: #0284c7; --pri-dark: #0369a1; --pri-soft: #f0f9ff; --pri-border: #bae6fd; --bg: #ffffff; --surface: #f8fafc; --ink: #0f172a; --muted: #475569; --border: #e2e8f0; }
 * { box-sizing: border-box; }
 body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); margin: 0; line-height: 1.6; }
-.topbar { background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 24px; position: sticky; top: 0; z-index: 40; }
-.topbar-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-.brand-link { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; }
-.brand-sub { display: block; font-size: 11px; font-weight: 500; color: var(--muted); line-height: 1.1; }
-.vip-pill { background: var(--pri-soft); color: var(--pri-dark); border: 1px solid var(--pri-border); padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; text-decoration: none; transition: 0.15s; }
+.topbar { background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 24px; position: sticky; top: 0; z-index: 50; }
+.topbar-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+.brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; letter-spacing: -0.01em; justify-self: start; }
+.brand-sub { display: block; font-size: 11px; font-weight: 500; color: var(--muted); line-height: 1.15; margin-top: 1px; }
+.nav-links { display: flex; align-items: center; gap: 24px; justify-self: center; }
+.nav-links a { text-decoration: none; color: #475569; font-size: 14px; font-weight: 600; transition: 0.15s; }
+.nav-links a:hover, .nav-links a.curr { color: var(--pri); }
+.vip-pill { justify-self: end; background: var(--pri-soft); color: var(--pri-dark); border: 1px solid var(--pri-border); padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s; }
 .vip-pill:hover { background: var(--pri); color: #fff; border-color: var(--pri); }
 .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 56px; }
 .eyebrow { display: inline-block; background: var(--pri-soft); color: var(--pri-dark); border: 1px solid var(--pri-border); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; }
@@ -18,5 +21,4 @@ body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg);
 .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
 .step-num { font-size: 11px; font-weight: 800; color: var(--pri); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
 .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 22px; box-shadow: 0 2px 12px rgba(15,23,42,0.025); }
-.visual-flow { max-width: 760px; margin: 26px auto 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-@media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } .hero-box h1 { font-size: 26px; } }
+@media (max-width: 760px) { .topbar-inner { grid-template-columns: 1fr auto; } .nav-links { display: none; } .grid-3 { grid-template-columns: 1fr; } .hero-box h1 { font-size: 26px; } }
