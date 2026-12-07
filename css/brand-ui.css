@@ -1,22 +1,22 @@
-/* css/brand-ui.css — Unified SOP Factory Theme (Matches index.html) */
-:root { --pri: #1d4ed8; --pri-dark: #1e40af; --bg: #ffffff; --surface: #f8fafc; --ink: #0f172a; --muted: #475569; --border: #e2e8f0; }
+/* css/brand-ui.css — Soothing Cerulean Palette Synced with index.html */
+:root { --pri: #0284c7; --pri-dark: #0369a1; --pri-soft: #f0f9ff; --pri-border: #bae6fd; --bg: #ffffff; --surface: #f8fafc; --ink: #0f172a; --muted: #475569; --border: #e2e8f0; }
 * { box-sizing: border-box; }
 body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); margin: 0; line-height: 1.6; }
-.topbar { background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 24px; position: sticky; top: 0; z-index: 40; }
+.topbar { background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 24px; position: sticky; top: 0; z-index: 40; }
 .topbar-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
 .brand-link { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; }
 .brand-sub { display: block; font-size: 11px; font-weight: 500; color: var(--muted); line-height: 1.1; }
-.vip-pill { background: #eff6ff; color: var(--pri); border: 1.5px solid #93c5fd; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; text-decoration: none; transition: 0.15s; }
-.vip-pill:hover { background: var(--pri); color: #fff; }
+.vip-pill { background: var(--pri-soft); color: var(--pri-dark); border: 1px solid var(--pri-border); padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; text-decoration: none; transition: 0.15s; }
+.vip-pill:hover { background: var(--pri); color: #fff; border-color: var(--pri); }
 .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 56px; }
-.eyebrow { display: inline-block; background: #eff6ff; color: var(--pri); border: 1px solid #bfdbfe; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; }
+.eyebrow { display: inline-block; background: var(--pri-soft); color: var(--pri-dark); border: 1px solid var(--pri-border); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; }
 .hero-box { text-align: center; padding: 28px 20px 36px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
-.hero-box h1 { font-size: 34px; line-height: 1.2; margin: 14px 0 10px; letter-spacing: -0.02em; }
-.btn-pri { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--pri); color: #fff; border: none; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; box-shadow: 0 4px 14px rgba(29,78,216,0.22); transition: 0.15s; }
+.hero-box h1 { font-size: 34px; line-height: 1.2; margin: 14px 0 10px; letter-spacing: -0.02em; color: var(--ink); }
+.btn-pri { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--pri); color: #fff; border: none; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; box-shadow: 0 4px 12px rgba(2,132,199,0.18); transition: 0.15s; }
 .btn-pri:hover { background: var(--pri-dark); transform: translateY(-1px); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 28px 0; }
 .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
 .step-num { font-size: 11px; font-weight: 800; color: var(--pri); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
-.card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(15,23,42,0.03); }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 22px; box-shadow: 0 2px 12px rgba(15,23,42,0.025); }
 .visual-flow { max-width: 760px; margin: 26px auto 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
 @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } .hero-box h1 { font-size: 26px; } }
