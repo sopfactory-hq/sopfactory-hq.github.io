@@ -664,38 +664,39 @@
   <meta name="google-site-verification" content="0AaR6HToeiZFARHdxzUEBdrPCwD-pbpYOU4s1ngd40M" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand">
-        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org" style="filter: drop-shadow(0 3px 6px rgba(2, 132, 199, 0.28)); flex-shrink:0;">
-          <defs>
-            <linearGradient id="sopTop" x1="6" y1="4" x2="34" y2="18" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38BDF8"/>
-              <stop offset="100%" stop-color="#0284C7"/>
-            </linearGradient>
-            <linearGradient id="sopLeft" x1="6" y1="12" x2="20" y2="36" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#0369A1"/>
-              <stop offset="100%" stop-color="#0F172A"/>
-            </linearGradient>
-            <linearGradient id="sopRight" x1="20" y1="12" x2="34" y2="36" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#0284C7"/>
-              <stop offset="100%" stop-color="#1E293B"/>
-            </linearGradient>
-          </defs>
-          <polygon points="20,4 34,12 20,20 6,12" fill="url(#sopTop)"/>
-          <polygon points="6,12 20,20 20,36 6,28" fill="url(#sopLeft)"/>
-          <polygon points="34,12 20,20 20,36 34,28" fill="url(#sopRight)"/>
-        </svg>
-        <span>SOP Factory</span>
-      </a>
-      <nav style="display:flex; align-items:center; gap:22px;">
-        <a href="#howItWorks" style="font-size:0.88rem; font-weight:600; color:var(--text-muted); text-decoration:none;">How It Works</a>
-        <a href="#faqSection" style="font-size:0.88rem; font-weight:600; color:var(--text-muted); text-decoration:none;">FAQ</a>
-        <a href="hub.html?std=iso-9001"style="font-size:0.88rem; font-weight:600; color:var(--text-muted); text-decoration:none;">Compliance Hubs</a>
-        <a href="upgrade.html"style="font-size:0.88rem; font-weight:600; color:var(--text-muted); text-decoration:none;">VIP Upgrade</a>
-      </nav>
-    </div>
-  </header>
+<style>
+  .sf-nav { background:#fff; border-bottom:1px solid #e2e8f0; padding:12px 24px; position:sticky; top:0; z-index:50; }
+  .sf-nav-in { max-width:1040px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .sf-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#0f172a; font-weight:800; font-size:18px; }
+  .sf-brand-sub { display:block; font-size:11px; font-weight:500; color:#475569; line-height:1.1; }
+  .sf-links { display:flex; align-items:center; gap:24px; }
+  .sf-links a { text-decoration:none; color:#475569; font-size:14px; font-weight:600; transition:0.15s; }
+  .sf-links a:hover { color:#1d4ed8; }
+  .sf-vip-pill { background:#eff6ff; color:#1d4ed8; border:1.5px solid #93c5fd; padding:7px 14px; border-radius:99px; font-size:13px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:0.15s; }
+  .sf-vip-pill:hover { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
+  @media (max-width:720px) { .sf-links { display:none; } }
+</style>
+
+<header class="sf-nav">
+  <div class="sf-nav-in">
+    <a href="index.html" class="sf-brand" title="SOP Factory Home">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <polygon points="14,2 25,8 14,14 3,8" fill="#3b82f6"/>
+        <polygon points="3,8 14,14 14,26 3,20" fill="#1d4ed8"/>
+        <polygon points="25,8 14,14 14,26 25,20" fill="#1e40af"/>
+      </svg>
+      <span>SOP Factory<span class="sf-brand-sub">Create • Customize • Comply</span></span>
+    </a>
+
+    <nav class="sf-links">
+      <a href="hub.html?std=iso-9001">Compliance Hubs</a>
+      <a href="#howItWorks">How It Works</a>
+      <a href="#faqSection">FAQ</a>
+    </nav>
+
+    <a href="upgrade.html" class="sf-vip-pill">👑 30-Day VIP Pass</a>
+  </div>
+</header>
 
   <main id="landingSection" class="container">
     <section class="hero">
@@ -723,7 +724,8 @@
       <div class="grid-3">
         <div class="card"><div class="card-num">01 &bull; Precision Engineering</div><h3>High-Accuracy SOP Development</h3><p>AI-powered process analysis, structured documentation and multi-layer quality validation to improve accuracy, completeness and consistency.</p></div>
         <div class="card"><div class="card-num">02 &bull; Zero Lock-In</div><h3>Standards-Agnostic. Requirements-Driven.</h3><p>Adapt SOPs to ISO, FSSAI, NABH, statutory obligations, customer requirements, or your organization's own internal frameworks.</p></div>
-        <div class="card" style="border-color: #BBF7D0; background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);"><div class="card-num" style="color: var(--success);">03 &bull; Verified Audit Gate</div><h3>SOP Factory Certified Standard</h3><p>Every SOP presented as 95+ Quality Validated passes our 100-point SOP quality assessment framework with mandatory critical-control checks.</p></div>
+        <div class="card" style="border-color: #BBF7D0; background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);"><div class="card-num" style="color: var(--success);">03 &bull; Verified Audit Gate</div><h3>SOP Factory Certified Standard</h3><p>Every SOP issued with the SOP Factory Certified seal passes our multi-layer compliance gate with mandatory critical-control checks.
+</p></div>
       </div>
     </section>
 
