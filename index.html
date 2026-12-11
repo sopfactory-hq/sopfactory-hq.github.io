@@ -1215,13 +1215,13 @@ function renderReviewPage(data) {
       }
     }
 async function approveAndDownloadPdf() {
-const btn = document.getElementById("approveBtn");
-btn.disabled = true; btn.textContent = "Locking & Building Protected PDF...";
-if (currentRecordId) fetch(BACKEND_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "approve", recordId: currentRecordId }) }).catch(() => {});
-await generateProtectedRasterPdf();
-document.getElementById("decisionButtons").style.display = "none";
-document.getElementById("revisionDrawer").style.display = "none";
-document.getElementById("unlockedCard").style.display = "block";
+  const btn = document.getElementById("approveBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "Finalizing Certified SOP..."; }
+  if (currentRecordId) {
+    fetch(BACKEND_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "approve", recordId: currentRecordId }) });
+  }
+  const em = encodeURIComponent(document.getElementById("userEmail")?.value || "");
+  window.location.href = "upgrade.html?email=" + em;
 }
 function loadScriptSafe(libPath) {
 return new Promise((resolve, reject) => {
