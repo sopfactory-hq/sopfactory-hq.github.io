@@ -1,7 +1,7 @@
 /**
  * js/launch-grant.js — 2-Stage Progressive Unlock (Direct Download + Reciprocity Reveal)
  */
-const GRANT_API = "https://google.com";
+const GRANT_API = "https://script.google.com/macros/s/AKfycbxdNQoYCGCBGBkOQbWER1ZDV70nsJY2yJw4_3fdflOMrLNdcxAVBStm_6GzByltOy-sSQ/exec";
 let selectedTeam = "11–50 staff";
 let selectedAudit = "1–3 Months";
 let activeEmail = "";
