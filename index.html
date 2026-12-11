@@ -1159,7 +1159,8 @@ function renderReviewPage(data) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
     async function submitRevision() {
-      const notes = document.getElementById("revisionNotes").value.trim();
+      const notesEl = document.getElementById("revisionNotes") || document.getElementById("modNotes") || document.querySelector("#reviewSection textarea");
+      const notes = (notesEl ? notesEl.value : "").trim();
       if (!notes) return alert("Please enter what you would like modified.");
       const revBtn = document.getElementById("reviseBtn");
       const openRevBtn = document.getElementById("openRevBtn");
