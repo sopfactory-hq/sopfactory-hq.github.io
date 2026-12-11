@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   heroCard.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
       <span class="pill-tag" style="background:#dcfce7;color:#166534;">🎁 FOUNDER'S LAUNCH GRANT • FREE CLEAN PDF</span>
-      <span style="font-size:12px;font-weight:700;color:#0284c7;">● 16 of 100 Free Spots Left Today</span>
+     <span style="font-size:12px;font-weight:700;color:#0284c7;">● Early-Access Founder's Batch</span>
     </div>
     <h2 style="margin:4px 0 6px;font-size:24px;color:#0f172a;">Your Clean 7-Step SOP is Ready to Unlock</h2>
     <p style="color:#475569;font-size:14px;margin:0 0 18px;">Your organisation profile is already linked. Tap 2 quick options below so we tailor your audit package and email your un-watermarked A4 PDF immediately.</p>
@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <input type="text" id="lgFeedback" placeholder="1 thing you wish this SOP also included?" style="margin:0;" />
         </div>
         <div>
-          <label style="font-size:12px;font-weight:700;color:#475569;display:block;margin-bottom:4px;">Gift Free VIP Access to a Colleague (Optional)</label>
+          <label style="font-size:12px;font-weight:700;color:#475569;display:block;margin-bottom:4px;">Share Free Grant with a Colleague(Optional)</label>
           <input type="text" id="lgReferrals" placeholder="colleague@company.com" style="margin:0;" />
         </div>
       </div>
