@@ -5,68 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Your SOP Blueprint is Ready | SOP Factory</title>
   <link rel="stylesheet" href="css/brand-ui.css" />
+  <style>
+    .card-hero { background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); border: 1.5px solid #7dd3fc; }
+    .pill-tag { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 5px 12px; border-radius: 99px; }
+    input { width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin: 8px 0; }
+    input:focus { outline: none; border-color: #0284c7; }
+  </style>
 </head>
 <body>
- <div id="sfHeaderHost"></div>
-<script src="js/header.js"></script>
-  <main class="wrap">
-    <div id="successBanner" class="card" style="display:none;background:#ecfdf5;border-color:#10b981;color:#065f46;text-align:center;">
-      <strong>Payment Confirmed!</strong> Your 30-Day VIP Pass is active. Your clean un-watermarked A4 PDF has been emailed to you.
-    </div>
+  <div id="sfHeaderHost"></div>
+  <script src="js/header.js"></script>
 
-    <div style="text-align:center;margin-bottom:26px;">
+  <main class="wrap" style="max-width:860px;">
+    <div style="text-align:center;margin-bottom:24px;">
       <div style="width:48px;height:48px;background:#10b981;color:#fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;margin-bottom:10px;">✓</div>
-      <h1 style="margin:0 0 6px;font-size:30px;">Your SOP Blueprint is <span style="color:#1d4ed8;">Ready!</span></h1>
-      <p style="color:#475569;margin:0 auto;max-width:560px;">Your watermarked preview has been generated. Unlock the clean, audit-ready version to deploy across your team with confidence.</p>
+      <h1 style="margin:0 0 6px;font-size:30px;color:#0f172a;">Your 7-Step SOP Blueprint is <span style="color:#0284c7;">Ready!</span></h1>
+      <p style="color:#475569;margin:0 auto;max-width:560px;">Your watermarked preview was downloaded. Claim your clean, un-watermarked A4 PDF below.</p>
     </div>
 
-    <!-- PRIMARY VIP SUBSCRIPTION CARD -->
-    <section class="card card-hero">
-      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;">
-        <div style="flex:1;min-width:260px;">
-          <span class="pill-tag">★ RECOMMENDED • UNLIMITED 30-DAY VIP ACCESS</span>
-          <h2 style="margin:10px 0 6px;font-size:24px;">Remove Watermarks &amp; Unlock Full Audit Files</h2>
-          <p style="color:#334155;font-size:14px;margin:0 0 12px;">Get instant email delivery of clean un-watermarked A4 PDFs, complete FMEA risk matrices, RACI charts, and bilingual operator checklists for 30 days.</p>
-          <div style="font-size:28px;font-weight:800;color:#1d4ed8;" id="regionalPrice">$5.00 <span style="font-size:14px;font-weight:500;color:#475569;">/ 30 days (Cancel anytime)</span></div>
-        </div>
-        <div style="flex:1;min-width:260px;background:#fff;padding:18px;border-radius:12px;border:1px solid #bfdbfe;">
-          <label style="font-size:13px;font-weight:700;color:#1e293b;">Where should we email your clean PDF?</label>
-          <input type="email" id="vipCheckoutEmail" placeholder="name@company.com" />
-          <button class="btn-pri" onclick="startDodoCheckout()">Activate 30-Day VIP &amp; Get Clean PDF →</button>
-        </div>
-      </div>
-    </section>
+    <section class="card card-hero"></section>
 
-    <!-- 3 BEHAVIORAL TRUST PILLARS -->
-    <div class="pillars">
-      <div class="pillar"><strong>SOP Factory Certified</strong><br/><span style="color:#475569;">Validated against ISO, FSSAI, NABH &amp; SOC 2 clauses</span></div>
-      <div class="pillar"><strong>Instant Email Delivery</strong><br/><span style="color:#475569;">Clean A4 PDF sent straight to your inbox</span></div>
-      <div class="pillar"><strong>Bilingual Floor Guides</strong><br/><span style="color:#475569;">Ready for operators, nurses &amp; technicians</span></div>
+    <div class="grid-3">
+      <div class="step-card"><div class="step-num">✓ Certified Quality</div><strong>SOP Factory Certified</strong><p style="font-size:13px;color:#475569;margin:6px 0 0;">Validated against ISO, FSSAI, NABH &amp; SOC 2 clauses.</p></div>
+      <div class="step-card"><div class="step-num">⚡ Direct Dispatch</div><strong>Instant Email Delivery</strong><p style="font-size:13px;color:#475569;margin:6px 0 0;">Clean A4 PDF sent straight to your work inbox.</p></div>
+      <div class="step-card"><div class="step-num">🌐 Shop-Floor Ready</div><strong>Bilingual Floor Guides</strong><p style="font-size:13px;color:#475569;margin:6px 0 0;">Clear English + local language operator steps.</p></div>
     </div>
 
-    <!-- SECONDARY ECOSYSTEM / PARTNER UNLOCK + RETURNING VIP -->
-    <section class="card" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;">
-      <div style="flex:1;min-width:260px;">
-        <span class="pill-tag" style="background:#f3e8ff;color:#6b21a8;">👑 FREE PARTNER OPTION &amp; VIP LOOKUP</span>
-        <h3 style="margin:10px 0 6px;">Already a VIP Member or Using a Partner Trial?</h3>
-        <p id="affiliateDesc" style="color:#475569;font-size:14px;margin:0;">Our free B2B software sponsor unlock opens next week. Existing 30-day VIP members can re-send their clean PDF anytime below.</p>
-        <div id="affiliateActionBox" style="display:none;margin-top:12px;">
-          <button class="btn-out" onclick="openAffiliatePartner()">1. Start Free Partner Trial ↗</button>
-          <input type="email" id="affiliateEmail" placeholder="2. Work email used for trial" />
-          <button class="btn-pri" onclick="claimAffiliateUnlock()">Verify Trial &amp; Email PDF</button>
-        </div>
-      </div>
-      <div style="flex:1;min-width:260px;background:#f8fafc;padding:18px;border-radius:12px;border:1px solid #e2e8f0;">
-        <label style="font-size:13px;font-weight:700;">Returning 30-Day VIP Member?</label>
-        <input type="email" id="lookupEmail" placeholder="Enter your registered VIP email" />
-        <button class="btn-out" onclick="verifyReturningVip()">Resend My Clean PDF →</button>
-        <div id="statusMsg" style="font-size:13px;color:#1d4ed8;font-weight:600;margin-top:8px;"></div>
-      </div>
-    </section>
+    <div id="sfVoteBoard"></div>
   </main>
-  <script src="js/upgrade-flow.js"></script>
-  <div id="sfVoteBoard" class="wrap" style="padding-top:0;"></div>
-<script src="js/launch-grant.js"></script>
-<script src="js/vote-board.js"></script>
+
+  <script src="js/launch-grant.js"></script>
+  <script src="js/vote-board.js"></script>
 </body>
 </html>
