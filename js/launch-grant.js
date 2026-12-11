@@ -57,10 +57,12 @@ async function claimLaunchGrant() {
   msg.textContent = "Preparing your Clean Un-Watermarked 7-Step PDF...";
 
   try {
-    const res = await fetch(GRANT_API, {
-      method: "POST",
-      body: JSON.stringify({ action: "launch_grant", email, teamSize: selectedTeam, auditMonth: selectedAudit })
-    });
+      const res = await fetch(GRANT_API, {
+    method: "POST",
+    redirect: "follow",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "launch_grant", email, teamSize: selectedTeam, auditMonth: selectedAudit })
+  });
     const data = await res.json();
     const host = document.getElementById("stageOneHost");
     const dlButton = data.pdfBase64
