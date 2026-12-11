@@ -1,7 +1,7 @@
 /**
- * js/launch-grant.js — 2-Stage Progressive Unlock (Direct Download + Reciprocity Reveal)
+ * js/launch-grant.js — 2-Stage Progressive Unlock (Direct Blob Download + Reciprocity Reveal)
  */
-const GRANT_API = "https://script.google.com/macros/s/AKfycbxdNQoYCGCBGBkOQbWER1ZDV70nsJY2yJw4_3fdflOMrLNdcxAVBStm_6GzByltOy-sSQ/exec";
+const GRANT_API = "https://google.com";
 let selectedTeam = "11–50 staff";
 let selectedAudit = "1–3 Months";
 let activeEmail = "";
@@ -50,23 +50,27 @@ function pickChip(group, btn, val) {
 
 async function claimLaunchGrant() {
   const msg = document.getElementById("lgStatusMsg");
+  const btn = document.getElementById("unlockBtn");
   const email = (document.getElementById("lgEmail")?.value || "").trim();
   if (!email.includes("@")) { msg.textContent = "Please enter a valid work email address."; return; }
   activeEmail = email;
   localStorage.setItem("sf_last_email", email);
+  if (btn) btn.disabled = true;
   msg.textContent = "Preparing your Clean Un-Watermarked 7-Step PDF...";
 
   try {
-      const res = await fetch(GRANT_API, {
-    method: "POST",
-    redirect: "follow",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ action: "launch_grant", email, teamSize: selectedTeam, auditMonth: selectedAudit })
-  });
+    const res = await fetch(GRANT_API, {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "launch_grant", email, teamSize: selectedTeam, auditMonth: selectedAudit })
+    });
     const data = await res.json();
     const host = document.getElementById("stageOneHost");
+
+    window._latestSopPdf = data.pdfBase64 ? { b64: data.pdfBase64, name: data.fileName || "SOP_Factory_Certified.pdf" } : null;
     const dlButton = data.pdfBase64
-      ? `<a href="data:application/pdf;base64,${data.pdfBase64}" download="SOP_Factory_Certified.pdf" class="btn-pri" style="background:#059669;margin-top:10px;">⬇ Download Clean 7-Step PDF Now</a>`
+      ? `<button type="button" onclick="triggerBlobPdfDownload()" class="btn-pri" style="background:#059669;margin-top:12px;">⬇ Download Clean 7-Step PDF Now</button>`
       : `<div style="font-size:13px;color:#065f46;margin-top:8px;">✓ Clean PDF dispatched to <strong>${email}</strong></div>`;
 
     host.innerHTML = `
@@ -76,10 +80,14 @@ async function claimLaunchGrant() {
         ${dlButton}
       </div>`;
 
-    // Reveal Stage 2 (Feedback, Colleague Share & Voting Board)
+    if (data.pdfBase64) triggerBlobPdfDownload();
+
     const stageTwo = document.getElementById("stageTwoHost");
     if (stageTwo) stageTwo.style.display = "block";
-  } catch (err) { msg.textContent = "Network error. Please retry."; }
+  } catch (err) {
+    if (btn) btn.disabled = false;
+    msg.textContent = "Network error. Please retry.";
+  }
 }
 
 async function sendStageTwoBonus() {
@@ -87,6 +95,8 @@ async function sendStageTwoBonus() {
   bonusMsg.textContent = "Saving...";
   await fetch(GRANT_API, {
     method: "POST",
+    redirect: "follow",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
       action: "launch_grant",
       email: activeEmail,
@@ -95,4 +105,16 @@ async function sendStageTwoBonus() {
     })
   });
   bonusMsg.textContent = "✓ Thank you! Your input has been recorded.";
+}
+
+function triggerBlobPdfDownload() {
+  if (!window._latestSopPdf) return;
+  const bytes = atob(window._latestSopPdf.b64);
+  const arr = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+  const blob = new Blob([arr], { type: "application/pdf" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = window._latestSopPdf.name;
+  a.click();
 }
