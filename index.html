@@ -1141,13 +1141,22 @@ document.getElementById("progressStatusLabel").textContent = "All 6 Stages Valid
       }
     });
 function renderReviewPage(data) {
-document.getElementById("landingSection").style.display = "none";
-document.getElementById("reviewSection").style.display = "block";
-document.getElementById("scoreBadge").textContent = "✓ SOP Factory Certified";
-document.getElementById("revBadge").textContent = "Revision " + data.revisionCount + " of 3";
-document.getElementById("sopOutputContainer").innerHTML = data.sopHtml;
-if (typeof activatePreviewShield === "function") activatePreviewShield("#sopOutputContainer", document.getElementById("userEmail")?.value || "");
-window.scrollTo({ top: 0, behavior: "smooth" });
+  const landing = document.getElementById("landingSection");
+  const review = document.getElementById("reviewSection");
+  const score = document.getElementById("scoreBadge");
+  const rev = document.getElementById("revBadge");
+  const out = document.getElementById("sopOutputContainer");
+
+  if (landing) landing.style.display = "none";
+  if (review) review.style.display = "block";
+  if (score) score.textContent = "✓ SOP Factory Certified";
+  if (rev) rev.textContent = "Revision " + (data.revisionCount || 0) + " of 3";
+  if (out) out.innerHTML = data.sopHtml || "";
+
+  if (typeof activatePreviewShield === "function") {
+    activatePreviewShield("#sopOutputContainer", document.getElementById("userEmail")?.value || "");
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
     async function submitRevision() {
       const notes = document.getElementById("revisionNotes").value.trim();
