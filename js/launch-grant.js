@@ -1,98 +1,96 @@
 /**
- * js/launch-grant.js — High-Conversion Psychological Value-Exchange Unlock
- * Set LAUNCH_GRANT_MODE = false when Dodo Payments KYC approves to restore paid checkout.
+ * js/launch-grant.js — 2-Stage Progressive Unlock (Direct Download + Reciprocity Reveal)
  */
-const LAUNCH_GRANT_MODE = true;
 const GRANT_API = "https://google.com";
-
 let selectedTeam = "11–50 staff";
 let selectedAudit = "1–3 Months";
+let activeEmail = "";
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (!LAUNCH_GRANT_MODE) return;
-  const heroCard = document.querySelector(".card-hero");
-  if (!heroCard) return;
-
+  const host = document.getElementById("stageOneHost");
+  if (!host) return;
   const params = new URLSearchParams(window.location.search);
   const preEmail = params.get("email") || localStorage.getItem("sf_last_email") || "";
 
-  heroCard.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-      <span class="pill-tag" style="background:#dcfce7;color:#166534;">🎁 FOUNDER'S LAUNCH GRANT • FREE CLEAN PDF</span>
-     <span style="font-size:12px;font-weight:700;color:#0284c7;">● Early-Access Founder's Batch</span>
-    </div>
-    <h2 style="margin:4px 0 6px;font-size:24px;color:#0f172a;">Your Clean 7-Step SOP is Ready to Unlock</h2>
-    <p style="color:#475569;font-size:14px;margin:0 0 18px;">Your organisation profile is already linked. Tap 2 quick options below so we tailor your audit package and email your un-watermarked A4 PDF immediately.</p>
-
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;display:grid;gap:14px;">
+  host.innerHTML = `
+    <div style="display:grid;gap:16px;">
       <div>
-        <label style="font-size:12.5px;font-weight:700;color:#0f172a;display:block;margin-bottom:4px;">1. Where should we send your Clean PDF? *</label>
-        <input type="email" id="lgEmail" value="${preEmail}" placeholder="name@yourcompany.com" style="margin:0;" />
+        <label class="field-lbl">1. Work Email (for instant download &amp; backup copy) *</label>
+        <input type="email" id="lgEmail" value="${preEmail}" placeholder="name@yourcompany.com" />
       </div>
-
       <div>
-        <label style="font-size:12.5px;font-weight:700;color:#0f172a;display:block;margin-bottom:6px;">2. Team size using this SOP (Tap one):</label>
-        <div id="teamPills" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <label class="field-lbl">2. Team size using this SOP:</label>
+        <div class="chip-row">
           ${["1–10 staff", "11–50 staff", "51–200 staff", "200+ enterprise"].map(t =>
-            `<button type="button" onclick="pickChip('team', this, '${t}')" style="padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;border:1.5px solid ${t === selectedTeam ? "#0284c7" : "#cbd5e1"};background:${t === selectedTeam ? "#0284c7" : "#f8fafc"};color:${t === selectedTeam ? "#fff" : "#334155"};">${t}</button>`
+            `<button type="button" class="chip ${t === selectedTeam ? "active" : ""}" onclick="pickChip('team', this, '${t}')">${t}</button>`
           ).join("")}
         </div>
       </div>
-
       <div>
-        <label style="font-size:12.5px;font-weight:700;color:#0f172a;display:block;margin-bottom:6px;">3. Next compliance audit window (Tap one):</label>
-        <div id="auditPills" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <label class="field-lbl">3. Next compliance audit timeline:</label>
+        <div class="chip-row">
           ${["This Month", "1–3 Months", "3–6 Months", "Internal SOP Only"].map(a =>
-            `<button type="button" onclick="pickChip('audit', this, '${a}')" style="padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;border:1.5px solid ${a === selectedAudit ? "#0284c7" : "#cbd5e1"};background:${a === selectedAudit ? "#0284c7" : "#f8fafc"};color:${a === selectedAudit ? "#fff" : "#334155"};">${a}</button>`
+            `<button type="button" class="chip ${a === selectedAudit ? "active" : ""}" onclick="pickChip('audit', this, '${a}')">${a}</button>`
           ).join("")}
         </div>
       </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
-        <div>
-          <label style="font-size:12px;font-weight:700;color:#475569;display:block;margin-bottom:4px;">Co-Design Note (Optional)</label>
-          <input type="text" id="lgFeedback" placeholder="1 thing you wish this SOP also included?" style="margin:0;" />
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:700;color:#475569;display:block;margin-bottom:4px;">Share Free Grant with a Colleague(Optional)</label>
-          <input type="text" id="lgReferrals" placeholder="colleague@company.com" style="margin:0;" />
-        </div>
-      </div>
-
-      <button type="button" class="btn-pri" style="font-size:16px;padding:15px;" onclick="claimLaunchGrant()">✓ Email My Clean Un-Watermarked PDF Now →</button>
+      <button type="button" class="btn-pri" id="unlockBtn" style="width:100%;font-size:16px;padding:15px;" onclick="claimLaunchGrant()">
+        Unlock &amp; Activate Clean PDF Download →
+      </button>
       <div id="lgStatusMsg" style="font-size:13.5px;font-weight:700;color:#0284c7;text-align:center;"></div>
-    </div>
-  `;
+    </div>`;
 });
 
 function pickChip(group, btn, val) {
   if (group === "team") selectedTeam = val;
   if (group === "audit") selectedAudit = val;
-  btn.parentElement.querySelectorAll("button").forEach(b => {
-    b.style.background = "#f8fafc"; b.style.color = "#334155"; b.style.borderColor = "#cbd5e1";
-  });
-  btn.style.background = "#0284c7"; btn.style.color = "#fff"; btn.style.borderColor = "#0284c7";
+  btn.parentElement.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
 }
 
 async function claimLaunchGrant() {
   const msg = document.getElementById("lgStatusMsg");
   const email = (document.getElementById("lgEmail")?.value || "").trim();
-  if (!email.includes("@")) { msg.textContent = "Please enter your work email address."; return; }
+  if (!email.includes("@")) { msg.textContent = "Please enter a valid work email address."; return; }
+  activeEmail = email;
   localStorage.setItem("sf_last_email", email);
-  msg.textContent = "Linking your SOP record & sending Clean A4 PDF...";
+  msg.textContent = "Preparing your Clean Un-Watermarked 7-Step PDF...";
+
   try {
     const res = await fetch(GRANT_API, {
       method: "POST",
-      body: JSON.stringify({
-        action: "launch_grant",
-        email,
-        teamSize: selectedTeam,
-        auditMonth: selectedAudit,
-        feedback: (document.getElementById("lgFeedback")?.value || "").trim(),
-        referrals: (document.getElementById("lgReferrals")?.value || "").trim()
-      })
+      body: JSON.stringify({ action: "launch_grant", email, teamSize: selectedTeam, auditMonth: selectedAudit })
     });
     const data = await res.json();
-    msg.textContent = data.message || "✓ Clean PDF dispatched!";
+    const host = document.getElementById("stageOneHost");
+    const dlButton = data.pdfBase64
+      ? `<a href="data:application/pdf;base64,${data.pdfBase64}" download="SOP_Factory_Certified.pdf" class="btn-pri" style="background:#059669;margin-top:10px;">⬇ Download Clean 7-Step PDF Now</a>`
+      : `<div style="font-size:13px;color:#065f46;margin-top:8px;">✓ Clean PDF dispatched to <strong>${email}</strong></div>`;
+
+    host.innerHTML = `
+      <div class="download-banner">
+        <strong style="font-size:18px;color:#065f46;">✓ Your Clean 7-Step SOP is Unlocked!</strong>
+        <p style="margin:6px 0;font-size:13.5px;color:#047857;">${data.message || ""}</p>
+        ${dlButton}
+      </div>`;
+
+    // Reveal Stage 2 (Feedback, Colleague Share & Voting Board)
+    const stageTwo = document.getElementById("stageTwoHost");
+    if (stageTwo) stageTwo.style.display = "block";
   } catch (err) { msg.textContent = "Network error. Please retry."; }
+}
+
+async function sendStageTwoBonus() {
+  const bonusMsg = document.getElementById("bonusMsg");
+  bonusMsg.textContent = "Saving...";
+  await fetch(GRANT_API, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "launch_grant",
+      email: activeEmail,
+      feedback: (document.getElementById("lgFeedback")?.value || "").trim(),
+      referrals: (document.getElementById("lgReferrals")?.value || "").trim()
+    })
+  });
+  bonusMsg.textContent = "✓ Thank you! Your input has been recorded.";
 }
