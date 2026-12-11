@@ -930,13 +930,13 @@
       document.getElementById("customStandard").style.display = val === "Other" ? "block" : "none";
     }
     function appendChip(inputId, text) {
-      const el = document.getElementById(inputId), cur = el.value.trim();
+      const el = document.getElementById(inputId), cur = el?.value?.trim() || "";
       if (!cur) el.value = text;
       else if (!cur.includes(text)) el.value = cur + (cur.endsWith(".") ? " " : ", ") + text;
     }
         function nextWizStep(targetStep) {
       if (targetStep === 2) {
-        if (!document.getElementById("companyName").value.trim()) {
+        if (!document.getElementById("companyName")?.value?.trim() || "") {
           alert("Please enter your organisation name first.");
           document.getElementById("companyName").focus();
           return;
@@ -951,7 +951,7 @@
         return;
       }
       if (targetStep === 4) {
-        if (!document.getElementById("bottleneck").value.trim()) {
+        if (!document.getElementById("bottleneck")?.value?.trim() || "") {
           alert("Please describe your workflow steps and acceptance limits before reviewing.");
           document.getElementById("bottleneck").focus();
           return;
@@ -996,14 +996,14 @@
     }
 
     function populateWizardSummary() {
-      const org = document.getElementById("companyName").value.trim() || "—";
+      const org = document.getElementById("companyName")?.value?.trim() || "" || "—";
       const secVal = document.getElementById("sector").value;
       const stdVal = document.getElementById("standard").value;
-      const wf = document.getElementById("bottleneck").value.trim();
+      const wf = document.getElementById("bottleneck")?.value?.trim() || "";
       document.getElementById("sumOrg").textContent = org;
-      document.getElementById("sumSector").textContent = secVal === "Other" ? (document.getElementById("customSector").value.trim() || "Other") : secVal;
-      document.getElementById("sumStandard").textContent = stdVal === "Other" ? (document.getElementById("customStandard").value.trim() || "Custom Standard") : stdVal;
-      document.getElementById("sumTools").textContent = document.getElementById("tools").value.trim() || "Standard operational tools";
+      document.getElementById("sumSector").textContent = secVal === "Other" ? (document.getElementById("customSector")?.value?.trim() || "" || "Other") : secVal;
+      document.getElementById("sumStandard").textContent = stdVal === "Other" ? (document.getElementById("customStandard")?.value?.trim() || "" || "Custom Standard") : stdVal;
+      document.getElementById("sumTools").textContent = document.getElementById("tools")?.value?.trim() || "" || "Standard operational tools";
       document.getElementById("sumWorkflow").textContent = wf.length > 140 ? wf.slice(0, 140) + "..." : wf;
     }
     function openRevisionDrawer() {
@@ -1109,12 +1109,12 @@ document.getElementById("progressStatusLabel").textContent = "All 6 Stages Valid
         const secVal = document.getElementById("sector").value, stdVal = document.getElementById("standard").value;
         const payload = {
           action: "generate",
-          companyName: document.getElementById("companyName").value.trim(),
-          sector: secVal === "Other" ? (document.getElementById("customSector").value.trim() || "General Operations") : secVal,
-          standard: stdVal === "Other" ? (document.getElementById("customStandard").value.trim() || "Internal Standard") : stdVal,
-          bottleneck: document.getElementById("bottleneck").value.trim(),
-          tools: document.getElementById("tools").value.trim(),
-          remarks: document.getElementById("remarks").value.trim(),
+          companyName: document.getElementById("companyName")?.value?.trim() || "",
+          sector: secVal === "Other" ? (document.getElementById("customSector")?.value?.trim() || "" || "General Operations") : secVal,
+          standard: stdVal === "Other" ? (document.getElementById("customStandard")?.value?.trim() || "" || "Internal Standard") : stdVal,
+          bottleneck: document.getElementById("bottleneck")?.value?.trim() || "",
+          tools: document.getElementById("tools")?.value?.trim() || "",
+          remarks: document.getElementById("remarks")?.value?.trim() || "",
           localLanguage: detectLocalLanguageContext(),
           attachment: attachmentObj
         };
@@ -1274,7 +1274,7 @@ if (params.get("open") === "1") openFormModal();
       if (targetStep === 2) {
         var org = document.getElementById("companyName");
         var sec = document.getElementById("sector");
-        if (!org || !org.value.trim()) {
+        if (!org || !org?.value?.trim() || "") {
           alert("Please enter your organisation name first.");
           if (org) org.focus();
           return;
@@ -1293,7 +1293,7 @@ if (params.get("open") === "1") openFormModal();
       }
       if (targetStep === 4) {
         var wf = document.getElementById("bottleneck");
-        if (!wf || !wf.value.trim()) {
+        if (!wf || !wf?.value?.trim() || "") {
           alert("Please describe your workflow steps and acceptance limits before reviewing.");
           if (wf) wf.focus();
           return;
