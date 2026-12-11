@@ -31,7 +31,7 @@
         <a href="${howHref}">How It Works</a>
         <a href="${faqHref}">FAQ</a>
       </nav>
-      <a href="upgrade.html" class="vip-pill">👑 30-Day VIP Pass</a>
+     <a href="index.html" class="vip-pill">✨ New SOP Blueprint</a>
     </div>
     ${isHub ? '<nav class="nav-bar" id="hubNav"></nav>' : ""}
   </header>`;
