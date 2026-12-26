@@ -22,3 +22,7 @@ body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg);
 .step-num { font-size: 11px; font-weight: 800; color: var(--pri); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
 .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 22px; box-shadow: 0 2px 12px rgba(15,23,42,0.025); }
 @media (max-width: 760px) { .topbar-inner { grid-template-columns: 1fr auto; } .nav-links { display: none; } .grid-3 { grid-template-columns: 1fr; } .hero-box h1 { font-size: 26px; } }
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
