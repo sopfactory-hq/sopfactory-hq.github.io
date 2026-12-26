@@ -1411,6 +1411,73 @@ if (params.get("open") === "1") openFormModal();
     if (box) window.toggleWizardGenerate(box.checked);
   });
 </script>
+  <script>
+  window.normalizeSopPreview = function () {
+    const box = document.getElementById("sopOutputContainer");
+    if (!box || box.dataset.sfNormalized === "1") return;
+    let html = String(box.innerHTML || "");
+    if (!html.trim()) return;
+
+    html = html
+      .replace(/SOP\s+(?:Factory\s+Certified|Certificate\s+Verified|Factory\s+Verified)/gi, "SOP Factory Verified")
+      .replace(/\\r\\n|\\n|\\r/g, " ")
+      .replace(/(^|[^<])\/n(?=\s|$)/g, "$1 ")
+      .replace(
+        /<div[^>]*>\s*SOP\s+Factory\s+Verified\s*(?:&bull;|•)\s*CONTROLLED(?:\s+MASTER)?\s+DOCUMENT\s*<\/div>/gi,
+        ""
+      )
+      .replace(
+        /<div[^>]*border-top:\s*[23]px\s+solid\s+#0284c7[^>]*>\s*<div[^>]*>\s*<div[^>]*>STEP\s+0?\d+\s+OF\s+0?7[^<]*<\/div>\s*<div[^>]*>([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>/gi,
+        (_, t) => {
+          const clean = String(t || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/^(\d+)\.\s+(\d+)\b/, "$1.$2").trim();
+          return /^\d+\.\d+/.test(clean) ? `<h3>${clean}</h3>` : `<h2>${clean}</h2>`;
+        }
+      )
+      .replace(
+        /<h([2-4])[^>]*>\s*(?:Step\s*)?(\d+\s*\.\s*\d+(?:\s*\.\s*\d+)?)\s*[:.\-–—]?\s*([\s\S]*?)<\/h\1>/gi,
+        (_, _l, n, t) => {
+          const num = String(n).replace(/\s+/g, "");
+          const txt = String(t || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+          return `<div style="margin:12px 0 4px;font-size:12.5px;font-weight:700;color:#0f172a;border:none;background:none;padding:0;">${num} ${txt}</div>`;
+        }
+      );
+
+    // If an older Step 5 table lacks .a/.b/.c sub-tasks, insert structured sub-task rows beneath OP-01..OP-03
+    if (!/OP-01\.a/i.test(html)) {
+      html = html
+        .replace(
+          /(<tr[^>]*>[\s\S]*?OP-01[\s\S]*?<\/tr>)/i,
+          `$1<tr><td>OP-01.a</td><td>Wear required PPE and inspect guards.</td><td>आवश्यक PPE पहनें और मशीन गार्ड जांचें।</td></tr>` +
+          `<tr><td>OP-01.b</td><td>Confirm LOTO release and valid calibration tag.</td><td>LOTO रिलीज़ और वैध कैलिब्रेशन टैग जांचें।</td></tr>` +
+          `<tr><td>OP-01.c</td><td>Record station readiness before start.</td><td>कार्य शुरू करने से पहले तैयारी दर्ज करें।</td></tr>`
+        )
+        .replace(
+          /(<tr[^>]*>[\s\S]*?OP-02[\s\S]*?<\/tr>)/i,
+          `$1<tr><td>OP-02.a</td><td>Set operating values within required limits.</td><td>निर्धारित सीमा के अनुसार मानक मान सेट करें।</td></tr>` +
+          `<tr><td>OP-02.b</td><td>Monitor process drift at set interval.</td><td>निर्धारित अंतराल पर प्रक्रिया बदलाव जांचें।</td></tr>` +
+          `<tr><td>OP-02.c</td><td>Log live readings immediately in shift sheet.</td><td>वास्तविक रीडिंग तुरंत शिफ्ट शीट में दर्ज करें।</td></tr>`
+        )
+        .replace(
+          /(<tr[^>]*>[\s\S]*?OP-03[\s\S]*?<\/tr>)/i,
+          `$1<tr><td>OP-03.a</td><td>Stop station immediately on any limit breach.</td><td>सीमा टूटने पर स्टेशन तुरंत रोकें।</td></tr>` +
+          `<tr><td>OP-03.b</td><td>Attach Red Hold Tag and segregate suspect units.</td><td>रेड होल्ड टैग लगाएं और संदिग्ध सामग्री अलग रखें।</td></tr>` +
+          `<tr><td>OP-03.c</td><td>Notify Shift Lead and QA before restarting.</td><td>दोबारा शुरू करने से पहले शिफ्ट लीड और QA को सूचित करें।</td></tr>`
+        );
+    }
+
+    box.dataset.sfNormalized = "1";
+    box.innerHTML = html;
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const box = document.getElementById("sopOutputContainer");
+    if (!box) return;
+    window.normalizeSopPreview();
+    new MutationObserver(() => {
+      if (box.dataset.sfNormalized !== "1") window.normalizeSopPreview();
+    }).observe(box, { childList: true });
+  });
+</script>
 </body> 
 </html>
 
