@@ -6,7 +6,7 @@ const REGULATIONS_DB = {
     code: "ISO 9001:2015",
     sector: "Manufacturing",
     title: "ISO 9001:2015 Quality Management SOP & FMEA Generator",
-    subtitle: "Generate audit-ready Clause 8.5 operational procedures, RACI matrices, and RPN risk logs in 30 seconds.",
+    subtitle: "Generate structured 7-step Clause 8.5 operational procedures, RACI matrices, and FMEA RPN logs.",
     clauses: [
       ["Clause 7.5", "Documented Information Control & Revision History"],
       ["Clause 8.5.1", "Control of Production & Service Provision"],
@@ -14,7 +14,7 @@ const REGULATIONS_DB = {
     ],
     fmea: ["Calibration drift on critical gauge", "S:8 × O:4 × D:3 = RPN 96 (High)"],
     faqQ: "Does this SOP include ISO 9001 revision control and FMEA?",
-    faqA: "Yes. Every generated SOP scores >95/100 on our audit gate and includes revision blocks, RACI tables, and FMEA RPN scoring."
+    faqA: "Yes. Every draft follows our 7-step SOP Factory Verified template structure with revision blocks, RACI tables, FMEA RPN entries, and verification markers for review by a qualified person before use."
   },
   "fssai-haccp": {
     code: "FSSAI & HACCP",
@@ -28,13 +28,13 @@ const REGULATIONS_DB = {
     ],
     fmea: ["Chiller temperature excursion >8°C", "S:9 × O:4 × D:2 = RPN 72 (Critical)"],
     faqQ: "Are operator checklists generated in bilingual format for kitchen staff?",
-    faqA: "Yes. Part B generates a clear bilingual shop-floor guide so line operators can follow hygiene and CCP steps without language barriers."
+    faqA: "Yes. Step 5 generates a text-only bilingual shop-floor guide pairing active English with your local language so line operators can follow hygiene and CCP steps clearly."
   },
   "nabh-hospital": {
     code: "NABH & WHO GDP",
     sector: "Healthcare & Hospital",
     title: "NABH Hospital & WHO GDP Cold-Chain SOP Generator",
-    subtitle: "Build clinical ward protocols, high-alert medication SOPs, and biomedical waste checklists ready for NABH assessors.",
+    subtitle: "Build clinical ward protocols, high-alert medication SOPs, and biomedical waste checklists for NABH review.",
     clauses: [
       ["MOM Chapter", "Management of Medication & LASA Drug Segregation"],
       ["HIC Chapter", "Hospital Infection Control & Biomedical Waste"],
@@ -48,15 +48,15 @@ const REGULATIONS_DB = {
     code: "SOC 2 & ISO 27001",
     sector: "IT & SaaS",
     title: "SOC 2 Type II & ISO 27001 Security SOP Generator",
-    subtitle: "Generate auditor-ready Access Control, Employee Offboarding, and Incident Response SOPs for SaaS & IT teams.",
+    subtitle: "Generate structured Access Control, Employee Offboarding, and Incident Response SOPs for SaaS & IT teams.",
     clauses: [
       ["CC6.1 / Annex A.9", "Role-Based Access Control (RBAC) & MFA Enforcement"],
       ["CC6.2 / Annex A.7", "Zero-Hour Employee Offboarding & Token Revocation"],
       ["CC7.3 / Annex A.16", "Security Incident Escalation & Breach Notification"]
     ],
     fmea: ["Orphaned admin API key post-offboarding", "S:9 × O:4 × D:4 = RPN 144 (Critical)"],
-    faqQ: "Are these IT policies formatted for SOC 2 and ISO 27001 auditors?",
-    faqA: "Yes. Each SOP maps controls directly to trust service criteria with clear RACI ownership and verification checklists."
+    faqQ: "Are these IT policies formatted for SOC 2 and ISO 27001 reviews?",
+    faqA: "Yes. Each draft maps controls to trust service criteria with clear RACI ownership, verification markers, and shift checklists."
   },
   "osha-ehs": {
     code: "OSHA & EHS",
@@ -70,13 +70,13 @@ const REGULATIONS_DB = {
     ],
     fmea: ["Stored pneumatic energy release during maintenance", "S:10 × O:3 × D:3 = RPN 90 (Critical)"],
     faqQ: "Does the OSHA SOP include bilingual warnings for factory technicians?",
-    faqA: "Yes. Part B outputs high-visibility safety warnings and step-by-step bilingual LOTO instructions for floor technicians."
+    faqA: "Yes. Step 5 outputs structured bilingual LOTO and safety instructions pairing active English with your local floor language."
   },
   "internal-sops": {
     code: "Internal SOPs",
     sector: "All Industries",
     title: "Internal Company SOP & Workflow Playbook Generator",
-    subtitle: "Standardize employee onboarding, IT support, procurement approvals, and shift handovers into >95/100 step-by-step SOPs.",
+    subtitle: "Standardize employee onboarding, IT support, procurement approvals, and shift handovers into 7-step SOP Factory Verified drafts.",
     clauses: [
       ["HR & Onboarding", "New Hire Day-1 Access, Policy Sign-Off & Role Training"],
       ["Finance & Procurement", "3-Way Invoice Matching, Vendor Onboarding & Expense Approval"],
@@ -84,13 +84,13 @@ const REGULATIONS_DB = {
     ],
     fmea: ["Missed shift handover causing 4-hour production delay", "S:7 × O:5 × D:3 = RPN 105 (High)"],
     faqQ: "Can I generate custom internal SOPs without selecting a formal regulatory standard?",
-    faqA: "Yes. Select Custom / Internal SOP in the wizard and describe your exact team workflow to generate a management SOP, RACI chart, and bilingual checklist."
+    faqA: "Yes. Select Custom / Internal SOP in the wizard and describe your exact team workflow to generate a 7-step SOP draft, RACI chart, and bilingual guide."
   },
   "other-compliances": {
     code: "Global Compliances",
     sector: "Multi-Sector",
     title: "Custom Global Compliance SOP Generator (IATF, AS9100, GDPR & More)",
-    subtitle: "Build audit-ready documentation for IATF 16949, AS9100, ISO 14001, ISO 45001, BRCGS, GDPR, and regional statutory frameworks.",
+    subtitle: "Build structured documentation for IATF 16949, AS9100, ISO 14001, ISO 45001, BRCGS, GDPR, and regional statutory frameworks.",
     clauses: [
       ["IATF 16949 / AS9100", "PPAP, Control Plans, FMEA & Aerospace/Automotive Traceability"],
       ["ISO 14001 / ISO 45001", "Environmental Aspect-Impact & Occupational Health Risk Controls"],
@@ -98,6 +98,6 @@ const REGULATIONS_DB = {
     ],
     fmea: ["Uncontrolled document revision used during external customer audit", "S:8 × O:3 × D:4 = RPN 96 (High)"],
     faqQ: "How do I generate an SOP for a compliance framework not listed in the main tabs?",
-    faqA: "Click Build Your Custom SOP Now, type the exact standard name (such as IATF 16949 or GDPR) in the wizard, and our AI maps its specific clauses automatically."
+    faqA: "Click Create Your Custom SOP Blueprint, type the exact standard name (such as IATF 16949 or GDPR) in the wizard, and review the mapped placeholders before use."
   }
 };
