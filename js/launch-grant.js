@@ -1,5 +1,5 @@
 /**
- * js/launch-grant.js — Email-Gated Instant Blob PDF Download (No User Email Sent)
+ * js/launch-grant.js — Record-Linked Instant Blob PDF Download (No User Email Sent)
  */
 const GRANT_DEPLOY_ID = "AKfycbxdNQoYCGCBGBkOQbWER1ZDV70nsJY2yJw4_3fdflOMrLNdcxAVBStm_6GzByltOy-sSQ";
 const GRANT_API =
@@ -11,6 +11,7 @@ const GRANT_API =
 let selectedTeam = "11–50 staff";
 let selectedAudit = "1–3 Months";
 let activeEmail = "";
+let activeRecordId = "";
 
 document.addEventListener("DOMContentLoaded", () => {
   const host = document.getElementById("stageOneHost");
@@ -21,11 +22,21 @@ document.addEventListener("DOMContentLoaded", () => {
     sessionStorage.getItem("sf_work_email") ||
     localStorage.getItem("sf_last_email") ||
     "";
+  activeRecordId = String(
+    params.get("recordId") ||
+      sessionStorage.getItem("sf_record_id") ||
+      localStorage.getItem("sf_last_record_id") ||
+      ""
+  ).trim();
+  if (activeRecordId) {
+    sessionStorage.setItem("sf_record_id", activeRecordId);
+    localStorage.setItem("sf_last_record_id", activeRecordId);
+  }
 
   host.innerHTML = `
     <div style="display:grid;gap:16px;">
       <div>
-        <label class="field-lbl">1. Work Email (for instant PDF download) *</label>
+        <label class="field-lbl">1. Work Email (for record &amp; instant PDF download) *</label>
         <input type="email" id="lgEmail" value="${preEmail.replace(/"/g, "&quot;")}" placeholder="name@yourcompany.com" />
       </div>
       <div>
@@ -70,7 +81,7 @@ async function claimLaunchGrant() {
   sessionStorage.setItem("sf_work_email", email);
   localStorage.setItem("sf_last_email", email);
   if (btn) btn.disabled = true;
-  if (msg) msg.textContent = "Starting download of your SOP Factory Certified 7-Step PDF...";
+  if (msg) msg.textContent = "Starting download of your SOP Factory Verified 7-Step PDF...";
 
   try {
     const res = await fetch(GRANT_API, {
@@ -79,6 +90,7 @@ async function claimLaunchGrant() {
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         action: "launch_grant",
+        recordId: activeRecordId,
         email,
         teamSize: selectedTeam,
         auditMonth: selectedAudit,
@@ -92,7 +104,7 @@ async function claimLaunchGrant() {
 
     window._latestSopPdf = {
       b64: String(data.pdfBase64).replace(/^data:application\/pdf;base64,/, "").trim(),
-      name: data.fileName || "SOP_Factory_Certified.pdf"
+      name: data.fileName || "SOP_Factory_Verified.pdf"
     };
     triggerBlobPdfDownload();
 
@@ -100,7 +112,7 @@ async function claimLaunchGrant() {
     if (host) {
       host.innerHTML = `
         <div class="download-banner">
-          <strong style="font-size:18px;color:#065f46;">✓ Your SOP Factory Certified 7-Step PDF is Downloading!</strong>
+          <strong style="font-size:18px;color:#065f46;">✓ Your SOP Factory Verified 7-Step PDF is Downloading!</strong>
           <p style="margin:6px 0;font-size:13.5px;color:#047857;">Saved directly to your device (${window._latestSopPdf.name}).</p>
           <button type="button" onclick="triggerBlobPdfDownload()" class="btn-pri" style="background:#0284c7;margin-top:12px;">⬇ Download PDF Again</button>
         </div>`;
@@ -123,6 +135,7 @@ async function sendStageTwoBonus() {
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
       action: "launch_grant",
+      recordId: activeRecordId,
       email: activeEmail,
       sendEmail: false,
       feedback: String(document.getElementById("lgFeedback")?.value || "").trim(),
