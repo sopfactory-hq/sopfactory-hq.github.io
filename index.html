@@ -1145,6 +1145,10 @@ document.getElementById("progressStatusLabel").textContent = "All 6 Stages Valid
         const data = await res.json();
         if (data.success) {
           currentRecordId = data.recordId; isGenerating = false; stopProgressTracker(true); closeFormModal(); renderReviewPage(data);
+          if (currentRecordId) {
+  sessionStorage.setItem("sf_record_id", String(currentRecordId).trim());
+  localStorage.setItem("sf_last_record_id", String(currentRecordId).trim());
+}
         } else {
           stopProgressTracker(false); alert("Generation Error: " + (data.error || "Please try again."));
         }
@@ -1266,9 +1270,16 @@ window.approveAndDownloadPdf = async function () {
   if (rawEmail) {
     sessionStorage.setItem("sf_work_email", rawEmail);
   }
-  window.location.href = rawEmail
-    ? "upgrade.html?email=" + encodeURIComponent(rawEmail)
-    : "upgrade.html";
+ const recId = String(
+  currentRecordId ||
+    sessionStorage.getItem("sf_record_id") ||
+    localStorage.getItem("sf_last_record_id") ||
+    ""
+).trim();
+const q = new URLSearchParams();
+if (recId) q.set("recordId", recId);
+if (rawEmail) q.set("email", rawEmail);
+window.location.href = q.toString() ? "upgrade.html?" + q.toString() : "upgrade.html";
 };
 function loadScriptSafe(libPath) {
 return new Promise((resolve, reject) => {
