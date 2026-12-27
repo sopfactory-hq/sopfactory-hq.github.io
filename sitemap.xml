@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sopfactory-hq.github.io/</loc>
     <lastmod>2026-12-27</lastmod>
@@ -7,55 +7,55 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://sopfactory-hq.github.io/upgrade.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://sopfactory-hq.github.io/terms.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://sopfactory-hq.github.io/hub.html?reg=iso-9001</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://sopfactory-hq.github.io/hub.html?reg=fssai-haccp</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://sopfactory-hq.github.io/hub.html?reg=nabh-hospital</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://sopfactory-hq.github.io/hub.html?reg=soc2-iso27001</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://sopfactory-hq.github.io/hub.html?reg=osha-ehs</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://sopfactory-hq.github.io/hub.html?reg=internal-sops</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://sopfactory-hq.github.io/hub.html?reg=other-compliances</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
