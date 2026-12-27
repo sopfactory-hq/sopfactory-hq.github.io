@@ -5,8 +5,13 @@
   const host = document.getElementById("sfHeaderHost");
   if (!host) return;
 
-  const isHub = location.pathname.includes("hub.html");
-  const isHome = !isHub && !location.pathname.includes("upgrade.html") && !location.pathname.includes("log.html");
+  const path = location.pathname || "";
+  const isHub = path.includes("hub.html");
+  const isHome =
+    !isHub &&
+    !path.includes("upgrade.html") &&
+    !path.includes("terms.html") &&
+    !path.includes("log.html");
   const howHref = isHome ? "#howItWorks" : "index.html#howItWorks";
   const faqHref = isHome ? "#faqSection" : "index.html#faqSection";
 
@@ -27,11 +32,11 @@
         <span>SOP Factory<span class="brand-sub">Create • Customize • Comply</span></span>
       </a>
       <nav class="nav-links">
-        <a href="hub.html?std=iso-9001" class="${isHub ? "curr" : ""}">Compliance Hubs</a>
+        <a href="hub.html?reg=iso-9001" class="${isHub ? "curr" : ""}">Compliance Hubs</a>
         <a href="${howHref}">How It Works</a>
         <a href="${faqHref}">FAQ</a>
       </nav>
-     <a href="index.html" class="vip-pill">✨ New SOP Blueprint</a>
+      <a href="index.html" class="vip-pill">✨ New SOP Blueprint</a>
     </div>
     ${isHub ? '<nav class="nav-bar" id="hubNav"></nav>' : ""}
   </header>`;
