@@ -171,5 +171,86 @@
     const pUrl = "https://" + ["go", "zoho", "com"].join(".") + "/HYWH";
     document.getElementById("sf-partner-note").innerHTML = 'Preferred Partner (disclosed affiliate link): <a href="' + pUrl + '" target="_blank" rel="noopener sponsored">Zoho Projects Plus</a>.';
   </script>
+<style id="sfAll7ScrollCueCss">
+  .sf-all7-wrap { position: relative; margin: 0 0 20px; }
+  .sf-all7-wrap nav.sf-all7-bar { margin: 0; }
+  .sf-scroll-cue { display: none; }
+  @media (max-width: 768px) {
+    .sf-all7-wrap nav.sf-all7-bar {
+      padding-left: 28px;
+      padding-right: 28px;
+      scroll-behavior: smooth;
+    }
+    .sf-scroll-cue {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      width: 28px;
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0369a1;
+      cursor: pointer;
+      z-index: 2;
+      transition: opacity 0.15s ease;
+    }
+    .sf-scroll-cue.left {
+      left: 1px;
+      border-radius: 11px 0 0 11px;
+      background: linear-gradient(to right, #f8fafc 68%, rgba(248, 250, 252, 0));
+    }
+    .sf-scroll-cue.right {
+      right: 1px;
+      border-radius: 0 11px 11px 0;
+      background: linear-gradient(to left, #f8fafc 68%, rgba(248, 250, 252, 0));
+    }
+    .sf-scroll-cue.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+</style>
+<script id="sfAll7ScrollCueJs">
+  (function () {
+    document.querySelectorAll("nav.sf-all7-bar").forEach(function (nav) {
+      if (nav.parentElement && nav.parentElement.classList.contains("sf-all7-wrap")) return;
+      var wrap = document.createElement("div");
+      wrap.className = "sf-all7-wrap";
+      nav.parentNode.insertBefore(wrap, nav);
+      wrap.appendChild(nav);
+
+      var prev = document.createElement("button");
+      prev.type = "button";
+      prev.className = "sf-scroll-cue left is-hidden";
+      prev.setAttribute("aria-label", "Scroll templates left");
+      prev.textContent = "‹";
+
+      var next = document.createElement("button");
+      next.type = "button";
+      next.className = "sf-scroll-cue right";
+      next.setAttribute("aria-label", "Scroll templates right");
+      next.textContent = "›";
+
+      wrap.appendChild(prev);
+      wrap.appendChild(next);
+
+      function updateCues() {
+        var maxScroll = nav.scrollWidth - nav.clientWidth;
+        prev.classList.toggle("is-hidden", nav.scrollLeft <= 4);
+        next.classList.toggle("is-hidden", maxScroll <= 4 || nav.scrollLeft >= maxScroll - 4);
+      }
+
+      prev.addEventListener("click", function () { nav.scrollLeft -= 160; });
+      next.addEventListener("click", function () { nav.scrollLeft += 160; });
+      nav.addEventListener("scroll", updateCues, { passive: true });
+      window.addEventListener("resize", updateCues);
+      updateCues();
+    });
+  })();
+</script>
 </body>
 </html>
