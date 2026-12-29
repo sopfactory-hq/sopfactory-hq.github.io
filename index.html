@@ -1575,6 +1575,49 @@ if (params.get("open") === "1") openFormModal();
     });
   })();
 </script>
+<script id="sfInsideFlowExamples">
+  (function () {
+    var outEl = Array.from(document.querySelectorAll("div, span, p")).find(function (el) {
+      return el.children.length === 0 && /SOP Factory Verified PDF/i.test(el.textContent || "");
+    });
+    var cell = outEl && outEl.parentElement;
+    var box = cell && cell.parentElement;
+    if (!box || document.getElementById("sfFlowExRow")) return;
+    box.style.flexWrap = "wrap";
+    var row = document.createElement("div");
+    row.id = "sfFlowExRow";
+    row.style.cssText = "flex:0 0 100%;width:100%;box-sizing:border-box;margin-top:8px;padding-top:7px;border-top:1px dashed #cbd5e1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:11.5px;color:#475569;";
+    var lbl = document.createElement("span");
+    lbl.textContent = "Try:";
+    lbl.style.fontWeight = "600";
+    row.appendChild(lbl);
+    [
+      ["ISO 9001 Production Run", "ISO 9001 Clause 8.5.1", "Controlled production run, first-piece approval, gauge calibration check, and nonconforming lot hold"],
+      ["FSSAI Allergen Changeover", "FSSAI Schedule 4", "Chilled receiving probe check, allergen line changeover, wash and rinse, and pre-run ATP swab"],
+      ["NABH CSSD Autoclave", "NABH CSSD Sterilization", "Soiled instrument wash, Bowie-Dick test, Class 5 integrator pack, biological indicator check, and sterile release"]
+    ].forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = item[0];
+      btn.style.cssText = "background:none;border:none;padding:0;color:#0369a1;font-size:11.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer;";
+      btn.addEventListener("click", function () {
+        var cta = Array.from(document.querySelectorAll("a, button")).find(function (el) {
+          return /Create Your SOP Blueprint/i.test(el.textContent || "");
+        });
+        var sEl = document.querySelector("input[id*=standard i], input[name*=standard i], input[placeholder*=standard i]");
+        if (cta && (!sEl || sEl.offsetParent === null)) cta.click();
+        setTimeout(function () {
+          var stdInput = document.querySelector("input[id*=standard i], input[name*=standard i], input[placeholder*=standard i]");
+          var flowInput = document.querySelector("textarea[id*=bottleneck i], textarea[name*=bottleneck i], textarea[placeholder*=workflow i], textarea[placeholder*=process i], textarea");
+          if (stdInput) { stdInput.value = item[1]; stdInput.dispatchEvent(new Event("input", { bubbles: true })); }
+          if (flowInput) { flowInput.value = item[2]; flowInput.dispatchEvent(new Event("input", { bubbles: true })); flowInput.scrollIntoView({ behavior: "smooth", block: "center" }); }
+        }, 120);
+      });
+      row.appendChild(btn);
+    });
+    box.appendChild(row);
+  })();
+</script>
 </body> 
 </html>
 
