@@ -1703,22 +1703,31 @@ if (params.get("open") === "1") openFormModal();
     }
   }
 </style>
-<style id="sfTinyLightNote">
-  html body p#sfApprovalNote,
-  html body #sfApprovalNote {
-    font-size: 8.5px !important;
-    font-weight: 400 !important;
-    line-height: 1.3 !important;
-    letter-spacing: 0.01em !important;
-    color: #94a3b8 !important;
-    width: auto !important;
-    max-width: 170px !important;
-    margin: 16px auto 0 !important;
-    padding: 0 !important;
-    text-align: center !important;
-    white-space: nowrap !important;
-  }
-</style>
+<script id="sfForceTinyNote">
+  (function () {
+    function applyNoteStyle() {
+      var els = Array.from(document.querySelectorAll("p, div, span, small"));
+      var note = els.find(function (el) {
+        var t = (el.textContent || "").trim();
+        return /^Get your SOP only after your approval/i.test(t) && t.length < 90 && el.querySelectorAll("p, div").length === 0;
+      });
+      if (!note) return;
+      note.style.setProperty("font-size", "9px", "important");
+      note.style.setProperty("font-weight", "400", "important");
+      note.style.setProperty("line-height", "1.35", "important");
+      note.style.setProperty("color", "#94a3b8", "important");
+      note.style.setProperty("margin", "12px auto 0", "important");
+      note.style.setProperty("padding", "0", "important");
+      note.style.setProperty("text-align", "center", "important");
+      note.style.setProperty("width", "fit-content", "important");
+      note.style.setProperty("max-width", "180px", "important");
+      note.style.setProperty("display", "block", "important");
+    }
+    applyNoteStyle();
+    document.addEventListener("DOMContentLoaded", applyNoteStyle);
+    window.addEventListener("load", applyNoteStyle);
+  })();
+</script>
 </body> 
 </html>
 
