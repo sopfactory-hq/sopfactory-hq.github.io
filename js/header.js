@@ -64,7 +64,7 @@ document.addEventListener("keydown", function (e) {
   st.textContent =
     "#sfMobBtn,#sfMobPanel{display:none;}" +
     "@media (max-width:768px){" +
-    "header,#sf-header{display:flex !important;visibility:visible !important;opacity:1 !important;flex-direction:row !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:space-between !important;padding:10px 14px !important;background:#ffffff !important;border-bottom:1px solid #cbd5e1 !important;}" +
+    ".sf-top-bar-mob{display:flex !important;visibility:visible !important;opacity:1 !important;flex-direction:row !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:space-between !important;width:100% !important;box-sizing:border-box !important;padding:10px 14px !important;background:#ffffff !important;border-bottom:1px solid #cbd5e1 !important;position:relative !important;z-index:1300 !important;}" +
     ".sf-mob-hide-item{display:none !important;}" +
     "#sfMobBtn{display:inline-flex !important;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:38px;height:38px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;cursor:pointer;margin-left:auto;padding:0;flex-shrink:0;}" +
     "#sfMobBtn span{display:block;width:18px;height:2px;background:#0f172a;border-radius:2px;}" +
@@ -76,21 +76,33 @@ document.addEventListener("keydown", function (e) {
     "}";
   document.head.appendChild(st);
 
+  function findTopBar() {
+    var direct = document.querySelector("header, #sf-header, #site-header, #siteHeader");
+    if (direct) return direct;
+    var brand = Array.from(document.querySelectorAll("a, div, span")).find(function (el) {
+      return el.children.length <= 3 && /SOP Factory/i.test(el.textContent || "") && /Create/i.test(el.textContent || "");
+    });
+    if (!brand) return null;
+    var cur = brand;
+    while (cur.parentElement && cur.parentElement !== document.body && cur.parentElement.tagName !== "MAIN") {
+      if (/Compliance Hubs|How It Works|New SOP Blueprint/i.test(cur.parentElement.textContent || "")) {
+        return cur.parentElement;
+      }
+      cur = cur.parentElement;
+    }
+    return brand.parentElement;
+  }
+
   function mount() {
     if (document.getElementById("sfMobBtn")) return true;
-    var hdr = document.querySelector("header") || document.getElementById("sf-header");
-    if (!hdr) return false;
+    var bar = findTopBar();
+    if (!bar) return false;
+    bar.classList.add("sf-top-bar-mob");
 
-    Array.from(hdr.querySelectorAll("details, nav")).forEach(function (el) {
-      if (!/SOP Factory/i.test(el.textContent || "")) {
-        el.classList.add("sf-mob-hide-item");
-      }
-    });
-    Array.from(hdr.querySelectorAll("a")).forEach(function (a) {
-      var txt = (a.textContent || "").trim();
-      if (/^(How It Works|FAQ|New SOP Blueprint)$/i.test(txt)) {
-        a.classList.add("sf-mob-hide-item");
-      }
+    Array.from(bar.children).forEach(function (ch) {
+      var txt = (ch.textContent || "").trim();
+      if (/SOP Factory/i.test(txt)) return;
+      ch.classList.add("sf-mob-hide-item");
     });
 
     var btn = document.createElement("button");
@@ -98,7 +110,7 @@ document.addEventListener("keydown", function (e) {
     btn.type = "button";
     btn.setAttribute("aria-label", "Open menu");
     btn.innerHTML = "<span></span><span></span>";
-    hdr.appendChild(btn);
+    bar.appendChild(btn);
 
     var panel = document.createElement("div");
     panel.id = "sfMobPanel";

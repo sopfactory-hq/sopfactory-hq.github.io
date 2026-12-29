@@ -1796,57 +1796,6 @@ if (params.get("open") === "1") openFormModal();
     window.addEventListener("load", markArrows);
   })();
 </script>
-<style id="sfLucrativeArrows">
-  .sf-desktop-flow-locked {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 10px !important;
-    box-sizing: border-box !important;
-  }
-  .sf-desktop-flow-locked > div:not(#sfFlowExRow),
-  .sf-desktop-flow-locked > span {
-    flex-shrink: 0 !important;
-  }
-  .sf-flow-arrow-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 22px !important;
-    height: 22px !important;
-    min-width: 22px !important;
-    flex: 0 0 22px !important;
-    border-radius: 999px !important;
-    background: linear-gradient(180deg, #f0f9ff 0%, #bae6fd 100%) !important;
-    border: 1px solid #7dd3fc !important;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 2px 0 #38bdf8,
-      0 4px 8px -2px rgba(2, 132, 199, 0.32) !important;
-    color: transparent !important;
-    font-size: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    position: relative !important;
-  }
-  .sf-flow-arrow-pill::after {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-top: 2px solid #0369a1;
-    border-right: 2px solid #0369a1;
-    transform: translateX(-1px) rotate(45deg);
-    display: block;
-  }
-  @media (max-width: 640px) {
-    .sf-flow-arrow-pill {
-      display: flex !important;
-      margin: 2px auto !important;
-      transform: rotate(90deg) !important;
-    }
-  }
-</style>
 <script id="sfTagDesktopArrows">
   (function () {
     function styleArrows() {
@@ -1868,6 +1817,74 @@ if (params.get("open") === "1") openFormModal();
     window.addEventListener("load", styleArrows);
   })();
 </script>
+<style id="sfLucrativeArrows">
+  .sf-desktop-flow-locked {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+  @media (min-width: 641px) {
+    .sf-desktop-flow-locked {
+      max-width: 780px !important;
+      width: auto !important;
+      gap: 8px !important;
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+    }
+    .sf-desktop-flow-locked > div:not(#sfFlowExRow):not(.sf-flow-arrow-pill),
+    .sf-desktop-flow-locked > span:not(.sf-flow-arrow-pill) {
+      flex: 0 0 auto !important;
+      white-space: nowrap !important;
+      font-size: 12.5px !important;
+    }
+  }
+  .sf-desktop-flow-locked .sf-flow-arrow-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 22px !important;
+    min-width: 22px !important;
+    max-width: 22px !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    max-height: 22px !important;
+    aspect-ratio: 1 / 1 !important;
+    flex: 0 0 22px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(180deg, #f0f9ff 0%, #bae6fd 100%) !important;
+    border: 1px solid #7dd3fc !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 2px 0 #38bdf8,
+      0 4px 8px -2px rgba(2, 132, 199, 0.32) !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .sf-desktop-flow-locked .sf-flow-arrow-pill::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-top: 2px solid #0369a1;
+    border-right: 2px solid #0369a1;
+    transform: translateX(-1px) rotate(45deg);
+    display: block;
+  }
+  @media (max-width: 640px) {
+    .sf-mobile-flow > .sf-flow-arrow-pill,
+    .sf-desktop-flow-locked > .sf-flow-arrow-pill {
+      display: flex !important;
+      width: 22px !important;
+      height: 22px !important;
+      margin: 2px auto !important;
+      transform: rotate(90deg) !important;
+    }
+  }
+</style>
 </body> 
 </html>
 
