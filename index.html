@@ -1759,6 +1759,28 @@ if (params.get("open") === "1") openFormModal();
   <a href="warehouse-cold-chain-sop.html">Cold Chain</a> |
   <a href="internal-sop-raci-fmea-template.html">Internal SOP</a>
 </footer>
+<script id="sfAutoOpenForm">
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("open") !== "1") return;
+    window.addEventListener("load", function () {
+      var cta = Array.from(document.querySelectorAll("a, button")).find(function (el) {
+        return /Create Your SOP Blueprint/i.test(el.textContent || "");
+      });
+      if (cta) cta.click();
+      var std = params.get("std");
+      setTimeout(function () {
+        var stdEl = document.querySelector("input[id*=standard i], input[name*=standard i], input[placeholder*=standard i]");
+        if (std && stdEl) {
+          stdEl.value = std;
+          stdEl.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        var target = stdEl || document.querySelector("form, textarea");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 120);
+    });
+  })();
+</script>
 </body> 
 </html>
 
