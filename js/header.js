@@ -64,10 +64,11 @@ document.addEventListener("keydown", function (e) {
   st.textContent =
     "#sfMobBtn,#sfMobPanel{display:none;}" +
     "@media (max-width:768px){" +
-    ".sf-hdr-hide-mob{display:none !important;}" +
-    "#sfMobBtn{display:inline-flex !important;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:40px;height:40px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;cursor:pointer;margin-left:auto;padding:0;flex-shrink:0;}" +
+    "header,#sf-header{display:flex !important;visibility:visible !important;opacity:1 !important;flex-direction:row !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:space-between !important;padding:10px 14px !important;background:#ffffff !important;border-bottom:1px solid #cbd5e1 !important;}" +
+    ".sf-mob-hide-item{display:none !important;}" +
+    "#sfMobBtn{display:inline-flex !important;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:38px;height:38px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;cursor:pointer;margin-left:auto;padding:0;flex-shrink:0;}" +
     "#sfMobBtn span{display:block;width:18px;height:2px;background:#0f172a;border-radius:2px;}" +
-    "#sfMobPanel.open{display:flex !important;flex-direction:column;gap:6px;position:fixed;top:60px;left:12px;right:12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:12px;z-index:1400;box-shadow:0 14px 32px rgba(15,23,42,0.16);max-height:80vh;overflow-y:auto;}" +
+    "#sfMobPanel.open{display:flex !important;flex-direction:column;gap:6px;position:fixed;top:58px;left:12px;right:12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:12px;z-index:2000;box-shadow:0 14px 32px rgba(15,23,42,0.16);max-height:80vh;overflow-y:auto;}" +
     "#sfMobPanel a{display:block;padding:9px 12px;border-radius:8px;color:#0f172a;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid #f1f5f9;}" +
     "#sfMobPanel a:hover{background:#f0f9ff;border-color:#bae6fd;color:#0369a1;}" +
     "#sfMobPanel .sf-mob-sec{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.04em;margin:6px 4px 2px;}" +
@@ -77,25 +78,18 @@ document.addEventListener("keydown", function (e) {
 
   function mount() {
     if (document.getElementById("sfMobBtn")) return true;
-    var hdr = document.querySelector("header");
-    if (!hdr) {
-      var probe = Array.from(document.querySelectorAll("summary, a")).find(function (el) {
-        return /Compliance Hubs/i.test(el.textContent || "");
-      });
-      hdr = probe && probe.closest("div[style*="flex"], nav, div");
-      while (hdr && hdr.parentElement && hdr.parentElement !== document.body && hdr.getBoundingClientRect().width < window.innerWidth * 0.8) {
-        hdr = hdr.parentElement;
-      }
-    }
+    var hdr = document.querySelector("header") || document.getElementById("sf-header");
     if (!hdr) return false;
-    hdr.style.display = "flex";
-    hdr.style.alignItems = "center";
 
-    Array.from(hdr.querySelectorAll("nav, details, a")).forEach(function (el) {
-      if (/SOP Factory/i.test(el.textContent || "")) return;
-      if (el.closest("#sfMobPanel")) return;
-      if (el.tagName === "DETAILS" || el.tagName === "NAV" || /How It Works|FAQ|New SOP Blueprint/i.test(el.textContent || "")) {
-        el.classList.add("sf-hdr-hide-mob");
+    Array.from(hdr.querySelectorAll("details, nav")).forEach(function (el) {
+      if (!/SOP Factory/i.test(el.textContent || "")) {
+        el.classList.add("sf-mob-hide-item");
+      }
+    });
+    Array.from(hdr.querySelectorAll("a")).forEach(function (a) {
+      var txt = (a.textContent || "").trim();
+      if (/^(How It Works|FAQ|New SOP Blueprint)$/i.test(txt)) {
+        a.classList.add("sf-mob-hide-item");
       }
     });
 
