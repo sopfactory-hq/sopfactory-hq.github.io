@@ -55,3 +55,65 @@ document.addEventListener("keydown", function (e) {
     });
   }
 });
+
+
+(function () {
+  var st = document.createElement("style");
+  st.id = "sfMobileMenuStyles";
+  st.textContent =
+    "#sfMobBtn,#sfMobPanel{display:none;}" +
+    "@media (max-width:768px){" +
+    "header nav,header details{display:none !important;}" +
+    "header a[href*="open=1"]{display:none !important;}" +
+    "#sfMobBtn{display:inline-flex !important;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;color:#0f172a;font-size:20px;line-height:1;cursor:pointer;margin-left:auto;}" +
+    "#sfMobPanel.open{display:flex !important;flex-direction:column;gap:6px;position:fixed;top:60px;left:12px;right:12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:12px;z-index:1200;box-shadow:0 14px 32px rgba(15,23,42,0.16);max-height:80vh;overflow-y:auto;}" +
+    "#sfMobPanel a{display:block;padding:9px 12px;border-radius:8px;color:#0f172a;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid #f1f5f9;}" +
+    "#sfMobPanel a:hover{background:#f0f9ff;border-color:#bae6fd;color:#0369a1;}" +
+    "#sfMobPanel .sf-mob-sec{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.04em;margin:6px 4px 2px;}" +
+    "#sfMobPanel .sf-mob-cta{background:#0284c7;color:#ffffff;border-color:#0284c7;text-align:center;margin-top:4px;}" +
+    "}";
+  document.head.appendChild(st);
+
+  function initMobileMenu() {
+    var hdr = document.querySelector("header");
+    if (!hdr || document.getElementById("sfMobBtn")) return;
+    var btn = document.createElement("button");
+    btn.id = "sfMobBtn";
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Open menu");
+    btn.textContent = "☰";
+    hdr.appendChild(btn);
+
+    var panel = document.createElement("div");
+    panel.id = "sfMobPanel";
+    panel.innerHTML =
+      "<a href=\"index.html#how-it-works\">How It Works</a>" +
+      "<a href=\"index.html#faq\">FAQ</a>" +
+      "<div class=\"sf-mob-sec\">Compliance Hubs</div>" +
+      "<a href=\"iso-9001-sop-template.html\">ISO 9001 (8.5.1)</a>" +
+      "<a href=\"fssai-schedule-4-sop-format.html\">FSSAI Schedule 4</a>" +
+      "<a href=\"nabh-cssd-sterilization-sop.html\">NABH CSSD</a>" +
+      "<a href=\"soc-2-cc6-2-offboarding-sop.html\">SOC 2 CC6.2</a>" +
+      "<a href=\"osha-1910-147-loto-sop.html\">OSHA 1910.147 LOTO</a>" +
+      "<a href=\"warehouse-cold-chain-sop.html\">Cold Chain GDP</a>" +
+      "<a href=\"internal-sop-raci-fmea-template.html\">Internal SOP</a>" +
+      "<a href=\"index.html?open=1\" class=\"sf-mob-cta\">New SOP Blueprint</a>";
+    document.body.appendChild(panel);
+
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      panel.classList.toggle("open");
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.contains(e.target) && e.target !== btn) panel.classList.remove("open");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") panel.classList.remove("open");
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMobileMenu);
+  } else {
+    initMobileMenu();
+  }
+})();
