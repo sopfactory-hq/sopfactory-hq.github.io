@@ -898,6 +898,19 @@
       </div>
       <div id="revisionDrawer">
         <label for="revisionNotes" style="display:block; font-weight:700; font-size:0.86rem; margin-bottom:6px;">Specify Exact Modifications or Layout Adjustments:</label>
+<details id="sfRevStepPicker" style="margin:8px 0;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;background:#f8fafc;">
+  <summary style="cursor:pointer;font-weight:600;font-size:13px;">Select Step(s) to Modify (optional — faster targeted update)</summary>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:12.5px;">
+    <label><input type="checkbox" name="sfTargetStep" value="1"> Step 1: Control &amp; Clauses</label>
+    <label><input type="checkbox" name="sfTargetStep" value="2"> Step 2: Procedure (2.1–2.5)</label>
+    <label><input type="checkbox" name="sfTargetStep" value="3"> Step 3: RACI &amp; Competency</label>
+    <label><input type="checkbox" name="sfTargetStep" value="4"> Step 4: FMEA (RPN)</label>
+    <label><input type="checkbox" name="sfTargetStep" value="5"> Step 5: Bilingual OP-01..OP-06</label>
+    <label><input type="checkbox" name="sfTargetStep" value="6"> Step 6: NCR / 5-Why / CAPA</label>
+    <label><input type="checkbox" name="sfTargetStep" value="7"> Step 7: Verification Checklist</label>
+  </div>
+</details>
+
         <textarea id="revisionNotes" placeholder="e.g., Add a supervisor sign-off step, simplify step 3, include generator backup contingency..."></textarea>
         <button type="button" id="reviseBtn" class="btn-primary" style="width:100%; margin-top:10px;" onclick="submitRevision()">Regenerate Updated SOP &rarr;</button>
         <div class="spinner" id="revSpinner">Applying modifications and updating compliance controls...</div>
