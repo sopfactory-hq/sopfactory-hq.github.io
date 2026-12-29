@@ -14,13 +14,14 @@
     th, td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
   </style>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SOP Factory","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://sopfactory-hq.github.io/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does SOP Factory Verified mean?","acceptedAnswer":{"@type":"Answer","text":"SOP Factory Verified is an internal template-structure status only, not third-party certification. Qualified review is required before operational use."}}]}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SOP Factory","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://sopfactory-hq.github.io/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does SOP Factory Verified mean?","acceptedAnswer":{"@type":"Answer","text":"SOP Factory Verified is an internal template-structure status only, not third-party certification. Qualified review is required before operational use."}},{"@type":"Question","name":"What records should stay at the cell for ISO 9001 Clause 8.5.1?","acceptedAnswer":{"@type":"Answer","text":"Keep the current drawing revision, job traveler, calibration due status, and first-piece sign-off record at the workstation."}}]}]}
   </script>
 </head>
 <body>
   <div id="sf-header"></div>
   <main style="max-width:960px;margin:24px auto;padding:0 16px;">
     <h1>ISO 9001 Clause 8.5.1 RACI &amp; FMEA SOP Template</h1>
+    <p><a href="index.html"><strong>Create a custom 7-step draft in SOP Factory &rarr;</strong></a></p>
     <p><strong>Doc ID:</strong> SOP-VER-01 | <strong>Revision:</strong> Rev 00 | <strong>Status:</strong> SOP Factory Verified (internal template-structure status only; qualified review is required before operational use).</p>
     <h2>Step 1: Document Control, Purpose &amp; Scope</h2>
     <p>Covers controlled production runs, first-piece approval, and lot release for [CLIENT INPUT REQUIRED]. Clause mapping: ISO 9001:2015 Clause 8.5.1 [CLAUSE VERIFICATION REQUIRED].</p>
@@ -73,14 +74,16 @@
       <tr><td>Current drawing revision at station</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
       <tr><td>Calibrated gauge within due date</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
     </table>
+    <h2>FAQ</h2>
+    <p><strong>What does SOP Factory Verified mean?</strong> SOP Factory Verified is an internal template-structure status only, not third-party certification. Qualified review is required before operational use.</p>
+    <p><strong>What records should stay at the cell for ISO 9001 Clause 8.5.1?</strong> Keep the current drawing revision, job traveler, calibration due status, and first-piece sign-off record at the workstation.</p>
     <p>Reviewed by: ____________________ | Date: __________ | <a href="index.html">Generate a custom draft in SOP Factory</a></p>
     <p id="sf-partner-note">Disclosure: Optional partner link.</p>
   </main>
   <script src="js/header.js"></script>
   <script>
     const pUrl = "https://" + ["go", "zoho", "com"].join(".") + "/HYWH";
-    const el = document.getElementById("sf-partner-note");
-    el.innerHTML = 'Preferred Partner (disclosed affiliate link): <a href="' + pUrl + '" target="_blank" rel="noopener sponsored">Zoho Projects Plus</a>.';
+    document.getElementById("sf-partner-note").innerHTML = 'Preferred Partner (disclosed affiliate link): <a href="' + pUrl + '" target="_blank" rel="noopener sponsored">Zoho Projects Plus</a>.';
   </script>
 </body>
 </html>
