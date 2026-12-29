@@ -829,6 +829,18 @@
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;margin:22px auto 26px;text-align:center;">
         <button type="button" class="btn-primary" onclick="openFormModal()" style="display:inline-flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:700;padding:13px 32px;border-radius:10px;margin:0 auto;background:linear-gradient(180deg,#0ea5e9 0%,#0284c7 100%);color:#fff;text-decoration:none;border:none;cursor:pointer;box-shadow:0 0 0 4px rgba(14,165,233,0.14),0 12px 26px -8px rgba(2,132,199,0.55);">Create Your SOP Blueprint</button>
 <p style=\"margin:20px auto 0;font-size:11px;line-height:1.4;color:#64748b;text-align:center;width:100%;\">Get your SOP only after your approval &middot; Save as PDF option available</p>
+<section id="sfQuickStartBox">
+  <div style="font-size:12px;font-weight:700;color:#0369a1;letter-spacing:0.03em;">TRY A READY EXAMPLE IN ONE CLICK</div>
+  <div class="sf-qs-row">
+    <button type="button" class="sf-qs-chip" data-std="ISO 9001 Clause 8.5.1" data-flow="Controlled production run, first-piece approval, gauge calibration check, and nonconforming lot hold">ISO 9001 Production Run</button>
+    <button type="button" class="sf-qs-chip" data-std="FSSAI Schedule 4" data-flow="Chilled receiving probe check, allergen line changeover, wash and rinse, and pre-run ATP swab">FSSAI Allergen Changeover</button>
+    <button type="button" class="sf-qs-chip" data-std="NABH CSSD Sterilization" data-flow="Soiled instrument wash, Bowie-Dick test, Class 5 integrator pack, biological indicator check, and sterile release">NABH CSSD Autoclave</button>
+  </div>
+  <div class="sf-ba-grid">
+    <div class="sf-ba-card"><strong>Before (Rough Note):</strong> Check machine before start, verify gauge sticker, keep bad piece aside.</div>
+    <div class="sf-ba-card right"><strong>After (SOP Factory Verified structure):</strong> Clear daily steps, one accountable owner per row, local-language worker lines, and shift checks with <strong>[CLIENT INPUT REQUIRED]</strong>, <strong>[CLAUSE VERIFICATION REQUIRED]</strong>, and <strong>[PROPOSED CONTROL]</strong> flagged for qualified review.</div>
+  </div>
+</section>
       </div>
       <div style="margin: 34px auto 0; max-width: 680px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px 18px; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 6px 20px rgba(15,23,42,0.04);">
         <div style="text-align:center;"><div style="font-size:0.72rem; font-weight:800; color:#64748B; text-transform:uppercase;">Input</div><div style="font-size:0.86rem; font-weight:700; color:#0F172A;">Notes / PDF / Video</div></div>
@@ -917,27 +929,23 @@
     .sf-qs-chip { width: 100%; text-align: center; }
   }
 </style>
-<section id="sfQuickStartBox">
-  <div style="font-size:12px;font-weight:700;color:#0369a1;letter-spacing:0.03em;">TRY A READY EXAMPLE IN ONE CLICK</div>
-  <div class="sf-qs-row">
-    <button type="button" class="sf-qs-chip" data-std="ISO 9001 Clause 8.5.1" data-flow="Controlled production run, first-piece approval, gauge calibration check, and nonconforming lot hold">ISO 9001 Production Run</button>
-    <button type="button" class="sf-qs-chip" data-std="FSSAI Schedule 4" data-flow="Chilled receiving probe check, allergen line changeover, wash and rinse, and pre-run ATP swab">FSSAI Allergen Changeover</button>
-    <button type="button" class="sf-qs-chip" data-std="NABH CSSD Sterilization" data-flow="Soiled instrument wash, Bowie-Dick test, Class 5 integrator pack, biological indicator check, and sterile release">NABH CSSD Autoclave</button>
-  </div>
-  <div class="sf-ba-grid">
-    <div class="sf-ba-card"><strong>Before (Rough Note):</strong> Check machine before start, verify gauge sticker, keep bad piece aside.</div>
-    <div class="sf-ba-card right"><strong>After (SOP Factory Verified structure):</strong> Clear daily steps, one accountable owner per row, local-language worker lines, and shift checks with <strong>[CLIENT INPUT REQUIRED]</strong>, <strong>[CLAUSE VERIFICATION REQUIRED]</strong>, and <strong>[PROPOSED CONTROL]</strong> flagged for qualified review.</div>
-  </div>
-</section>
+
 <script>
   document.querySelectorAll(".sf-qs-chip").forEach(function (chip) {
     chip.addEventListener("click", function () {
-      var stdVal = chip.getAttribute("data-std");
-      var flowVal = chip.getAttribute("data-flow");
+      var cta = Array.from(document.querySelectorAll("a, button")).find(function (el) {
+        return /Create Your SOP Blueprint/i.test(el.textContent || "");
+      });
       var stdEl = document.querySelector("input[id*=standard i], input[name*=standard i], input[placeholder*=standard i]");
-      var flowEl = document.querySelector("textarea[id*=bottleneck i], textarea[name*=bottleneck i], textarea[placeholder*=workflow i], textarea[placeholder*=process i], textarea");
-      if (stdEl) { stdEl.value = stdVal; stdEl.dispatchEvent(new Event("input", { bubbles: true })); }
-      if (flowEl) { flowEl.value = flowVal; flowEl.dispatchEvent(new Event("input", { bubbles: true })); flowEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      if (cta && (!stdEl || stdEl.offsetParent === null)) cta.click();
+      setTimeout(function () {
+        var sEl = document.querySelector("input[id*=standard i], input[name*=standard i], input[placeholder*=standard i]");
+        var fEl = document.querySelector("textarea[id*=bottleneck i], textarea[name*=bottleneck i], textarea[placeholder*=workflow i], textarea[placeholder*=process i], textarea");
+        if (sEl) { sEl.value = chip.getAttribute("data-std"); sEl.dispatchEvent(new Event("input", { bubbles: true })); }
+        if (fEl) { fEl.value = chip.getAttribute("data-flow"); fEl.dispatchEvent(new Event("input", { bubbles: true })); fEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      }, 120);
+    });
+  }); }
     });
   });
 </script>
