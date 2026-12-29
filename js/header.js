@@ -32,7 +32,7 @@
         <span>SOP Factory<span class="brand-sub">Create • Customize • Comply</span></span>
       </a>
       <nav class="nav-links">
-        <a href="hub.html?reg=iso-9001" class="${isHub ? "curr" : ""}">Compliance Hubs</a>
+        <a href="iso-9001-sop-template.html" class="${isHub ? "curr" : ""}">Compliance Hubs</a>
         <a href="${howHref}">How It Works</a>
         <a href="${faqHref}">FAQ</a>
       </nav>
