@@ -1796,6 +1796,55 @@ if (params.get("open") === "1") openFormModal();
     window.addEventListener("load", markArrows);
   })();
 </script>
+<style id="sfLucrativeArrows">
+  .sf-flow-arrow-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 28px !important;
+    height: 22px !important;
+    min-width: 28px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #f0f9ff 0%, #bae6fd 100%) !important;
+    border: 1px solid #7dd3fc !important;
+    color: #0369a1 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: -1px !important;
+    box-shadow: 0 3px 8px -2px rgba(2, 132, 199, 0.25) !important;
+    flex: 0 0 28px !important;
+    padding: 0 !important;
+    margin: 0 4px !important;
+  }
+  @media (max-width: 640px) {
+    .sf-flow-arrow-pill {
+      display: flex !important;
+      margin: 2px auto !important;
+      transform: rotate(90deg) !important;
+    }
+  }
+</style>
+<script id="sfTagDesktopArrows">
+  (function () {
+    function styleArrows() {
+      var row = document.getElementById("sfFlowExRow");
+      var box = (row && row.parentElement) || document.querySelector(".sf-mobile-flow");
+      if (!box) return;
+      Array.from(box.children).forEach(function (ch) {
+        if (ch.id === "sfFlowExRow") return;
+        var t = (ch.textContent || "").trim();
+        if (t === "→" || t === "->" || t === "➜" || t === "⟶" || t === "›" || t === "▸" || t === "▸▸") {
+          ch.textContent = "▸▸";
+          ch.classList.add("sf-flow-arrow-pill");
+        }
+      });
+    }
+    styleArrows();
+    document.addEventListener("DOMContentLoaded", styleArrows);
+    window.addEventListener("load", styleArrows);
+  })();
+</script>
 </body> 
 </html>
 
