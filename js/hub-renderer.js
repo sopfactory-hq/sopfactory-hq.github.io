@@ -32,3 +32,30 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("faqQ").textContent = data.faqQ;
   document.getElementById("faqA").textContent = data.faqA;
 });
+
+
+(function () {
+  var h = "sopfactory-hq.github.io";
+  var params = new URLSearchParams(window.location.search);
+  var key = (params.get("reg") || params.get("std") || "").toLowerCase();
+  var map = {
+    "iso-9001": "iso-9001-sop-template.html",
+    "fssai": "fssai-schedule-4-sop-format.html",
+    "fssai-schedule-4": "fssai-schedule-4-sop-format.html",
+    "nabh-hospital": "nabh-cssd-sterilization-sop.html",
+    "soc2-iso27001": "soc-2-cc6-2-offboarding-sop.html",
+    "osha-ehs": "osha-1910-147-loto-sop.html",
+    "other-compliances": "warehouse-cold-chain-sop.html",
+    "internal-sops": "internal-sop-raci-fmea-template.html"
+  };
+  var target = map[key];
+  if (target) {
+    var link = document.querySelector("link[rel=canonical]");
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "canonical";
+      document.head.appendChild(link);
+    }
+    link.href = "https://" + h + "/" + target;
+  }
+})();
