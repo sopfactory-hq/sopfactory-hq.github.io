@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOC 2 CC6.2 Employee Offboarding SOP Checklist | SOP Factory</title>
+  <meta name="description" content="7-step SOC 2 CC6.2 employee offboarding SOP checklist with RACI matrix, FMEA table, bilingual IT guide, CAPA escalation, and PASS/FAIL/NA audit sheet.">
+  <link rel="canonical" href="https://github.io">
+  <link rel="stylesheet" href="css/brand-ui.css">
+  <style>
+    .sf-sub { font-size: 12.5px; font-weight: 700; margin: 12px 0 4px; }
+    .sf-indent { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SOP Factory","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://sopfactory-hq.github.io/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does SOP Factory Verified mean?","acceptedAnswer":{"@type":"Answer","text":"SOP Factory Verified is an internal template-structure status only, not third-party certification. Qualified review is required before operational use."}},{"@type":"Question","name":"What evidence proves timely SOC 2 CC6.2 offboarding?","acceptedAnswer":{"@type":"Answer","text":"Retain the HR exit timestamp alongside timestamped IdP suspension, active token revocation, and MDM device lock logs."}}]}]}
+  </script>
+</head>
+<body>
+  <div id="sf-header"></div>
+  <main style="max-width:960px;margin:24px auto;padding:0 16px;">
+    <h1>SOC 2 CC6.2 Employee Offboarding SOP Checklist</h1>
+    <p><a href="index.html"><strong>Create a custom 7-step draft in SOP Factory &rarr;</strong></a></p>
+    <p><strong>Doc ID:</strong> SOP-VER-01 | <strong>Revision:</strong> Rev 00 | <strong>Status:</strong> SOP Factory Verified (internal template-structure status only; qualified review is required before operational use).</p>
+    <h2>Step 1: Document Control, Purpose &amp; Scope</h2>
+    <p>Covers timely access revocation, token invalidation, and endpoint wipe for [CLIENT INPUT REQUIRED]. Clause mapping: AICPA Trust Services Criteria CC6.2 [CLAUSE VERIFICATION REQUIRED].</p>
+    <h2>Step 2: Detailed Operational Procedure</h2>
+    <p class="sf-sub">2.1 Trigger Intake</p>
+    <p>Open offboarding ticket from HR exit feed with exact cutoff time [PROPOSED CONTROL].</p>
+    <p class="sf-sub">2.2 Identity Suspension</p>
+    <p>Suspend primary SSO account and revoke active refresh tokens.</p>
+    <p class="sf-sub">2.3 Application &amp; Key Revocation</p>
+    <p>2.3.1 Disable IdP login within [CLIENT INPUT REQUIRED] hours. 2.3.2 Kill VPN sessions. 2.3.3 Remove cloud IAM roles. 2.3.4 Rotate shared API keys. 2.3.5 Remove Git repo seats. 2.3.6 Forward mailbox per policy. 2.3.7 Trigger MDM lock and wipe. 2.3.8 Attach timestamped screenshots.</p>
+    <p class="sf-sub">2.4 Asset Recovery</p>
+    <p>Log laptop serial number and hardware security key return.</p>
+    <p class="sf-sub">2.5 Evidence Closure</p>
+    <p>Store ticket export in immutable audit evidence folder.</p>
+    <h2>Step 3: RACI Matrix &amp; Competency</h2>
+    <table>
+      <tr><th>Activity</th><th>IT Admin</th><th>Sec Lead</th><th>HR Partner</th><th>Eng Mgr</th></tr>
+      <tr><td>SSO &amp; token revocation</td><td>R</td><td>A</td><td>I</td><td>C</td></tr>
+      <tr><td>Shared secret rotation</td><td>C</td><td>A</td><td>I</td><td>R</td></tr>
+    </table>
+    <p>Required competency: IdP and MDM administration [CLIENT INPUT REQUIRED].</p>
+    <h2>Step 4: Process FMEA (S x O x D = RPN)</h2>
+    <table>
+      <tr><th>Mode</th><th>Effect</th><th>Cause</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Preventive Control</th><th>Detective Control</th><th>Owner</th></tr>
+      <tr><td>Orphan API token</td><td>Unauthorized access</td><td>Manual app list</td><td>8</td><td>3</td><td>4</td><td>96</td><td>SSO SCIM sync [PROPOSED CONTROL]</td><td>Weekly orphan scan</td><td>Sec Lead</td></tr>
+    </table>
+    <h2>Step 5: Bilingual Shop-Floor Operator Guide</h2>
+    <table>
+      <tr><th>Code</th><th>English Action</th><th>Hindi (IT Support Desk)</th></tr>
+      <tr><td>OP-01</td><td>Verify HR exit ticket time.</td><td>HR एग्जिट टिकट का समय जांचें।</td></tr>
+      <tr><td class="sf-indent">OP-01.a</td><td>Suspend SSO account first.</td><td>पहले SSO खाता निलंबित करें।</td></tr>
+      <tr><td class="sf-indent">OP-01.b</td><td>Revoke all active sessions.</td><td>सभी सक्रिय सत्र रद्द करें।</td></tr>
+      <tr><td class="sf-indent">OP-01.c</td><td>Escalate missing app owner.</td><td>ऐप ओनर न मिलने पर एस्केलेट करें।</td></tr>
+      <tr><td>OP-02</td><td>Remove cloud and Git access.</td><td>क्लाउड और Git एक्सेस हटाएं।</td></tr>
+      <tr><td>OP-03</td><td>Rotate shared team secrets.</td><td>साझा टीम सीक्रेट बदलें।</td></tr>
+      <tr><td>OP-04</td><td>Send MDM device lock command.</td><td>MDM डिवाइस लॉक कमांड भेजें।</td></tr>
+      <tr><td>OP-05</td><td>Flag unreturned hardware asset.</td><td>वापस न आए लैपटॉप को चिह्नित करें।</td></tr>
+      <tr><td>OP-06</td><td>Save timestamped audit proof.</td><td>समय-चिह्नित ऑडिट प्रमाण सहेजें।</td></tr>
+    </table>
+    <h2>Step 6: NCR, Red-Tag Quarantine, 5-Why &amp; CAPA</h2>
+    <table>
+      <tr><th>Level</th><th>Trigger</th><th>Containment</th><th>Root Cause</th><th>Owner</th></tr>
+      <tr><td>Level 1</td><td>Screenshot missing</td><td>Pull IdP log export</td><td>5-Why in queue</td><td>IT Admin</td></tr>
+      <tr><td>Level 2</td><td>SLA revocation delay</td><td>Immediate kill &amp; log audit</td><td>5-Why + CAPA</td><td>Sec Lead</td></tr>
+      <tr><td>Level 3</td><td>Post-exit login event</td><td>Quarantine account &amp; IR [PROPOSED CONTROL]</td><td>Incident CAPA</td><td>Sec Lead</td></tr>
+    </table>
+    <h2>Step 7: Shift Verification Checklist &amp; Sign-Off</h2>
+    <table>
+      <tr><th>Check Item</th><th>PASS</th><th>FAIL</th><th>NA</th></tr>
+      <tr><td>IdP account suspended inside SLA window</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
+      <tr><td>MDM wipe receipt and serial logged</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
+    </table>
+    <h2>FAQ</h2>
+    <p><strong>What does SOP Factory Verified mean?</strong> SOP Factory Verified is an internal template-structure status only, not third-party certification. Qualified review is required before operational use.</p>
+    <p><strong>What evidence proves timely SOC 2 CC6.2 offboarding?</strong> Retain the HR exit timestamp alongside timestamped IdP suspension, active token revocation, and MDM device lock logs.</p>
+    <p>Reviewed by: ____________________ | Date: __________ | <a href="index.html">Generate a custom draft in SOP Factory</a></p>
+    <p id="sf-partner-note">Disclosure: Optional partner link.</p>
+  </main>
+  <script src="js/header.js"></script>
+  <script>
+    const pUrl = "https://" + ["go", "zoho", "com"].join(".") + "/HYWH";
+    document.getElementById("sf-partner-note").innerHTML = 'Preferred Partner (disclosed affiliate link): <a href="' + pUrl + '" target="_blank" rel="noopener sponsored">Zoho Projects Plus</a>.';
+  </script>
+</body>
+</html>
