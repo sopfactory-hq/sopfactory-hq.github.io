@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sopfactory-hq.github.io/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://sopfactory-hq.github.io/upgrade.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://sopfactory-hq.github.io/terms.html</loc>
@@ -25,38 +25,38 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sopfactory-hq.github.io/hub.html?reg=fssai-haccp</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://sopfactory-hq.github.io/fssai-schedule-4-sop-format.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sopfactory-hq.github.io/hub.html?reg=nabh-hospital</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://sopfactory-hq.github.io/nabh-cssd-sterilization-sop.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sopfactory-hq.github.io/hub.html?reg=soc2-iso27001</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://sopfactory-hq.github.io/soc-2-cc6-2-offboarding-sop.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sopfactory-hq.github.io/hub.html?reg=osha-ehs</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://sopfactory-hq.github.io/osha-1910-147-loto-sop.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sopfactory-hq.github.io/hub.html?reg=internal-sops</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://sopfactory-hq.github.io/warehouse-cold-chain-sop.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sopfactory-hq.github.io/hub.html?reg=other-compliances</loc>
-    <lastmod>2026-12-27</lastmod>
+    <loc>https://sopfactory-hq.github.io/internal-sop-raci-fmea-template.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
