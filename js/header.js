@@ -57,6 +57,7 @@ document.addEventListener("keydown", function (e) {
 });
 
 
+/* SF_MOB_START */
 (function () {
   if (document.getElementById("sfMobileMenuStyles")) return;
   var st = document.createElement("style");
@@ -64,11 +65,11 @@ document.addEventListener("keydown", function (e) {
   st.textContent =
     "#sfMobBtn,#sfMobPanel{display:none;}" +
     "@media (max-width:768px){" +
-    ".sf-top-bar-mob{display:flex !important;visibility:visible !important;opacity:1 !important;flex-direction:row !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:space-between !important;width:100% !important;box-sizing:border-box !important;padding:10px 14px !important;background:#ffffff !important;border-bottom:1px solid #cbd5e1 !important;position:relative !important;z-index:1300 !important;}" +
+    ".sf-top-bar-mob{display:flex !important;visibility:visible !important;opacity:1 !important;flex-direction:row !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:space-between !important;width:100% !important;min-height:56px !important;box-sizing:border-box !important;padding:10px 14px !important;background:#ffffff !important;border-bottom:1px solid #cbd5e1 !important;position:relative !important;z-index:1300 !important;}" +
     ".sf-mob-hide-item{display:none !important;}" +
-    "#sfMobBtn{display:inline-flex !important;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:38px;height:38px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;cursor:pointer;margin-left:auto;padding:0;flex-shrink:0;}" +
+    "#sfMobBtn{display:inline-flex !important;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:40px;height:40px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;cursor:pointer;margin-left:auto;padding:0;flex-shrink:0;}" +
     "#sfMobBtn span{display:block;width:18px;height:2px;background:#0f172a;border-radius:2px;}" +
-    "#sfMobPanel.open{display:flex !important;flex-direction:column;gap:6px;position:fixed;top:58px;left:12px;right:12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:12px;z-index:2000;box-shadow:0 14px 32px rgba(15,23,42,0.16);max-height:80vh;overflow-y:auto;}" +
+    "#sfMobPanel.open{display:flex !important;flex-direction:column;gap:6px;position:fixed;top:60px;left:12px;right:12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:12px;z-index:2000;box-shadow:0 14px 32px rgba(15,23,42,0.16);max-height:80vh;overflow-y:auto;}" +
     "#sfMobPanel a{display:block;padding:9px 12px;border-radius:8px;color:#0f172a;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid #f1f5f9;}" +
     "#sfMobPanel a:hover{background:#f0f9ff;border-color:#bae6fd;color:#0369a1;}" +
     "#sfMobPanel .sf-mob-sec{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.04em;margin:6px 4px 2px;}" +
@@ -76,32 +77,21 @@ document.addEventListener("keydown", function (e) {
     "}";
   document.head.appendChild(st);
 
-  function findTopBar() {
+  function findBar() {
     var direct = document.querySelector("header, #sf-header, #site-header, #siteHeader");
     if (direct) return direct;
-    var brand = Array.from(document.querySelectorAll("a, div, span")).find(function (el) {
-      return el.children.length <= 3 && /SOP Factory/i.test(el.textContent || "") && /Create/i.test(el.textContent || "");
-    });
-    if (!brand) return null;
-    var cur = brand;
-    while (cur.parentElement && cur.parentElement !== document.body && cur.parentElement.tagName !== "MAIN") {
-      if (/Compliance Hubs|How It Works|New SOP Blueprint/i.test(cur.parentElement.textContent || "")) {
-        return cur.parentElement;
-      }
-      cur = cur.parentElement;
-    }
-    return brand.parentElement;
+    var first = document.body && document.body.firstElementChild;
+    if (first && /SOP Factory/i.test(first.textContent || "")) return first;
+    return null;
   }
 
   function mount() {
     if (document.getElementById("sfMobBtn")) return true;
-    var bar = findTopBar();
+    var bar = findBar();
     if (!bar) return false;
     bar.classList.add("sf-top-bar-mob");
-
     Array.from(bar.children).forEach(function (ch) {
-      var txt = (ch.textContent || "").trim();
-      if (/SOP Factory/i.test(txt)) return;
+      if (/SOP Factory/i.test(ch.textContent || "")) return;
       ch.classList.add("sf-mob-hide-item");
     });
 
@@ -115,17 +105,17 @@ document.addEventListener("keydown", function (e) {
     var panel = document.createElement("div");
     panel.id = "sfMobPanel";
     panel.innerHTML =
-      "<a href=\"index.html#how-it-works\">How It Works</a>" +
-      "<a href=\"index.html#faq\">FAQ</a>" +
-      "<div class=\"sf-mob-sec\">Compliance Hubs</div>" +
-      "<a href=\"iso-9001-sop-template.html\">ISO 9001 (8.5.1)</a>" +
-      "<a href=\"fssai-schedule-4-sop-format.html\">FSSAI Schedule 4</a>" +
-      "<a href=\"nabh-cssd-sterilization-sop.html\">NABH CSSD</a>" +
-      "<a href=\"soc-2-cc6-2-offboarding-sop.html\">SOC 2 CC6.2</a>" +
-      "<a href=\"osha-1910-147-loto-sop.html\">OSHA 1910.147 LOTO</a>" +
-      "<a href=\"warehouse-cold-chain-sop.html\">Cold Chain GDP</a>" +
-      "<a href=\"internal-sop-raci-fmea-template.html\">Internal SOP</a>" +
-      "<a href=\"index.html?open=1\" class=\"sf-mob-cta\">New SOP Blueprint</a>";
+      '<a href="index.html#how-it-works">How It Works</a>' +
+      '<a href="index.html#faq">FAQ</a>' +
+      '<div class="sf-mob-sec">Compliance Hubs</div>' +
+      '<a href="iso-9001-sop-template.html">ISO 9001 (8.5.1)</a>' +
+      '<a href="fssai-schedule-4-sop-format.html">FSSAI Schedule 4</a>' +
+      '<a href="nabh-cssd-sterilization-sop.html">NABH CSSD</a>' +
+      '<a href="soc-2-cc6-2-offboarding-sop.html">SOC 2 CC6.2</a>' +
+      '<a href="osha-1910-147-loto-sop.html">OSHA 1910.147 LOTO</a>' +
+      '<a href="warehouse-cold-chain-sop.html">Cold Chain GDP</a>' +
+      '<a href="internal-sop-raci-fmea-template.html">Internal SOP</a>' +
+      '<a href="index.html?open=1" class="sf-mob-cta">New SOP Blueprint</a>';
     document.body.appendChild(panel);
 
     btn.addEventListener("click", function (e) {
@@ -149,3 +139,4 @@ document.addEventListener("keydown", function (e) {
     window.addEventListener("load", mount);
   }
 })();
+/* SF_MOB_END */

@@ -697,7 +697,7 @@
 </style>
 
 <div id="sfHeaderHost"></div>
-<script src="js/header.js"></script>
+<script src="js/header.js?v=2"></script>
 
   <main id="landingSection" class="container">
     <section class="hero">
@@ -1796,27 +1796,6 @@ if (params.get("open") === "1") openFormModal();
     window.addEventListener("load", markArrows);
   })();
 </script>
-<script id="sfTagDesktopArrows">
-  (function () {
-    function styleArrows() {
-      var row = document.getElementById("sfFlowExRow");
-      var box = (row && row.parentElement) || document.querySelector(".sf-mobile-flow");
-      if (!box) return;
-      box.classList.add("sf-desktop-flow-locked");
-      Array.from(box.children).forEach(function (ch) {
-        if (ch.id === "sfFlowExRow") return;
-        var t = (ch.textContent || "").trim();
-        if (t === "→" || t === "->" || t === "➜" || t === "⟶" || t === "›" || t === ">" || t === "▸" || t === "▸▸") {
-          ch.textContent = ">";
-          ch.classList.add("sf-flow-arrow-pill");
-        }
-      });
-    }
-    styleArrows();
-    document.addEventListener("DOMContentLoaded", styleArrows);
-    window.addEventListener("load", styleArrows);
-  })();
-</script>
 <style id="sfLucrativeArrows">
   .sf-desktop-flow-locked {
     display: flex !important;
@@ -1841,50 +1820,77 @@ if (params.get("open") === "1") openFormModal();
     }
   }
   .sf-desktop-flow-locked .sf-flow-arrow-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 22px !important;
-    min-width: 22px !important;
-    max-width: 22px !important;
-    height: 22px !important;
-    min-height: 22px !important;
-    max-height: 22px !important;
-    aspect-ratio: 1 / 1 !important;
-    flex: 0 0 22px !important;
+    display: inline-block !important;
+    position: relative !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    max-width: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    flex: 0 0 24px !important;
     border-radius: 50% !important;
     background: linear-gradient(180deg, #f0f9ff 0%, #bae6fd 100%) !important;
     border: 1px solid #7dd3fc !important;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
       0 2px 0 #38bdf8,
-      0 4px 8px -2px rgba(2, 132, 199, 0.32) !important;
-    color: transparent !important;
+      0 4px 8px -2px rgba(2, 132, 199, 0.30) !important;
     font-size: 0 !important;
+    color: transparent !important;
     padding: 0 !important;
     margin: 0 !important;
     box-sizing: border-box !important;
+    transform: none !important;
   }
   .sf-desktop-flow-locked .sf-flow-arrow-pill::after {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-top: 2px solid #0369a1;
-    border-right: 2px solid #0369a1;
-    transform: translateX(-1px) rotate(45deg);
-    display: block;
+    content: "" !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-top: 2.4px solid #0369a1 !important;
+    border-right: 2.4px solid #0369a1 !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    transform: translate(-65%, -50%) rotate(45deg) !important;
+    box-sizing: border-box !important;
   }
   @media (max-width: 640px) {
     .sf-mobile-flow > .sf-flow-arrow-pill,
     .sf-desktop-flow-locked > .sf-flow-arrow-pill {
-      display: flex !important;
-      width: 22px !important;
-      height: 22px !important;
-      margin: 2px auto !important;
-      transform: rotate(90deg) !important;
+      display: block !important;
+      margin: 4px auto !important;
+      transform: none !important;
+    }
+    .sf-mobile-flow > .sf-flow-arrow-pill::after,
+    .sf-desktop-flow-locked > .sf-flow-arrow-pill::after {
+      transform: translate(-50%, -68%) rotate(135deg) !important;
     }
   }
 </style>
+<script id="sfTagDesktopArrows">
+  (function () {
+    function styleArrows() {
+      var row = document.getElementById("sfFlowExRow");
+      var box = (row && row.parentElement) || document.querySelector(".sf-mobile-flow");
+      if (!box) return;
+      box.classList.add("sf-desktop-flow-locked");
+      Array.from(box.children).forEach(function (ch) {
+        if (ch.id === "sfFlowExRow") return;
+        var t = (ch.textContent || "").trim();
+        if (t === "→" || t === "->" || t === "➜" || t === "⟶" || t === "›" || t === ">" || t === "▸" || t === "▸▸") {
+          ch.textContent = ">";
+          ch.classList.add("sf-flow-arrow-pill");
+        }
+      });
+    }
+    styleArrows();
+    document.addEventListener("DOMContentLoaded", styleArrows);
+    window.addEventListener("load", styleArrows);
+  })();
+</script>
 </body> 
 </html>
 
