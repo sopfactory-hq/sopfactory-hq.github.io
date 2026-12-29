@@ -1684,6 +1684,25 @@ if (params.get("open") === "1") openFormModal();
     }
   })();
 </script>
+<style id="sfMobileSingleLineEx">
+  @media (max-width: 640px) {
+    #sfFlowExRow {
+      flex-wrap: nowrap !important;
+      white-space: nowrap !important;
+      gap: 5px !important;
+      padding: 6px 2px 2px !important;
+      font-size: 8.5px !important;
+      overflow-x: auto !important;
+      scrollbar-width: none !important;
+    }
+    #sfFlowExRow::-webkit-scrollbar { display: none; }
+    #sfFlowExRow button, #sfFlowExRow span {
+      font-size: 8.5px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+  }
+</style>
 </body> 
 </html>
 
