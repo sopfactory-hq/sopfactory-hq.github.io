@@ -36,7 +36,7 @@
         <a href="${howHref}">How It Works</a>
         <a href="${faqHref}">FAQ</a>
       </nav>
-      <a style="background:transparent;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;box-shadow:none;text-decoration:none;" href="index.html?open=1" class="vip-pill">✨ New SOP Blueprint</a>
+      <a style="background:transparent;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;box-shadow:none;text-decoration:none;" href="index.html?open=1" class="vip-pill">New SOP Blueprint</a>
     </div>
     ${isHub ? '<nav class="nav-bar" id="hubNav"></nav>' : ""}
   </header>`;
