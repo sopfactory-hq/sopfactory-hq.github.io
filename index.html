@@ -1763,6 +1763,57 @@ if (params.get("open") === "1") openFormModal();
     });
   })();
 </script>
+<style id="sfAlignFlowAndExamples">
+  div:has(> div > div):has(> div:nth-child(3)):has(*:is(div, span, p)) {
+    box-sizing: border-box;
+  }
+  #sfInlineExamples {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: -1px auto 18px !important;
+    padding: 6px 12px !important;
+    min-height: 0 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-top: 1px dashed #cbd5e1 !important;
+    border-radius: 0 0 10px 10px !important;
+    gap: 6px !important;
+  }
+  #sfInlineExamples .sf-qs-chip {
+    min-height: 26px !important;
+    padding: 2px 10px !important;
+    font-size: 11.5px !important;
+    line-height: 1.2 !important;
+  }
+  div:has(> div):has(> *):has(:scope > div) {
+    box-sizing: border-box;
+  }
+</style>
+<script>
+  (function () {
+    var ex = document.getElementById("sfInlineExamples");
+    var flow = ex && ex.previousElementSibling;
+    if (flow && ex) {
+      var w = Math.round(flow.getBoundingClientRect().width);
+      if (w > 200) {
+        ex.style.maxWidth = w + "px";
+        ex.style.width = w + "px";
+      }
+      flow.style.marginBottom = "0";
+      flow.style.borderBottomLeftRadius = "0";
+      flow.style.borderBottomRightRadius = "0";
+      flow.style.paddingTop = "8px";
+      flow.style.paddingBottom = "8px";
+      window.addEventListener("resize", function () {
+        var nw = Math.round(flow.getBoundingClientRect().width);
+        if (nw > 200) {
+          ex.style.maxWidth = nw + "px";
+          ex.style.width = nw + "px";
+        }
+      });
+    }
+  })();
+</script>
 </body> 
 </html>
 
