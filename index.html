@@ -1000,28 +1000,7 @@
         <details class="card" style="padding:16px 20px; cursor:pointer;"><summary style="font-weight:700;">Can SOP Factory create bilingual work instructions?</summary><p style="margin-top:8px; font-size:0.9rem; color:var(--text-muted);">Yes. Simple English instructions are automatically paired with your facility's local official language alongside a bilingual verification checklist.</p></details>
       </div>
     </section>
-  <section id="sfOwnershipCard" style="max-width:760px;margin:16px auto 0;padding:14px 18px;border:1px solid #bae6fd;border-left:4px solid #0284c7;border-radius:10px;background:#f8fafc;text-align:left;color:#0f172a;font-size:13px;">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
-    <strong style="font-size:13.5px;">Live Draft Header &mdash; <span id="sfLiveOrgLabel">Your Organization [CLIENT INPUT REQUIRED]</span></strong>
-    <span style="font-size:11.5px;font-weight:700;color:#0369a1;background:#e0f2fe;padding:2px 8px;border-radius:999px;">SOP-VER-01 &middot; Rev 00 &middot; SOP Factory Verified</span>
-  </div>
-  <p style="margin:0;color:#475569;line-height:1.5;">
-    Built for your own floor rules: missing facts stay marked <strong>[CLIENT INPUT REQUIRED]</strong>, clause checks stay marked <strong>[CLAUSE VERIFICATION REQUIRED]</strong>, and suggested controls stay marked <strong>[PROPOSED CONTROL]</strong> until your qualified reviewer signs off.
-  </p>
-</section>
-<script>
-  (function () {
-    var orgInput = document.querySelector("input[id*=company i], input[name*=company i], input[placeholder*=company i], input[placeholder*=organization i]");
-    var out = document.getElementById("sfLiveOrgLabel");
-    if (orgInput && out) {
-      orgInput.addEventListener("input", function () {
-        var v = orgInput.value.trim();
-        out.textContent = v ? v : "Your Organization [CLIENT INPUT REQUIRED]";
-      });
-    }
-  })();
-</script>
-</main>
+  </main>
 
   <div id="sopModal" class="wizard-backdrop" onclick="if(event.target===this && !isGenerating) closeFormModal()">
     <div class="wizard-shell">
