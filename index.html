@@ -1709,77 +1709,62 @@ if (params.get("open") === "1") openFormModal();
     window.addEventListener("load", applyNoteStyle);
   })();
 </script>
-<style id="sfProportionalMobileCss">
+<style id="sfCleanMobileGrid">
   @media (max-width: 640px) {
     html, body {
       overflow-x: hidden !important;
     }
     .sf-scale-holder {
       width: 100% !important;
-      overflow: hidden !important;
-      display: flex !important;
-      justify-content: center !important;
+      height: auto !important;
+      overflow: visible !important;
+      display: block !important;
     }
-    .sf-mobile-flow.sf-proportional-box {
-      width: 700px !important;
-      min-width: 700px !important;
-      max-width: 700px !important;
-      transform-origin: top center !important;
-      flex-direction: row !important;
-      flex-wrap: wrap !important;
+    .sf-mobile-flow {
+      width: calc(100% - 24px) !important;
+      min-width: 0 !important;
+      max-width: 420px !important;
+      margin: 18px auto !important;
+      padding: 12px 10px !important;
       box-sizing: border-box !important;
-      margin: 0 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 8px !important;
+      transform: none !important;
     }
-    .sf-mobile-flow.sf-proportional-box > div:not(#sfFlowExRow),
-    .sf-mobile-flow.sf-proportional-box > span {
-      flex: initial !important;
-      font-size: initial !important;
-      padding: initial !important;
-      white-space: nowrap !important;
-    }
-    .sf-mobile-flow.sf-proportional-box #sfFlowExRow {
-      flex: 0 0 100% !important;
+    .sf-mobile-flow > div:not(#sfFlowExRow),
+    .sf-mobile-flow > span {
       width: 100% !important;
-      font-size: 11.5px !important;
-      gap: 10px !important;
-      white-space: nowrap !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+      text-align: center !important;
+      white-space: normal !important;
+      padding: 8px 10px !important;
+      margin: 0 !important;
+      font-size: 12px !important;
+      line-height: 1.35 !important;
     }
-    .sf-mobile-flow.sf-proportional-box #sfFlowExRow button,
-    .sf-mobile-flow.sf-proportional-box #sfFlowExRow span {
-      font-size: 11.5px !important;
+    .sf-mobile-flow > span:empty {
+      display: none !important;
+    }
+    #sfFlowExRow {
+      width: 100% !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 6px 10px !important;
+      padding: 10px 4px 2px !important;
+      margin-top: 2px !important;
+      font-size: 11px !important;
+    }
+    #sfFlowExRow button {
+      font-size: 11px !important;
+      white-space: nowrap !important;
     }
   }
 </style>
-<script id="sfProportionalMobileJs">
-  (function () {
-    function scaleFlowCard() {
-      var row = document.getElementById("sfFlowExRow");
-      var box = row && row.parentElement;
-      if (!box) return;
-      var holder = box.parentElement;
-      if (!holder || !holder.classList.contains("sf-scale-holder")) {
-        holder = document.createElement("div");
-        holder.className = "sf-scale-holder";
-        box.parentNode.insertBefore(holder, box);
-        holder.appendChild(box);
-      }
-      box.classList.add("sf-mobile-flow", "sf-proportional-box");
-      if (window.innerWidth <= 640) {
-        var avail = Math.max(280, window.innerWidth - 20);
-        var ratio = Math.min(1, avail / 700);
-        box.style.transform = "scale(" + ratio.toFixed(4) + ")";
-        holder.style.height = Math.ceil(box.offsetHeight * ratio + 6) + "px";
-      } else {
-        box.style.transform = "";
-        holder.style.height = "";
-      }
-    }
-    scaleFlowCard();
-    document.addEventListener("DOMContentLoaded", scaleFlowCard);
-    window.addEventListener("load", scaleFlowCard);
-    window.addEventListener("resize", scaleFlowCard);
-  })();
-</script>
 </body> 
 </html>
 
