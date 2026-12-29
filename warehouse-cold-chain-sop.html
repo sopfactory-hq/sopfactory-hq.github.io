@@ -53,36 +53,34 @@
 <style id="sfAll7Pills">
   nav.sf-all7-bar {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 10px;
     margin: 0 0 20px;
     background: #f8fafc;
     border: 1px solid #cbd5e1;
     border-radius: 12px;
-    font-size: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  nav.sf-all7-bar > strong {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #475569;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    margin-right: 4px;
-  }
+  nav.sf-all7-bar::-webkit-scrollbar { display: none; }
   nav.sf-all7-bar a {
     display: inline-flex;
     align-items: center;
-    padding: 5px 12px;
+    justify-content: center;
+    padding: 5px 10px;
     border: 1px solid #cbd5e1;
     border-radius: 999px;
     background: #ffffff;
     color: #0f172a;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     text-decoration: none;
     line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   nav.sf-all7-bar a:hover {
@@ -100,7 +98,7 @@
 <body>
   <div id="sfHeaderHost"></div>
   <main style="max-width:960px;margin:24px auto;padding:0 16px;">
-    <nav class="sf-all7-bar" aria-label="All 7 SOP templates"><strong>All 7 Templates:</strong> <a href="iso-9001-sop-template.html">ISO 9001</a><a href="fssai-schedule-4-sop-format.html">FSSAI Schedule 4</a><a href="nabh-cssd-sterilization-sop.html">NABH CSSD</a><a href="soc-2-cc6-2-offboarding-sop.html">SOC 2 CC6.2</a><a href="osha-1910-147-loto-sop.html">OSHA 1910.147 LOTO</a><a href="warehouse-cold-chain-sop.html" class=\"sf-current-pill\">Cold Chain GDP</a><a href="internal-sop-raci-fmea-template.html">Internal SOP</a></nav>
+    <nav class="sf-all7-bar" aria-label="All 7 SOP templates"><a href="iso-9001-sop-template.html">ISO 9001</a><a href="fssai-schedule-4-sop-format.html">FSSAI Schedule 4</a><a href="nabh-cssd-sterilization-sop.html">NABH CSSD</a><a href="soc-2-cc6-2-offboarding-sop.html">SOC 2 CC6.2</a><a href="osha-1910-147-loto-sop.html">OSHA 1910.147 LOTO</a><a href="warehouse-cold-chain-sop.html" class=\"sf-current-pill\" class=\"sf-current-pill\">Cold Chain GDP</a><a href="internal-sop-raci-fmea-template.html">Internal SOP</a></nav>
     <h1>Warehouse Cold Chain Temperature Excursion CAPA SOP</h1>
     
     <p style="background:#f8fafc;border-left:3px solid #0f172a;padding:8px 12px;font-size:13.5px;"><strong>About Cold Chain GDP:</strong> Good Distribution Practice (GDP) storage guidelines cover continuous temperature monitoring, alarm response, logger records, and excursion quarantine [CLAUSE VERIFICATION REQUIRED]. Reference: <a href="https://who.int" target="_blank" rel="noopener">WHO GDP guidance (who.int)</a>.</p>
