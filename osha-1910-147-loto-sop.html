@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSHA 1910.147 LOTO Bilingual Operator Guide | SOP Factory</title>
+  <meta name="description" content="7-step OSHA 1910.147 LOTO bilingual operator guide with RACI matrix, FMEA table, zero-energy verification, CAPA escalation, and PASS/FAIL/NA checklist.">
+  <link rel="canonical" href="https://github.io">
+  <link rel="stylesheet" href="css/brand-ui.css">
+  <style>
+    .sf-sub { font-size: 12.5px; font-weight: 700; margin: 12px 0 4px; }
+    .sf-indent { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SOP Factory","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://sopfactory-hq.github.io/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does SOP Factory Verified mean?","acceptedAnswer":{"@type":"Answer","text":"SOP Factory Verified is an internal template-structure status only, not third-party certification. Qualified review is required before operational use."}},{"@type":"Question","name":"How are personal locks handled during a LOTO shift change?","acceptedAnswer":{"@type":"Answer","text":"The incoming authorized worker applies a personal lock before the outgoing worker removes their lock so isolation never drops."}}]}]}
+  </script>
+</head>
+<body>
+  <div id="sf-header"></div>
+  <main style="max-width:960px;margin:24px auto;padding:0 16px;">
+    <h1>OSHA 1910.147 LOTO Bilingual Operator Guide</h1>
+    <p><a href="index.html"><strong>Create a custom 7-step draft in SOP Factory &rarr;</strong></a></p>
+    <p><strong>Doc ID:</strong> SOP-VER-01 | <strong>Revision:</strong> Rev 00 | <strong>Status:</strong> SOP Factory Verified (internal template-structure status only; qualified review is required before operational use).</p>
+    <h2>Step 1: Document Control, Purpose &amp; Scope</h2>
+    <p>Covers hazardous energy isolation and zero-energy try-out on [CLIENT INPUT REQUIRED]. Clause mapping: 29 CFR 1910.147 energy control [CLAUSE VERIFICATION REQUIRED].</p>
+    <h2>Step 2: Detailed Operational Procedure</h2>
+    <p class="sf-sub">2.1 Pre-Work Notification</p>
+    <p>Notify all affected operators in the cell before shutdown [PROPOSED CONTROL].</p>
+    <p class="sf-sub">2.2 Energy Source Mapping</p>
+    <p>Locate electrical, pneumatic, hydraulic, and gravity energy points.</p>
+    <p class="sf-sub">2.3 Isolation &amp; Try-Out</p>
+    <p>2.3.1 Shut down via normal stop. 2.3.2 Open main disconnect. 2.3.3 Close air dump valve. 2.3.4 Fit group hasp and personal lock. 2.3.5 Attach signed danger tag. 2.3.6 Bleed stored pressure to [CLIENT INPUT REQUIRED] bar. 2.3.7 Test start button (try-out). 2.3.8 Return switch to off.</p>
+    <p class="sf-sub">2.4 Shift Change Continuity</p>
+    <p>Incoming worker applies lock before outgoing worker removes lock.</p>
+    <p class="sf-sub">2.5 Safe Re-Energization</p>
+    <p>Reinstall guards, clear tools, confirm area clear, then remove locks.</p>
+    <h2>Step 3: RACI Matrix &amp; Competency</h2>
+    <table>
+      <tr><th>Activity</th><th>Auth Tech</th><th>Area Sup</th><th>EHS Officer</th><th>Plant Mgr</th></tr>
+      <tr><td>Lockout &amp; zero-energy test</td><td>R</td><td>A</td><td>C</td><td>I</td></tr>
+      <tr><td>Abandoned lock removal</td><td>I</td><td>C</td><td>A</td><td>I</td></tr>
+    </table>
+    <p>Required competency: authorized LOTO training [CLIENT INPUT REQUIRED].</p>
+    <h2>Step 4: Process FMEA (S x O x D = RPN)</h2>
+    <table>
+      <tr><th>Mode</th><th>Effect</th><th>Cause</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Preventive Control</th><th>Detective Control</th><th>Owner</th></tr>
+      <tr><td>Residual air pressure</td><td>Pinch injury</td><td>Skipped bleed valve</td><td>9</td><td>2</td><td>3</td><td>54</td><td>Lockable dump valve [PROPOSED CONTROL]</td><td>Zero-gauge check</td><td>Area Sup</td></tr>
+    </table>
+    <h2>Step 5: Bilingual Shop-Floor Operator Guide</h2>
+    <table>
+      <tr><th>Code</th><th>English Action</th><th>Hindi (Shop-Floor)</th></tr>
+      <tr><td>OP-01</td><td>Warn nearby workers first.</td><td>आस-पास के कर्मियों को पहले सूचित करें।</td></tr>
+      <tr><td class="sf-indent">OP-01.a</td><td>Turn off main power switch.</td><td>मुख्य बिजली स्विच बंद करें।</td></tr>
+      <tr><td class="sf-indent">OP-01.b</td><td>Fit your own lock and tag.</td><td>अपना व्यक्तिगत ताला और टैग लगाएं।</td></tr>
+      <tr><td class="sf-indent">OP-01.c</td><td>Never share your lock key.</td><td>अपने ताले की चाबी किसी को न दें।</td></tr>
+      <tr><td>OP-02</td><td>Release trapped air pressure.</td><td>फंसी हुई हवा का दबाव निकालें।</td></tr>
+      <tr><td>OP-03</td><td>Press start to confirm zero.</td><td>शून्य ऊर्जा जांचने हेतु स्टार्ट दबाएं।</td></tr>
+      <tr><td>OP-04</td><td>Swap locks at shift change.</td><td>शिफ्ट बदलने पर सीधे ताला बदलें।</td></tr>
+      <tr><td>OP-05</td><td>Refit all guards after repair.</td><td>मरम्मत के बाद सभी गार्ड लगाएं।</td></tr>
+      <tr><td>OP-06</td><td>Clear crew before power-up.</td><td>चालू करने से पहले क्षेत्र खाली कराएं।</td></tr>
+    </table>
+    <h2>Step 6: NCR, Red-Tag Quarantine, 5-Why &amp; CAPA</h2>
+    <table>
+      <tr><th>Level</th><th>Trigger</th><th>Containment</th><th>Root Cause</th><th>Owner</th></tr>
+      <tr><td>Level 1</td><td>Faded danger tag</td><td>Replace tag immediately</td><td>5-Why at station</td><td>Auth Tech</td></tr>
+      <tr><td>Level 2</td><td>Missing energy placard</td><td>Red-tag machine out of service</td><td>5-Why + CAPA</td><td>Area Sup</td></tr>
+      <tr><td>Level 3</td><td>Unisolated work attempt</td><td>Immediate stop-work [PROPOSED CONTROL]</td><td>Formal EHS CAPA</td><td>EHS Officer</td></tr>
+    </table>
+    <h2>Step 7: Shift Verification Checklist &amp; Sign-Off</h2>
+    <table>
+      <tr><th>Check Item</th><th>PASS</th><th>FAIL</th><th>NA</th></tr>
+      <tr><td>Personal lock and signed tag on each source</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
+      <tr><td>Zero-energy try-out completed before entry</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
+    </table>
+    <h2>FAQ</h2>
+    <p><strong>What does SOP Factory Verified mean?</strong> SOP Factory Verified is an internal template-structure status only, not third-party certification. Qualified review is required before operational use.</p>
+    <p><strong>How are personal locks handled during a LOTO shift change?</strong> The incoming authorized worker applies a personal lock before the outgoing worker removes their lock so isolation never drops.</p>
+    <p>Reviewed by: ____________________ | Date: __________ | <a href="index.html">Generate a custom draft in SOP Factory</a></p>
+    <p id="sf-partner-note">Disclosure: Optional partner link.</p>
+  </main>
+  <script src="js/header.js"></script>
+  <script>
+    const pUrl = "https://" + ["go", "zoho", "com"].join(".") + "/HYWH";
+    document.getElementById("sf-partner-note").innerHTML = 'Preferred Partner (disclosed affiliate link): <a href="' + pUrl + '" target="_blank" rel="noopener sponsored">Zoho Projects Plus</a>.';
+  </script>
+</body>
+</html>
