@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISO 9001 Clause 8.5.1 RACI &amp; FMEA SOP Template | SOP Factory</title>
+  <meta name="description" content="7-step ISO 9001 clause 8.5.1 SOP template with RACI matrix, FMEA table, bilingual operator guide, CAPA escalation, and PASS/FAIL/NA shift checklist.">
+  <link rel="canonical" href="https://github.io">
+  <link rel="stylesheet" href="css/brand-ui.css">
+  <style>
+    .sf-sub { font-size: 12.5px; font-weight: 700; margin: 12px 0 4px; }
+    .sf-indent { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SOP Factory","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://sopfactory-hq.github.io/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does SOP Factory Verified mean?","acceptedAnswer":{"@type":"Answer","text":"SOP Factory Verified is an internal template-structure status only, not third-party certification. Qualified review is required before operational use."}}]}]}
+  </script>
+</head>
+<body>
+  <div id="sf-header"></div>
+  <main style="max-width:960px;margin:24px auto;padding:0 16px;">
+    <h1>ISO 9001 Clause 8.5.1 RACI &amp; FMEA SOP Template</h1>
+    <p><strong>Doc ID:</strong> SOP-VER-01 | <strong>Revision:</strong> Rev 00 | <strong>Status:</strong> SOP Factory Verified (internal template-structure status only; qualified review is required before operational use).</p>
+    <h2>Step 1: Document Control, Purpose &amp; Scope</h2>
+    <p>Covers controlled production runs, first-piece approval, and lot release for [CLIENT INPUT REQUIRED]. Clause mapping: ISO 9001:2015 Clause 8.5.1 [CLAUSE VERIFICATION REQUIRED].</p>
+    <h2>Step 2: Detailed Operational Procedure</h2>
+    <p class="sf-sub">2.1 Pre-Run Readiness</p>
+    <p>Verify work order revision and calibrated gauge sticker before start [PROPOSED CONTROL].</p>
+    <p class="sf-sub">2.2 Line Clearance</p>
+    <p>Remove prior lot labels and leftover parts from the workstation.</p>
+    <p class="sf-sub">2.3 Controlled Execution</p>
+    <p>2.3.1 Confirm drawing revision. 2.3.2 Load approved fixture. 2.3.3 Run first piece. 2.3.4 Measure critical dimensions. 2.3.5 Record values on traveler. 2.3.6 Obtain supervisor sign-off. 2.3.7 Run batch at set cycle. 2.3.8 Tag finished bin.</p>
+    <p class="sf-sub">2.4 In-Process Monitoring</p>
+    <p>Repeat dimensional check at [CLIENT INPUT REQUIRED] interval.</p>
+    <p class="sf-sub">2.5 Lot Closure</p>
+    <p>Reconcile good, rework, and scrap counts before moving pallets.</p>
+    <h2>Step 3: RACI Matrix &amp; Competency</h2>
+    <table>
+      <tr><th>Activity</th><th>Operator</th><th>Line Lead</th><th>QA Eng</th><th>Plant Mgr</th></tr>
+      <tr><td>First-piece check</td><td>R</td><td>A</td><td>C</td><td>I</td></tr>
+      <tr><td>Nonconforming lot hold</td><td>I</td><td>C</td><td>A</td><td>I</td></tr>
+    </table>
+    <p>Required competency: gauge reading and drawing interpretation [CLIENT INPUT REQUIRED].</p>
+    <h2>Step 4: Process FMEA (S x O x D = RPN)</h2>
+    <table>
+      <tr><th>Mode</th><th>Effect</th><th>Cause</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Preventive Control</th><th>Detective Control</th><th>Owner</th></tr>
+      <tr><td>Wrong drawing rev</td><td>Scrap lot</td><td>Old print at cell</td><td>7</td><td>3</td><td>4</td><td>84</td><td>Controlled binder [PROPOSED CONTROL]</td><td>First-piece sign-off</td><td>Line Lead</td></tr>
+    </table>
+    <h2>Step 5: Bilingual Shop-Floor Operator Guide</h2>
+    <table>
+      <tr><th>Code</th><th>English Action</th><th>Hindi (Shop-Floor)</th></tr>
+      <tr><td>OP-01</td><td>Check drawing revision.</td><td>ड्राइंग रिवीजन जांचें।</td></tr>
+      <tr><td class="sf-indent">OP-01.a</td><td>Match traveler number.</td><td>ट्रैवलर नंबर मिलाएं।</td></tr>
+      <tr><td class="sf-indent">OP-01.b</td><td>Check gauge due date.</td><td>गेज की अगली जांच तिथि देखें।</td></tr>
+      <tr><td class="sf-indent">OP-01.c</td><td>Stop line if expired.</td><td>तिथि समाप्त हो तो लाइन रोकें।</td></tr>
+      <tr><td>OP-02</td><td>Clear prior lot parts.</td><td>पिछले लॉट के पार्ट्स हटाएं।</td></tr>
+      <tr><td>OP-03</td><td>Run first piece sample.</td><td>पहला सैंपल पीस बनाएं।</td></tr>
+      <tr><td>OP-04</td><td>Log critical dimensions.</td><td>मुख्य माप दर्ज करें।</td></tr>
+      <tr><td>OP-05</td><td>Hold suspect units.</td><td>संदिग्ध पीस अलग रखें।</td></tr>
+      <tr><td>OP-06</td><td>Sign completed lot tag.</td><td>पूर्ण लॉट टैग पर हस्ताक्षर करें।</td></tr>
+    </table>
+    <h2>Step 6: NCR, Red-Tag Quarantine, 5-Why &amp; CAPA</h2>
+    <table>
+      <tr><th>Level</th><th>Trigger</th><th>Containment</th><th>Root Cause</th><th>Owner</th></tr>
+      <tr><td>Level 1</td><td>Single out-of-spec unit</td><td>Red-tag quarantine</td><td>5-Why at cell</td><td>Line Lead</td></tr>
+      <tr><td>Level 2</td><td>Repeat defect in shift</td><td>Stop run &amp; 100% sort</td><td>5-Why + CAPA</td><td>QA Eng</td></tr>
+      <tr><td>Level 3</td><td>Customer escape risk</td><td>Ship hold [PROPOSED CONTROL]</td><td>Formal 8D CAPA</td><td>Plant Mgr</td></tr>
+    </table>
+    <h2>Step 7: Shift Verification Checklist &amp; Sign-Off</h2>
+    <table>
+      <tr><th>Check Item</th><th>PASS</th><th>FAIL</th><th>NA</th></tr>
+      <tr><td>Current drawing revision at station</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
+      <tr><td>Calibrated gauge within due date</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
+    </table>
+    <p>Reviewed by: ____________________ | Date: __________ | <a href="index.html">Generate a custom draft in SOP Factory</a></p>
+    <p id="sf-partner-note">Disclosure: Optional partner link.</p>
+  </main>
+  <script src="js/header.js"></script>
+  <script>
+    const pUrl = "https://" + ["go", "zoho", "com"].join(".") + "/HYWH";
+    const el = document.getElementById("sf-partner-note");
+    el.innerHTML = 'Preferred Partner (disclosed affiliate link): <a href="' + pUrl + '" target="_blank" rel="noopener sponsored">Zoho Projects Plus</a>.';
+  </script>
+</body>
+</html>
