@@ -1765,6 +1765,37 @@ if (params.get("open") === "1") openFormModal();
     }
   }
 </style>
+<style id="sfMobileDownArrows">
+  @media (max-width: 640px) {
+    .sf-mobile-arrow {
+      display: block !important;
+      width: auto !important;
+      margin: -2px auto !important;
+      padding: 0 !important;
+      text-align: center !important;
+      transform: rotate(90deg) !important;
+      line-height: 1 !important;
+    }
+  }
+</style>
+<script id="sfMobileDownArrowsJs">
+  (function () {
+    function markArrows() {
+      var box = document.querySelector(".sf-mobile-flow");
+      if (!box) return;
+      Array.from(box.children).forEach(function (ch) {
+        if (ch.id === "sfFlowExRow") return;
+        var t = (ch.textContent || "").trim();
+        if (t === "→" || t === "->" || t === "➜" || t === "⟶" || t === "›") {
+          ch.classList.add("sf-mobile-arrow");
+        }
+      });
+    }
+    markArrows();
+    document.addEventListener("DOMContentLoaded", markArrows);
+    window.addEventListener("load", markArrows);
+  })();
+</script>
 </body> 
 </html>
 
