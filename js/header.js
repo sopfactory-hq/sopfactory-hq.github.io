@@ -32,7 +32,7 @@
         <span>SOP Factory<span class="brand-sub">Create • Customize • Comply</span></span>
       </a>
       <nav class="nav-links">
-        <a href="iso-9001-sop-template.html" class="${isHub ? "curr" : ""}">Compliance Hubs</a>
+        <details style="display:inline-block;position:relative;"><summary style="cursor:pointer;list-style:none;display:inline;">Compliance Hubs ▾</summary><div style="position:absolute;top:100%;left:0;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:6px 10px;min-width:195px;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.08);line-height:1.9;text-align:left;"><a href="iso-9001-sop-template.html" style="display:block;">ISO 9001 (8.5.1)</a><a href="fssai-schedule-4-sop-format.html" style="display:block;">FSSAI Schedule 4</a><a href="nabh-cssd-sterilization-sop.html" style="display:block;">NABH CSSD</a><a href="soc-2-cc6-2-offboarding-sop.html" style="display:block;">SOC 2 CC6.2</a><a href="osha-1910-147-loto-sop.html" style="display:block;">OSHA 1910.147 LOTO</a><a href="warehouse-cold-chain-sop.html" style="display:block;">Cold Chain GDP</a><a href="internal-sop-raci-fmea-template.html" style="display:block;">Internal SOP</a></div></details>
         <a href="${howHref}">How It Works</a>
         <a href="${faqHref}">FAQ</a>
       </nav>
