@@ -793,6 +793,50 @@
     border-color: #cbd5e1 !important;
   }
 </style>
+<style id="sfQuickStartStyles">
+  #sfInlineExamples {
+    max-width: 720px;
+    margin: -10px auto 22px;
+    padding: 10px 16px 12px;
+    border: 1px solid #cbd5e1;
+    border-top: 1px dashed #cbd5e1;
+    border-radius: 0 0 12px 12px;
+    background: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .sf-qs-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 0.04em;
+    margin-right: 4px;
+  }
+  .sf-qs-chip {
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .sf-qs-chip:hover {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }
+  @media (max-width: 640px) {
+    #sfInlineExamples { margin-top: 8px; border-radius: 12px; }
+    .sf-qs-chip { width: 100%; min-height: 40px; }
+  }
+</style>
 </head>
 <body>
 <style>
@@ -819,25 +863,20 @@
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;margin:22px auto 26px;text-align:center;">
         <button type="button" class="btn-primary" onclick="openFormModal()" style="display:inline-flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:700;padding:13px 32px;border-radius:10px;margin:0 auto;background:linear-gradient(180deg,#0ea5e9 0%,#0284c7 100%);color:#fff;text-decoration:none;border:none;cursor:pointer;box-shadow:0 0 0 4px rgba(14,165,233,0.14),0 12px 26px -8px rgba(2,132,199,0.55);">Create Your SOP Blueprint</button>
 <p style=\"margin:20px auto 0;font-size:11px;line-height:1.4;color:#64748b;text-align:center;width:100%;\">Get your SOP only after your approval &middot; Save as PDF option available</p>
-<section id="sfQuickStartBox">
-  <div style="font-size:12px;font-weight:700;color:#0369a1;letter-spacing:0.03em;">TRY A READY EXAMPLE IN ONE CLICK</div>
-  <div class="sf-qs-row">
-    <button type="button" class="sf-qs-chip" data-std="ISO 9001 Clause 8.5.1" data-flow="Controlled production run, first-piece approval, gauge calibration check, and nonconforming lot hold">ISO 9001 Production Run</button>
-    <button type="button" class="sf-qs-chip" data-std="FSSAI Schedule 4" data-flow="Chilled receiving probe check, allergen line changeover, wash and rinse, and pre-run ATP swab">FSSAI Allergen Changeover</button>
-    <button type="button" class="sf-qs-chip" data-std="NABH CSSD Sterilization" data-flow="Soiled instrument wash, Bowie-Dick test, Class 5 integrator pack, biological indicator check, and sterile release">NABH CSSD Autoclave</button>
-  </div>
-  <div class="sf-ba-grid">
-    <div class="sf-ba-card"><strong>Before (Rough Note):</strong> Check machine before start, verify gauge sticker, keep bad piece aside.</div>
-    <div class="sf-ba-card right"><strong>After (SOP Factory Verified structure):</strong> Clear daily steps, one accountable owner per row, local-language worker lines, and shift checks with <strong>[CLIENT INPUT REQUIRED]</strong>, <strong>[CLAUSE VERIFICATION REQUIRED]</strong>, and <strong>[PROPOSED CONTROL]</strong> flagged for qualified review.</div>
-  </div>
-</section>
-      </div>
+</div>
       <div style="margin: 34px auto 0; max-width: 680px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px 18px; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 6px 20px rgba(15,23,42,0.04);">
         <div style="text-align:center;"><div style="font-size:0.72rem; font-weight:800; color:#64748B; text-transform:uppercase;">Input</div><div style="font-size:0.86rem; font-weight:700; color:#0F172A;">Notes / PDF / Video</div></div>
         <div style="color:#0284C7; font-weight:800; font-size:1.1rem;">&rarr;</div>
         <div style="text-align:center; background:#F0F9FF; padding:6px 14px; border-radius:8px; border:1px solid #BAE6FD;"><div style="font-size:0.72rem; font-weight:800; color:#0284C7; text-transform:uppercase;">SOP Factory Engine</div><div style="font-size:0.86rem; font-weight:700; color:#0F172A;">Roles &middot; Failure checks &middot; Local language</div></div>
         <div style="color:#0284C7; font-weight:800; font-size:1.1rem;">&rarr;</div>
         <div style="text-align:center;"><div style="font-size:0.72rem; font-weight:800; color:#15803D; text-transform:uppercase;">Output</div><div style="font-size:0.86rem; font-weight:700; color:#0F172A;">SOP Factory Verified PDF</div></div>
+<div id="sfInlineExamples">
+  <span class="sf-qs-label">TRY AN EXAMPLE:</span>
+  <button type="button" class="sf-qs-chip" data-std="ISO 9001 Clause 8.5.1" data-flow="Controlled production run, first-piece approval, gauge calibration check, and nonconforming lot hold">ISO 9001 Production Run</button>
+  <button type="button" class="sf-qs-chip" data-std="FSSAI Schedule 4" data-flow="Chilled receiving probe check, allergen line changeover, wash and rinse, and pre-run ATP swab">FSSAI Allergen Changeover</button>
+  <button type="button" class="sf-qs-chip" data-std="NABH CSSD Sterilization" data-flow="Soiled instrument wash, Bowie-Dick test, Class 5 integrator pack, biological indicator check, and sterile release">NABH CSSD Autoclave</button>
+</div>
+
       </div>
     </section>
 
@@ -864,63 +903,7 @@
   </div>
 </section>
  <section id="howItWorks" class="section">
-      <style id="sfQuickStartStyles">
-  #sfQuickStartBox {
-    max-width: 860px;
-    margin: 22px auto 16px;
-    padding: 16px;
-    border: 1px solid #bae6fd;
-    border-radius: 14px;
-    background: #ffffff;
-    box-shadow: 0 10px 26px -18px rgba(2, 132, 199, 0.35);
-    text-align: left;
-  }
-  .sf-qs-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 8px 0 14px;
-  }
-  .sf-qs-chip {
-    min-height: 40px;
-    padding: 7px 14px;
-    border: 1px solid #0284c7;
-    border-radius: 999px;
-    background: #f0f9ff;
-    color: #0369a1;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .sf-qs-chip:hover {
-    background: #0284c7;
-    color: #ffffff;
-  }
-  .sf-ba-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    font-size: 12.5px;
-    line-height: 1.5;
-  }
-  .sf-ba-card {
-    padding: 11px 12px;
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
-    background: #f8fafc;
-    color: #0f172a;
-  }
-  .sf-ba-card.right {
-    background: #f0f9ff;
-    border-color: #bae6fd;
-  }
-  @media (max-width: 640px) {
-    .sf-ba-grid { grid-template-columns: 1fr; }
-    .sf-qs-chip { width: 100%; text-align: center; }
-  }
-</style>
-
-<script>
+      <script>
   document.querySelectorAll(".sf-qs-chip").forEach(function (chip) {
     chip.addEventListener("click", function () {
       var cta = Array.from(document.querySelectorAll("a, button")).find(function (el) {
