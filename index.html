@@ -1728,6 +1728,49 @@ if (params.get("open") === "1") openFormModal();
     window.addEventListener("load", applyNoteStyle);
   })();
 </script>
+<style id="sfMobileEngineOneLine">
+  @media (max-width: 640px) {
+    .sf-mobile-flow .sf-eng-cell {
+      flex: 1.85 1 0 !important;
+      padding: 4px 3px !important;
+    }
+    .sf-mobile-flow .sf-eng-sub {
+      font-size: 7.5px !important;
+      line-height: 1.25 !important;
+      white-space: nowrap !important;
+      letter-spacing: -0.01em !important;
+      display: block !important;
+    }
+    .sf-mobile-flow .sf-side-cell {
+      flex: 0.85 1 0 !important;
+      font-size: 8px !important;
+      padding: 4px 2px !important;
+    }
+  }
+</style>
+<script id="sfMobileEngineTag">
+  (function () {
+    function tagEngine() {
+      var sub = Array.from(document.querySelectorAll("div, span, p")).find(function (el) {
+        return el.children.length === 0 && /Roles\s*[·•]\s*Failure checks/i.test(el.textContent || "");
+      });
+      if (!sub) return;
+      sub.classList.add("sf-eng-sub");
+      var engCell = sub.parentElement;
+      if (engCell && engCell.parentElement) {
+        engCell.classList.add("sf-eng-cell");
+        Array.from(engCell.parentElement.children).forEach(function (ch) {
+          if (ch !== engCell && ch.id !== "sfFlowExRow" && (ch.textContent || "").trim().length > 2) {
+            ch.classList.add("sf-side-cell");
+          }
+        });
+      }
+    }
+    tagEngine();
+    document.addEventListener("DOMContentLoaded", tagEngine);
+    window.addEventListener("load", tagEngine);
+  })();
+</script>
 </body> 
 </html>
 
