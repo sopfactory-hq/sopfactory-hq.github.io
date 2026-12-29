@@ -766,6 +766,96 @@
     transform: translateY(-2px);
   }
 </style>
+<style id="sfShowcaseStyles">
+  #sfShowcaseWrap {
+    max-width: 860px;
+    margin: 22px auto 12px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px -18px rgba(15, 23, 42, 0.25);
+    text-align: left;
+  }
+  .sf-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .sf-compare-box {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #1e293b;
+  }
+  .sf-compare-box.after {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+  }
+  .sf-tab-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sf-tab-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sf-tab-btn.active {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }
+  .sf-tab-panel {
+    display: none;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #0f172a;
+  }
+  .sf-tab-panel.active { display: block; }
+  .sf-sample-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 12px;
+  }
+  .sf-sample-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0284c7;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (max-width: 640px) {
+    html, body { overflow-x: hidden; }
+    .sf-compare-grid { grid-template-columns: 1fr; }
+    .sf-tab-btn, .sf-sample-links a { width: 100%; justify-content: center; }
+  }
+</style>
 </head>
 <body>
 <style>
@@ -791,7 +881,7 @@
       <p style="font-size: 1.08rem; color: var(--text-muted); max-width: 680px; margin: 0 auto 24px;">Clear daily steps, responsibility matrix, failure checks, local-language worker guide, problem tracking, and shift checklist.</p>
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;margin:22px auto 26px;text-align:center;">
         <button type="button" class="btn-primary" onclick="openFormModal()" style="display:inline-flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:700;padding:13px 32px;border-radius:10px;margin:0 auto;background:linear-gradient(180deg,#0ea5e9 0%,#0284c7 100%);color:#fff;text-decoration:none;border:none;cursor:pointer;box-shadow:0 0 0 4px rgba(14,165,233,0.14),0 12px 26px -8px rgba(2,132,199,0.55);">Create Your SOP Blueprint</button>
-<p style=\"margin:10px auto 0;font-size:12.5px;color:#475569;text-align:center;width:100%;\">Get your SOP only after your approval &middot; Save as PDF option available</p>
+<p style=\"margin:18px auto 0;font-size:11px;line-height:1.4;color:#64748b;text-align:center;width:100%;\">Get your SOP only after your approval &middot; Save as PDF option available</p>
       </div>
       <div style="margin: 34px auto 0; max-width: 680px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px 18px; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 6px 20px rgba(15,23,42,0.04);">
         <div style="text-align:center;"><div style="font-size:0.72rem; font-weight:800; color:#64748B; text-transform:uppercase;">Input</div><div style="font-size:0.86rem; font-weight:700; color:#0F172A;">Notes / PDF / Video</div></div>
