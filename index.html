@@ -898,16 +898,24 @@
       </div>
       <div id="revisionDrawer">
         <label for="revisionNotes" style="display:block; font-weight:700; font-size:0.86rem; margin-bottom:6px;">Specify Exact Modifications or Layout Adjustments:</label>
-<details id="sfRevStepPicker" style="margin:8px 0;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;background:#f8fafc;">
-  <summary style="cursor:pointer;font-weight:600;font-size:13px;">Select Step(s) to Modify (optional — faster targeted update)</summary>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:12.5px;">
-    <label><input type="checkbox" name="sfTargetStep" value="1"> Step 1: Control &amp; Clauses</label>
-    <label><input type="checkbox" name="sfTargetStep" value="2"> Step 2: Procedure (2.1–2.5)</label>
-    <label><input type="checkbox" name="sfTargetStep" value="3"> Step 3: RACI &amp; Competency</label>
-    <label><input type="checkbox" name="sfTargetStep" value="4"> Step 4: FMEA (RPN)</label>
-    <label><input type="checkbox" name="sfTargetStep" value="5"> Step 5: Bilingual OP-01..OP-06</label>
-    <label><input type="checkbox" name="sfTargetStep" value="6"> Step 6: NCR / 5-Why / CAPA</label>
-    <label><input type="checkbox" name="sfTargetStep" value="7"> Step 7: Verification Checklist</label>
+<style>
+  #sfRevStepPicker { margin: 8px 0 10px; border: 1px solid #bae6fd; border-radius: 10px; padding: 10px 12px; background: #f0f9ff; }
+  #sfRevStepPicker summary { cursor: pointer; font-weight: 700; font-size: 13px; color: #0f172a; list-style: none; }
+  .sf-step-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .sf-step-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 999px; background: #fff; color: #0f172a; font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none; }
+  .sf-step-chip:has(input:checked) { background: #0284c7; border-color: #0284c7; color: #fff; }
+  .sf-step-chip input { margin: 0; accent-color: #fff; }
+</style>
+<details id="sfRevStepPicker" open>
+  <summary>Pick the step(s) to edit &mdash; keeps your other steps locked &amp; updates faster</summary>
+  <div class="sf-step-grid">
+    <label class="sf-step-chip"><input type="checkbox" name="sfTargetStep" value="1"> 1 &middot; Control &amp; Clauses</label>
+    <label class="sf-step-chip"><input type="checkbox" name="sfTargetStep" value="2"> 2 &middot; Procedure (2.1&ndash;2.5)</label>
+    <label class="sf-step-chip"><input type="checkbox" name="sfTargetStep" value="3"> 3 &middot; RACI &amp; Competency</label>
+    <label class="sf-step-chip"><input type="checkbox" name="sfTargetStep" value="4"> 4 &middot; FMEA (RPN)</label>
+    <label class="sf-step-chip"><input type="checkbox" name="sfTargetStep" value="5"> 5 &middot; Bilingual OP-01..OP-06</label>
+    <label class="sf-step-chip"><input type="checkbox" name="sfTargetStep" value="6"> 6 &middot; NCR / 5-Why / CAPA</label>
+    <label class="sf-step-chip"><input type="checkbox" name="sfTargetStep" value="7"> 7 &middot; Verification Checklist</label>
   </div>
 </details>
 
