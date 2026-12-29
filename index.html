@@ -1684,25 +1684,6 @@ if (params.get("open") === "1") openFormModal();
     }
   })();
 </script>
-<style id="sfMobileSingleLineEx">
-  @media (max-width: 640px) {
-    #sfFlowExRow {
-      flex-wrap: nowrap !important;
-      white-space: nowrap !important;
-      gap: 5px !important;
-      padding: 6px 2px 2px !important;
-      font-size: 8.5px !important;
-      overflow-x: auto !important;
-      scrollbar-width: none !important;
-    }
-    #sfFlowExRow::-webkit-scrollbar { display: none; }
-    #sfFlowExRow button, #sfFlowExRow span {
-      font-size: 8.5px !important;
-      white-space: nowrap !important;
-      flex-shrink: 0 !important;
-    }
-  }
-</style>
 <script id="sfForceTinyNote">
   (function () {
     function applyNoteStyle() {
@@ -1728,47 +1709,75 @@ if (params.get("open") === "1") openFormModal();
     window.addEventListener("load", applyNoteStyle);
   })();
 </script>
-<style id="sfMobileEngineOneLine">
+<style id="sfProportionalMobileCss">
   @media (max-width: 640px) {
-    .sf-mobile-flow .sf-eng-cell {
-      flex: 1.85 1 0 !important;
-      padding: 4px 3px !important;
+    html, body {
+      overflow-x: hidden !important;
     }
-    .sf-mobile-flow .sf-eng-sub {
-      font-size: 7.5px !important;
-      line-height: 1.25 !important;
+    .sf-scale-holder {
+      width: 100% !important;
+      overflow: hidden !important;
+      display: flex !important;
+      justify-content: center !important;
+    }
+    .sf-mobile-flow.sf-proportional-box {
+      width: 700px !important;
+      min-width: 700px !important;
+      max-width: 700px !important;
+      transform-origin: top center !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      box-sizing: border-box !important;
+      margin: 0 auto !important;
+    }
+    .sf-mobile-flow.sf-proportional-box > div:not(#sfFlowExRow),
+    .sf-mobile-flow.sf-proportional-box > span {
+      flex: initial !important;
+      font-size: initial !important;
+      padding: initial !important;
       white-space: nowrap !important;
-      letter-spacing: -0.01em !important;
-      display: block !important;
     }
-    .sf-mobile-flow .sf-side-cell {
-      flex: 0.85 1 0 !important;
-      font-size: 8px !important;
-      padding: 4px 2px !important;
+    .sf-mobile-flow.sf-proportional-box #sfFlowExRow {
+      flex: 0 0 100% !important;
+      width: 100% !important;
+      font-size: 11.5px !important;
+      gap: 10px !important;
+      white-space: nowrap !important;
+    }
+    .sf-mobile-flow.sf-proportional-box #sfFlowExRow button,
+    .sf-mobile-flow.sf-proportional-box #sfFlowExRow span {
+      font-size: 11.5px !important;
     }
   }
 </style>
-<script id="sfMobileEngineTag">
+<script id="sfProportionalMobileJs">
   (function () {
-    function tagEngine() {
-      var sub = Array.from(document.querySelectorAll("div, span, p")).find(function (el) {
-        return el.children.length === 0 && /Roles\s*[·•]\s*Failure checks/i.test(el.textContent || "");
-      });
-      if (!sub) return;
-      sub.classList.add("sf-eng-sub");
-      var engCell = sub.parentElement;
-      if (engCell && engCell.parentElement) {
-        engCell.classList.add("sf-eng-cell");
-        Array.from(engCell.parentElement.children).forEach(function (ch) {
-          if (ch !== engCell && ch.id !== "sfFlowExRow" && (ch.textContent || "").trim().length > 2) {
-            ch.classList.add("sf-side-cell");
-          }
-        });
+    function scaleFlowCard() {
+      var row = document.getElementById("sfFlowExRow");
+      var box = row && row.parentElement;
+      if (!box) return;
+      var holder = box.parentElement;
+      if (!holder || !holder.classList.contains("sf-scale-holder")) {
+        holder = document.createElement("div");
+        holder.className = "sf-scale-holder";
+        box.parentNode.insertBefore(holder, box);
+        holder.appendChild(box);
+      }
+      box.classList.add("sf-mobile-flow", "sf-proportional-box");
+      if (window.innerWidth <= 640) {
+        var avail = Math.max(280, window.innerWidth - 20);
+        var ratio = Math.min(1, avail / 700);
+        box.style.transform = "scale(" + ratio.toFixed(4) + ")";
+        holder.style.height = Math.ceil(box.offsetHeight * ratio + 6) + "px";
+      } else {
+        box.style.transform = "";
+        holder.style.height = "";
       }
     }
-    tagEngine();
-    document.addEventListener("DOMContentLoaded", tagEngine);
-    window.addEventListener("load", tagEngine);
+    scaleFlowCard();
+    document.addEventListener("DOMContentLoaded", scaleFlowCard);
+    window.addEventListener("load", scaleFlowCard);
+    window.addEventListener("resize", scaleFlowCard);
   })();
 </script>
 </body> 
