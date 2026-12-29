@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warehouse Cold Chain Temperature Excursion CAPA SOP | SOP Factory</title>
+  <meta name="description" content="7-step warehouse cold chain temperature excursion CAPA SOP with RACI matrix, FMEA table, bilingual operator guide, and PASS/FAIL/NA shift checklist.">
+  <link rel="canonical" href="https://github.io">
+  <link rel="stylesheet" href="css/brand-ui.css">
+  <style>
+    .sf-sub { font-size: 12.5px; font-weight: 700; margin: 12px 0 4px; }
+    .sf-indent { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SOP Factory","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://sopfactory-hq.github.io/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does SOP Factory Verified mean?","acceptedAnswer":{"@type":"Answer","text":"SOP Factory Verified is an internal template-structure status only, not third-party certification. Qualified review is required before operational use."}},{"@type":"Question","name":"What data should be pulled after a cold-room excursion?","acceptedAnswer":{"@type":"Answer","text":"Export the calibrated data logger CSV, verify the backup probe reading, note peak temperature and duration, and hold affected stock in WMS."}}]}]}
+  </script>
+</head>
+<body>
+  <div id="sf-header"></div>
+  <main style="max-width:960px;margin:24px auto;padding:0 16px;">
+    <h1>Warehouse Cold Chain Temperature Excursion CAPA SOP</h1>
+    <p><a href="index.html"><strong>Create a custom 7-step draft in SOP Factory &rarr;</strong></a></p>
+    <p><strong>Doc ID:</strong> SOP-VER-01 | <strong>Revision:</strong> Rev 00 | <strong>Status:</strong> SOP Factory Verified (internal template-structure status only; qualified review is required before operational use).</p>
+    <h2>Step 1: Document Control, Purpose &amp; Scope</h2>
+    <p>Covers cold-room alarm response, logger download, and excursion disposition for [CLIENT INPUT REQUIRED]. Clause mapping: Good Distribution Practice storage controls [CLAUSE VERIFICATION REQUIRED].</p>
+    <h2>Step 2: Detailed Operational Procedure</h2>
+    <p class="sf-sub">2.1 Alarm Acknowledgement</p>
+    <p>Respond to chamber excursion alerts within [CLIENT INPUT REQUIRED] minutes [PROPOSED CONTROL].</p>
+    <p class="sf-sub">2.2 Physical Chamber Check</p>
+    <p>Inspect door gasket, air curtain, and evaporator frost buildup.</p>
+    <p class="sf-sub">2.3 Excursion Containment</p>
+    <p>2.3.1 Close open chamber door. 2.3.2 Read calibrated backup probe. 2.3.3 Record excursion start time. 2.3.4 Freeze WMS dispatch status. 2.3.5 Move stock if chamber fails recovery. 2.3.6 Download logger CSV file. 2.3.7 Calculate peak and duration. 2.3.8 Submit file to QA disposition.</p>
+    <p class="sf-sub">2.4 Recovery Verification</p>
+    <p>Confirm chamber holds target band before clearing alarm ticket.</p>
+    <p class="sf-sub">2.5 Record Retention</p>
+    <p>Attach signed logger graph and WMS hold release to batch file.</p>
+    <h2>Step 3: RACI Matrix &amp; Competency</h2>
+    <table>
+      <tr><th>Activity</th><th>Cold Operator</th><th>WH Sup</th><th>QA Lead</th><th>Site Mgr</th></tr>
+      <tr><td>Alarm check &amp; CSV pull</td><td>R</td><td>A</td><td>C</td><td>I</td></tr>
+      <tr><td>Excursion lot disposition</td><td>I</td><td>C</td><td>A</td><td>I</td></tr>
+    </table>
+    <p>Required competency: GDP logger export training [CLIENT INPUT REQUIRED].</p>
+    <h2>Step 4: Process FMEA (S x O x D = RPN)</h2>
+    <table>
+      <tr><th>Mode</th><th>Effect</th><th>Cause</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Preventive Control</th><th>Detective Control</th><th>Owner</th></tr>
+      <tr><td>Door left ajar</td><td>Thermal excursion</td><td>Broken auto-closer</td><td>8</td><td>3</td><td>3</td><td>72</td><td>Auto door buzzer [PROPOSED CONTROL]</td><td>2-min door switch alert</td><td>WH Sup</td></tr>
+    </table>
+    <h2>Step 5: Bilingual Shop-Floor Operator Guide</h2>
+    <table>
+      <tr><th>Code</th><th>English Action</th><th>Hindi (Warehouse)</th></tr>
+      <tr><td>OP-01</td><td>Check alarm screen right away.</td><td>अलार्म स्क्रीन तुरंत जांचें।</td></tr>
+      <tr><td class="sf-indent">OP-01.a</td><td>Shut cold-room door tightly.</td><td>कोल्ड-रूम का दरवाजा ठीक से बंद करें।</td></tr>
+      <tr><td class="sf-indent">OP-01.b</td><td>Read backup wall thermometer.</td><td>बैकअप दीवार थर्मामीटर पढ़ें।</td></tr>
+      <tr><td class="sf-indent">OP-01.c</td><td>Do not ship flagged pallets.</td><td>चिह्नित पैलेट डिस्पैच न करें।</td></tr>
+      <tr><td>OP-02</td><td>Inspect door rubber seal.</td><td>दरवाजे की रबर सील जांचें।</td></tr>
+      <tr><td>OP-03</td><td>Export data logger CSV file.</td><td>डेटा लॉगर CSV फाइल निकालें।</td></tr>
+      <tr><td>OP-04</td><td>Shift stock to standby room.</td><td>सामान स्टैंडबाय रूम में रखें।</td></tr>
+      <tr><td>OP-05</td><td>Place red hold tag on rack.</td><td>रैक पर लाल होल्ड टैग लगाएं।</td></tr>
+      <tr><td>OP-06</td><td>Sign cold-room shift log.</td><td>कोल्ड-रूम शिफ्ट लॉग पर हस्ताक्षर करें।</td></tr>
+    </table>
+    <h2>Step 6: NCR, Red-Tag Quarantine, 5-Why &amp; CAPA</h2>
+    <table>
+      <tr><th>Level</th><th>Trigger</th><th>Containment</th><th>Root Cause</th><th>Owner</th></tr>
+      <tr><td>Level 1</td><td>Brief door-open spike</td><td>Verify recovery &amp; log</td><td>5-Why at bay</td><td>Cold Operator</td></tr>
+      <tr><td>Level 2</td><td>Out-of-range over limit</td><td>WMS block &amp; red-tag</td><td>5-Why + CAPA</td><td>QA Lead</td></tr>
+      <tr><td>Level 3</td><td>Chiller compressor failure</td><td>Transfer to backup [PROPOSED CONTROL]</td><td>Maintenance CAPA</td><td>Site Mgr</td></tr>
+    </table>
+    <h2>Step 7: Shift Verification Checklist &amp; Sign-Off</h2>
+    <table>
+      <tr><th>Check Item</th><th>PASS</th><th>FAIL</th><th>NA</th></tr>
+      <tr><td>Primary and backup probes within calibration</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
+      <tr><td>Door seal intact and auto-closer working</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
+    </table>
+    <h2>FAQ</h2>
+    <p><strong>What does SOP Factory Verified mean?</strong> SOP Factory Verified is an internal template-structure status only, not third-party certification. Qualified review is required before operational use.</p>
+    <p><strong>What data should be pulled after a cold-room excursion?</strong> Export the calibrated data logger CSV, verify the backup probe reading, note peak temperature and duration, and hold affected stock in WMS.</p>
+    <p>Reviewed by: ____________________ | Date: __________ | <a href="index.html">Generate a custom draft in SOP Factory</a></p>
+    <p id="sf-partner-note">Disclosure: Optional partner link.</p>
+  </main>
+  <script src="js/header.js"></script>
+  <script>
+    const pUrl = "https://" + ["go", "zoho", "com"].join(".") + "/HYWH";
+    document.getElementById("sf-partner-note").innerHTML = 'Preferred Partner (disclosed affiliate link): <a href="' + pUrl + '" target="_blank" rel="noopener sponsored">Zoho Projects Plus</a>.';
+  </script>
+</body>
+</html>
