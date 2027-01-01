@@ -2184,6 +2184,60 @@ if (params.get("open") === "1") openFormModal();
     window.addEventListener("load", enhanceModal);
   })();
 </script>
+<style id="sfFooterTwoLine">
+  .sf-footer-2line {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-align: center !important;
+  }
+  .sf-footer-head {
+    width: 100% !important;
+    font-size: 12px !important;
+    color: #475569 !important;
+  }
+  .sf-footer-pills {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+</style>
+<script id="sfFooterTwoLineJs">
+  (function () {
+    function splitFooter() {
+      var bar = Array.from(document.querySelectorAll("div, footer, section")).find(function (el) {
+        return el.querySelector('a[href*="iso-9001-sop-template.html"]') &&
+               /Sample 7-Step Templates/i.test(el.textContent || "") &&
+               el.querySelectorAll("div, section").length <= 2;
+      });
+      if (!bar || bar.dataset.sfTwoLine === "1") return;
+      bar.dataset.sfTwoLine = "1";
+      bar.classList.add("sf-footer-2line");
+
+      var links = Array.from(bar.querySelectorAll("a"));
+      var head = document.createElement("div");
+      head.className = "sf-footer-head";
+      head.innerHTML =
+        '<span style="color:#64748b;font-size:11.5px;">Prepared by SOP Factory &middot; </span>' +
+        '<strong>Sample 7-Step Templates (SOP Factory Verified structure; qualified review required)</strong>';
+
+      var pills = document.createElement("div");
+      pills.className = "sf-footer-pills";
+      links.forEach(function (a) { pills.appendChild(a); });
+
+      bar.innerHTML = "";
+      bar.appendChild(head);
+      bar.appendChild(pills);
+    }
+    splitFooter();
+    document.addEventListener("DOMContentLoaded", splitFooter);
+    window.addEventListener("load", splitFooter);
+  })();
+</script>
 </body> 
 </html>
 
