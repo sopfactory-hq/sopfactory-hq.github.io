@@ -2009,9 +2009,31 @@ if (params.get("open") === "1") openFormModal();
       }
     };
 
-    var pendingExample = null;
+    if (/[?&]open=1/.test(window.location.search)) {
+      setTimeout(function () {
+        var cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState(null, "", cleanUrl);
+      }, 300);
+    }
+
     var appliedFlags = { industry: false, std: false };
-    var wasExampleSession = false;
+
+    function getActiveExample() {
+      try {
+        var key = sessionStorage.getItem("sfActiveExample");
+        return key && EXAMPLES[key] ? EXAMPLES[key] : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setActiveExample(key) {
+      appliedFlags = { industry: false, std: false };
+      try {
+        if (key) sessionStorage.setItem("sfActiveExample", key);
+        else sessionStorage.removeItem("sfActiveExample");
+      } catch (e) {}
+    }
 
     function setInputVal(el, val) {
       if (!el) return;
@@ -2027,15 +2049,14 @@ if (params.get("open") === "1") openFormModal();
     }
 
     function clearWizardInputs() {
-      pendingExample = null;
-      appliedFlags = { industry: false, std: false };
+      var hadExample = Boolean(getActiveExample());
+      setActiveExample(null);
       document.querySelectorAll('input[type="text"], input:not([type]), textarea').forEach(function (el) {
         if (el.id === "sfRevNotes" || el.closest("#sfRevStepPicker")) return;
-        if (/^\[Example\]/i.test(el.value || "") || wasExampleSession) {
+        if (hadExample || /^\[Example\]/i.test(el.value || "")) {
           setInputVal(el, "");
         }
       });
-      wasExampleSession = false;
     }
 
     function clickOptionByText(regex) {
@@ -2057,8 +2078,12 @@ if (params.get("open") === "1") openFormModal();
 
     function applyExampleFields(ex) {
       if (!ex) return;
-      var orgEl = document.querySelector('input[id*="company" i], input[name*="company" i], input[placeholder*="company" i], input[placeholder*="organisation" i], input[placeholder*="organization" i]');
-      var deptEl = document.querySelector('input[id*="dept" i], input[name*="dept" i], input[placeholder*="department" i], input[placeholder*="unit" i], input[placeholder*="site" i]');
+      var orgEl = document.querySelector(
+        'input[placeholder*="PureHarvest" i], input[id*="company" i], input[name*="company" i], input[placeholder*="company" i], input[placeholder*="organisation" i], input[placeholder*="organization" i]'
+      );
+      var deptEl = document.querySelector(
+        'input[id*="dept" i], input[name*="dept" i], input[placeholder*="department" i], input[placeholder*="unit" i], input[placeholder*="site" i]'
+      );
       if (orgEl && orgEl.offsetParent !== null && orgEl.value !== ex.org) setInputVal(orgEl, ex.org);
       if (deptEl && deptEl.offsetParent !== null && deptEl.value !== ex.dept) setInputVal(deptEl, ex.dept);
 
@@ -2069,10 +2094,14 @@ if (params.get("open") === "1") openFormModal();
         appliedFlags.std = true;
       }
 
-      var sysEl = document.querySelector('input[placeholder*="Probe Thermometer" i], input[placeholder*="SAP ERP" i], input[id*="system" i], input[id*="machine" i], input[name*="system" i]');
+      var sysEl = document.querySelector(
+        'input[placeholder*="Probe Thermometer" i], input[placeholder*="SAP ERP" i], input[id*="system" i], input[id*="machine" i], input[name*="system" i]'
+      );
       if (sysEl && sysEl.offsetParent !== null && sysEl.value !== ex.systems) setInputVal(sysEl, ex.systems);
 
-      var flowEl = document.querySelector('textarea[id*="bottleneck" i], textarea[name*="bottleneck" i], textarea[placeholder*="workflow" i], textarea[placeholder*="process" i], textarea');
+      var flowEl = document.querySelector(
+        'textarea[id*="bottleneck" i], textarea[name*="bottleneck" i], textarea[placeholder*="workflow" i], textarea[placeholder*="process" i], textarea'
+      );
       if (flowEl && flowEl.offsetParent !== null && flowEl.value !== ex.flow) setInputVal(flowEl, ex.flow);
     }
 
@@ -2096,8 +2125,9 @@ if (params.get("open") === "1") openFormModal();
           old.classList.remove("sf-wiz-fixed-bar");
         });
       }
-      if (pendingExample) {
-        applyExampleFields(pendingExample);
+      var activeEx = getActiveExample();
+      if (activeEx) {
+        applyExampleFields(activeEx);
       }
     }
 
@@ -2129,11 +2159,9 @@ if (params.get("open") === "1") openFormModal();
       var chip = t && t.closest ? t.closest(".sf-qs-chip, #sfFlowExRow button") : null;
       if (chip) {
         var label = (chip.textContent || "").trim();
-        appliedFlags = { industry: false, std: false };
-        wasExampleSession = true;
-        if (/ISO 9001/i.test(label)) pendingExample = EXAMPLES["ISO 9001"];
-        else if (/FSSAI/i.test(label)) pendingExample = EXAMPLES["FSSAI"];
-        else if (/NABH/i.test(label)) pendingExample = EXAMPLES["NABH"];
+        if (/ISO 9001/i.test(label)) setActiveExample("ISO 9001");
+        else if (/FSSAI/i.test(label)) setActiveExample("FSSAI");
+        else if (/NABH/i.test(label)) setActiveExample("NABH");
         setTimeout(enhanceModal, 140);
         setTimeout(enhanceModal, 420);
         return;
