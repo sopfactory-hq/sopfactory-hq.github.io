@@ -2136,7 +2136,7 @@ if (params.get("open") === "1") openFormModal();
       if (t && t.nodeType === 1) {
         var closeBtn = t.closest("button, [aria-label*='close' i]");
         var closeTxt = closeBtn ? (closeBtn.textContent || "").trim() : (t.textContent || "").trim();
-        if (/^(×|✕|✖|X|Close)$/i.test(closeTxt) || (closeBtn && /close/i.test(closeBtn.getAttribute("aria-label") || ""))) {
+        if (e.isTrusted && (/^(×|✕|✖|X|Close)$/i.test(closeTxt) || (closeBtn && /close/i.test(closeBtn.getAttribute("aria-label") || "")))) {
           setTimeout(clearWizardInputs, 20);
           return;
         }
@@ -2168,7 +2168,7 @@ if (params.get("open") === "1") openFormModal();
       }
 
       var trigger = t && t.closest ? t.closest("a, button") : null;
-      if (trigger && /^(Create Your SOP Blueprint|New SOP Blueprint)$/i.test((trigger.textContent || "").trim())) {
+      if (e.isTrusted && trigger && /^(Create Your SOP Blueprint|New SOP Blueprint)$/i.test((trigger.textContent || "").trim())) {
         clearWizardInputs();
         setTimeout(clearWizardInputs, 120);
         return;
