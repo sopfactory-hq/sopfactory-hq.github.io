@@ -1936,149 +1936,6 @@ if (params.get("open") === "1") openFormModal();
     padding-bottom: 76px !important;
   }
 </style>
-<script id="sfWizardUxFixJs">
-  (function () {
-    var EXAMPLES = {
-      "ISO 9001": {
-        org: "[Example] Precision Machining Unit - Line 2",
-        dept: "Production & Quality Assurance",
-        industryMatch: /^Manufacturing$/i,
-        cardMatch: /ISO 9001 QMS/i,
-        systems: "CNC Turning Center, Digital Vernier Caliper, SAP ERP, Calibration Sticker Log",
-        flow: "Controlled production run, first-piece approval, gauge calibration check, and nonconforming lot hold"
-      },
-      "FSSAI": {
-        org: "[Example] FreshPack Foods Plant - Bay 1",
-        dept: "Food Safety & Line Operations",
-        industryMatch: /^Food\s*&\s*Beverage$/i,
-        cardMatch: /FSSAI\s*&\s*HACCP/i,
-        systems: "Digital Probe Thermometer, ATP Swab Meter, CIP Wash Station, Batch Label Printer",
-        flow: "Chilled receiving probe check, allergen line changeover, wash and rinse, and pre-run ATP swab"
-      },
-      "NABH": {
-        org: "[Example] City Care Hospital - CSSD",
-        dept: "Central Sterile Supply Department",
-        industryMatch: /^Healthcare$/i,
-        cardMatch: /NABH\s*&\s*GDP/i,
-        systems: "Steam Autoclave, Washer-Disinfector, Class 5 Chemical Integrator, Biological Indicator Incubator",
-        flow: "Soiled instrument wash, Bowie-Dick test, Class 5 integrator pack, biological indicator check, and sterile release"
-      }
-    };
-
-    var pendingExample = null;
-    var appliedFlags = { industry: false, std: false };
-
-    function setInputVal(el, val) {
-      if (!el || !val) return;
-      var proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      var setter = Object.getOwnPropertyDescriptor(proto, "value");
-      if (setter && setter.set) {
-        setter.set.call(el, val);
-      } else {
-        el.value = val;
-      }
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-
-    function clickOptionCard(regex) {
-      var target = Array.from(document.querySelectorAll("button, label, div")).find(function (el) {
-        if (el.offsetParent === null) return false;
-        var t = (el.textContent || "").trim();
-        return regex.test(t) && el.querySelectorAll("button, input, textarea").length === 0;
-      });
-      if (target) {
-        target.click();
-        return true;
-      }
-      return false;
-    }
-
-    function applyExampleFields(ex) {
-      if (!ex) return;
-      var orgEl = document.querySelector('input[id*="company" i], input[name*="company" i], input[placeholder*="company" i], input[placeholder*="organisation" i], input[placeholder*="organization" i]');
-      var deptEl = document.querySelector('input[id*="dept" i], input[name*="dept" i], input[placeholder*="department" i], input[placeholder*="unit" i], input[placeholder*="site" i]');
-      if (orgEl && orgEl.offsetParent !== null) setInputVal(orgEl, ex.org);
-      if (deptEl && deptEl.offsetParent !== null) setInputVal(deptEl, ex.dept);
-
-      if (!appliedFlags.industry && clickOptionCard(ex.industryMatch)) {
-        appliedFlags.industry = true;
-      }
-      if (!appliedFlags.std && clickOptionCard(ex.cardMatch)) {
-        appliedFlags.std = true;
-      }
-
-      var sysEl = document.querySelector('input[placeholder*="Probe Thermometer" i], input[placeholder*="SAP ERP" i], input[id*="system" i], input[id*="machine" i], input[name*="system" i]');
-      if (sysEl && sysEl.offsetParent !== null) setInputVal(sysEl, ex.systems);
-
-      var flowEl = document.querySelector('textarea[id*="bottleneck" i], textarea[name*="bottleneck" i], textarea[placeholder*="workflow" i], textarea[placeholder*="process" i], textarea');
-      if (flowEl && flowEl.offsetParent !== null) setInputVal(flowEl, ex.flow);
-    }
-
-    function enhanceModal() {
-      var actionBtn = Array.from(document.querySelectorAll("button")).find(function (b) {
-        var t = (b.textContent || "").trim();
-        return /^(Continue|Next|Generate(\s+New)?\s+SOP)/i.test(t) && b.offsetParent !== null;
-      });
-      if (actionBtn) {
-        var bar = actionBtn.parentElement;
-        if (bar && !bar.classList.contains("sf-wiz-fixed-bar")) {
-          document.querySelectorAll(".sf-wiz-fixed-bar").forEach(function (old) {
-            old.classList.remove("sf-wiz-fixed-bar");
-          });
-          bar.classList.add("sf-wiz-fixed-bar");
-        }
-        var modal = actionBtn.closest('[role="dialog"], .modal, div[style*="overflow"]');
-        if (modal) modal.classList.add("sf-wiz-compact-modal");
-      } else {
-        document.querySelectorAll(".sf-wiz-fixed-bar").forEach(function (old) {
-          old.classList.remove("sf-wiz-fixed-bar");
-        });
-      }
-      if (pendingExample) {
-        applyExampleFields(pendingExample);
-      }
-    }
-
-    document.addEventListener("click", function (e) {
-      var t = e.target;
-      if (t && t.nodeType === 1) {
-        var style = window.getComputedStyle(t);
-        var isFullBackdrop =
-          (style.position === "fixed" || style.position === "absolute") &&
-          t.getBoundingClientRect().width >= window.innerWidth * 0.9 &&
-          t.getBoundingClientRect().height >= window.innerHeight * 0.9 &&
-          t.children.length >= 1 &&
-          !/^(×|X|Close)$/i.test((t.textContent || "").trim());
-        if (isFullBackdrop) {
-          e.stopPropagation();
-          e.stopImmediatePropagation();
-          e.preventDefault();
-          return;
-        }
-      }
-
-      var chip = t && t.closest ? t.closest(".sf-qs-chip, #sfFlowExRow button") : null;
-      if (chip) {
-        var label = (chip.textContent || "").trim();
-        appliedFlags = { industry: false, std: false };
-        if (/ISO 9001/i.test(label)) pendingExample = EXAMPLES["ISO 9001"];
-        else if (/FSSAI/i.test(label)) pendingExample = EXAMPLES["FSSAI"];
-        else if (/NABH/i.test(label)) pendingExample = EXAMPLES["NABH"];
-        setTimeout(enhanceModal, 140);
-        setTimeout(enhanceModal, 420);
-      }
-
-      if (t && t.closest && t.closest("button") && /Continue|Next|Back/i.test(t.closest("button").textContent || "")) {
-        setTimeout(enhanceModal, 140);
-      }
-    }, true);
-
-    var obs = new MutationObserver(enhanceModal);
-    obs.observe(document.body, { childList: true, subtree: true });
-    window.addEventListener("load", enhanceModal);
-  })();
-</script>
 <style id="sfPrettyFooter">
   #sfLiveSampleStrip,
   footer,
@@ -2123,6 +1980,182 @@ if (params.get("open") === "1") openFormModal();
     color: #ffffff !important;
   }
 </style>
+<script id="sfWizardUxFixJs">
+  (function () {
+    var EXAMPLES = {
+      "ISO 9001": {
+        org: "[Example] Precision Machining Unit - Line 2",
+        dept: "Production & Quality Assurance",
+        industryMatch: /Manufacturing/i,
+        cardMatch: /ISO 9001 QMS/i,
+        systems: "CNC Turning Center, Digital Vernier Caliper, SAP ERP, Calibration Sticker Log",
+        flow: "Controlled production run, first-piece approval, gauge calibration check, and nonconforming lot hold"
+      },
+      "FSSAI": {
+        org: "[Example] FreshPack Foods Plant - Bay 1",
+        dept: "Food Safety & Line Operations",
+        industryMatch: /Food\s*&\s*Beverage/i,
+        cardMatch: /FSSAI\s*&\s*HACCP/i,
+        systems: "Digital Probe Thermometer, ATP Swab Meter, CIP Wash Station, Batch Label Printer",
+        flow: "Chilled receiving probe check, allergen line changeover, wash and rinse, and pre-run ATP swab"
+      },
+      "NABH": {
+        org: "[Example] City Care Hospital - CSSD",
+        dept: "Central Sterile Supply Department",
+        industryMatch: /Healthcare/i,
+        cardMatch: /NABH\s*&\s*GDP/i,
+        systems: "Steam Autoclave, Washer-Disinfector, Class 5 Chemical Integrator, Biological Indicator Incubator",
+        flow: "Soiled instrument wash, Bowie-Dick test, Class 5 integrator pack, biological indicator check, and sterile release"
+      }
+    };
+
+    var pendingExample = null;
+    var appliedFlags = { industry: false, std: false };
+    var wasExampleSession = false;
+
+    function setInputVal(el, val) {
+      if (!el) return;
+      var proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      var setter = Object.getOwnPropertyDescriptor(proto, "value");
+      if (setter && setter.set) {
+        setter.set.call(el, val);
+      } else {
+        el.value = val;
+      }
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    function clearWizardInputs() {
+      pendingExample = null;
+      appliedFlags = { industry: false, std: false };
+      document.querySelectorAll('input[type="text"], input:not([type]), textarea').forEach(function (el) {
+        if (el.id === "sfRevNotes" || el.closest("#sfRevStepPicker")) return;
+        if (/^\[Example\]/i.test(el.value || "") || wasExampleSession) {
+          setInputVal(el, "");
+        }
+      });
+      wasExampleSession = false;
+    }
+
+    function clickOptionByText(regex) {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        var txt = (node.nodeValue || "").trim();
+        if (!txt || txt.length > 40 || !regex.test(txt)) continue;
+        var el = node.parentElement;
+        if (!el || el.offsetParent === null) continue;
+        var card = el.closest("button, label, [role='button'], [role='radio']") || el.parentElement || el;
+        if (card && card.offsetParent !== null) {
+          card.click();
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function applyExampleFields(ex) {
+      if (!ex) return;
+      var orgEl = document.querySelector('input[id*="company" i], input[name*="company" i], input[placeholder*="company" i], input[placeholder*="organisation" i], input[placeholder*="organization" i]');
+      var deptEl = document.querySelector('input[id*="dept" i], input[name*="dept" i], input[placeholder*="department" i], input[placeholder*="unit" i], input[placeholder*="site" i]');
+      if (orgEl && orgEl.offsetParent !== null && orgEl.value !== ex.org) setInputVal(orgEl, ex.org);
+      if (deptEl && deptEl.offsetParent !== null && deptEl.value !== ex.dept) setInputVal(deptEl, ex.dept);
+
+      if (!appliedFlags.industry && clickOptionByText(ex.industryMatch)) {
+        appliedFlags.industry = true;
+      }
+      if (!appliedFlags.std && clickOptionByText(ex.cardMatch)) {
+        appliedFlags.std = true;
+      }
+
+      var sysEl = document.querySelector('input[placeholder*="Probe Thermometer" i], input[placeholder*="SAP ERP" i], input[id*="system" i], input[id*="machine" i], input[name*="system" i]');
+      if (sysEl && sysEl.offsetParent !== null && sysEl.value !== ex.systems) setInputVal(sysEl, ex.systems);
+
+      var flowEl = document.querySelector('textarea[id*="bottleneck" i], textarea[name*="bottleneck" i], textarea[placeholder*="workflow" i], textarea[placeholder*="process" i], textarea');
+      if (flowEl && flowEl.offsetParent !== null && flowEl.value !== ex.flow) setInputVal(flowEl, ex.flow);
+    }
+
+    function enhanceModal() {
+      var actionBtn = Array.from(document.querySelectorAll("button")).find(function (b) {
+        var t = (b.textContent || "").trim();
+        return /^(Continue|Next|Generate(\s+New)?\s+SOP)/i.test(t) && b.offsetParent !== null;
+      });
+      if (actionBtn) {
+        var bar = actionBtn.parentElement;
+        if (bar && !bar.classList.contains("sf-wiz-fixed-bar")) {
+          document.querySelectorAll(".sf-wiz-fixed-bar").forEach(function (old) {
+            old.classList.remove("sf-wiz-fixed-bar");
+          });
+          bar.classList.add("sf-wiz-fixed-bar");
+        }
+        var modal = actionBtn.closest('[role="dialog"], .modal, div[style*="overflow"]');
+        if (modal) modal.classList.add("sf-wiz-compact-modal");
+      } else {
+        document.querySelectorAll(".sf-wiz-fixed-bar").forEach(function (old) {
+          old.classList.remove("sf-wiz-fixed-bar");
+        });
+      }
+      if (pendingExample) {
+        applyExampleFields(pendingExample);
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.nodeType === 1) {
+        var closeBtn = t.closest("button, [aria-label*='close' i]");
+        var closeTxt = closeBtn ? (closeBtn.textContent || "").trim() : (t.textContent || "").trim();
+        if (/^(×|✕|✖|X|Close)$/i.test(closeTxt) || (closeBtn && /close/i.test(closeBtn.getAttribute("aria-label") || ""))) {
+          setTimeout(clearWizardInputs, 20);
+          return;
+        }
+
+        var style = window.getComputedStyle(t);
+        var isFullBackdrop =
+          (style.position === "fixed" || style.position === "absolute") &&
+          t.getBoundingClientRect().width >= window.innerWidth * 0.9 &&
+          t.getBoundingClientRect().height >= window.innerHeight * 0.9 &&
+          t.children.length >= 1 &&
+          !/^(×|X|Close)$/i.test((t.textContent || "").trim());
+        if (isFullBackdrop) {
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          return;
+        }
+      }
+
+      var chip = t && t.closest ? t.closest(".sf-qs-chip, #sfFlowExRow button") : null;
+      if (chip) {
+        var label = (chip.textContent || "").trim();
+        appliedFlags = { industry: false, std: false };
+        wasExampleSession = true;
+        if (/ISO 9001/i.test(label)) pendingExample = EXAMPLES["ISO 9001"];
+        else if (/FSSAI/i.test(label)) pendingExample = EXAMPLES["FSSAI"];
+        else if (/NABH/i.test(label)) pendingExample = EXAMPLES["NABH"];
+        setTimeout(enhanceModal, 140);
+        setTimeout(enhanceModal, 420);
+        return;
+      }
+
+      var trigger = t && t.closest ? t.closest("a, button") : null;
+      if (trigger && /^(Create Your SOP Blueprint|New SOP Blueprint)$/i.test((trigger.textContent || "").trim())) {
+        clearWizardInputs();
+        setTimeout(clearWizardInputs, 120);
+        return;
+      }
+
+      if (trigger && /Continue|Next|Back/i.test(trigger.textContent || "")) {
+        setTimeout(enhanceModal, 140);
+      }
+    }, true);
+
+    var obs = new MutationObserver(enhanceModal);
+    obs.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("load", enhanceModal);
+  })();
+</script>
 </body> 
 </html>
 
