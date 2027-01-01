@@ -1891,6 +1891,29 @@ if (params.get("open") === "1") openFormModal();
     window.addEventListener("load", styleArrows);
   })();
 </script>
+<script id="sfInjectTargetSteps">
+  (function () {
+    var origFetch = window.fetch;
+    if (typeof origFetch !== "function") return;
+    window.fetch = function (input, init) {
+      try {
+        if (init && typeof init.body === "string" && /"revise"/i.test(init.body)) {
+          var bodyObj = JSON.parse(init.body);
+          if (bodyObj && typeof bodyObj === "object") {
+            var checked = Array.from(
+              document.querySelectorAll('input[name="sfTargetStep"]:checked')
+            ).map(function (el) { return Number(el.value); });
+            if (checked.length) {
+              bodyObj.targetSteps = checked;
+              init = Object.assign({}, init, { body: JSON.stringify(bodyObj) });
+            }
+          }
+        }
+      } catch (e) {}
+      return origFetch.call(this, input, init);
+    };
+  })();
+</script>
 </body> 
 </html>
 
