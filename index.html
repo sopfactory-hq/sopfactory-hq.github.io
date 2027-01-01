@@ -1914,6 +1914,136 @@ if (params.get("open") === "1") openFormModal();
     };
   })();
 </script>
+<style id="sfWizardUxFixCss">
+  .sf-wiz-sticky-bar {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 40 !important;
+    background: #ffffff !important;
+    border-top: 1px solid #e2e8f0 !important;
+    padding: 10px 16px !important;
+    margin-top: 8px !important;
+    box-shadow: 0 -6px 16px -12px rgba(15, 23, 42, 0.16) !important;
+  }
+  .sf-wiz-compact-modal {
+    max-height: 92vh !important;
+    overflow-y: auto !important;
+  }
+</style>
+<script id="sfWizardUxFixJs">
+  (function () {
+    var EXAMPLES = {
+      "ISO 9001": {
+        org: "Precision Machining Unit - Line 2",
+        dept: "Production & Quality Assurance",
+        cardMatch: /ISO 9001 QMS/i,
+        systems: "CNC Turning Center, Digital Vernier Caliper, SAP ERP, Calibration Sticker Log",
+        flow: "Controlled production run, first-piece approval, gauge calibration check, and nonconforming lot hold"
+      },
+      "FSSAI": {
+        org: "FreshPack Foods Plant - Bay 1",
+        dept: "Food Safety & Line Operations",
+        cardMatch: /FSSAI\s*&\s*HACCP/i,
+        systems: "Digital Probe Thermometer, ATP Swab Meter, CIP Wash Station, Batch Label Printer",
+        flow: "Chilled receiving probe check, allergen line changeover, wash and rinse, and pre-run ATP swab"
+      },
+      "NABH": {
+        org: "City Care Hospital - CSSD",
+        dept: "Central Sterile Supply Department",
+        cardMatch: /NABH\s*&\s*GDP/i,
+        systems: "Steam Autoclave, Washer-Disinfector, Class 5 Chemical Integrator, Biological Indicator Incubator",
+        flow: "Soiled instrument wash, Bowie-Dick test, Class 5 integrator pack, biological indicator check, and sterile release"
+      }
+    };
+
+    var pendingExample = null;
+
+    function setInputVal(el, val) {
+      if (!el || !val) return;
+      var proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      var setter = Object.getOwnPropertyDescriptor(proto, "value");
+      if (setter && setter.set) {
+        setter.set.call(el, val);
+      } else {
+        el.value = val;
+      }
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    function applyExampleFields(ex) {
+      if (!ex) return;
+      var orgEl = document.querySelector('input[id*="company" i], input[name*="company" i], input[placeholder*="company" i], input[placeholder*="organisation" i], input[placeholder*="organization" i]');
+      var deptEl = document.querySelector('input[id*="dept" i], input[name*="dept" i], input[placeholder*="department" i], input[placeholder*="unit" i], input[placeholder*="site" i]');
+      setInputVal(orgEl, ex.org);
+      setInputVal(deptEl, ex.dept);
+
+      var card = Array.from(document.querySelectorAll("button, label, div")).find(function (el) {
+        var t = (el.textContent || "").trim();
+        return ex.cardMatch.test(t) && t.length < 40 && el.querySelectorAll("div, button").length <= 2;
+      });
+      if (card) card.click();
+
+      var sysEl = document.querySelector('input[placeholder*="Probe Thermometer" i], input[placeholder*="SAP ERP" i], input[id*="system" i], input[id*="machine" i], input[name*="system" i]');
+      setInputVal(sysEl, ex.systems);
+
+      var flowEl = document.querySelector('textarea[id*="bottleneck" i], textarea[name*="bottleneck" i], textarea[placeholder*="workflow" i], textarea[placeholder*="process" i], textarea');
+      setInputVal(flowEl, ex.flow);
+    }
+
+    function enhanceModal() {
+      var contBtn = Array.from(document.querySelectorAll("button")).find(function (b) {
+        return /^(Continue|Next)/i.test((b.textContent || "").trim()) && b.offsetParent !== null;
+      });
+      if (contBtn) {
+        var bar = contBtn.closest("div");
+        if (bar) bar.classList.add("sf-wiz-sticky-bar");
+        var modal = contBtn.closest('[role="dialog"], .modal, div[style*="overflow"]');
+        if (modal) modal.classList.add("sf-wiz-compact-modal");
+      }
+      if (pendingExample) {
+        applyExampleFields(pendingExample);
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.nodeType === 1) {
+        var style = window.getComputedStyle(t);
+        var isFullBackdrop =
+          (style.position === "fixed" || style.position === "absolute") &&
+          t.getBoundingClientRect().width >= window.innerWidth * 0.9 &&
+          t.getBoundingClientRect().height >= window.innerHeight * 0.9 &&
+          t.children.length >= 1 &&
+          !/^(×|X|Close)$/i.test((t.textContent || "").trim());
+        if (isFullBackdrop) {
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          return;
+        }
+      }
+
+      var chip = t && t.closest ? t.closest(".sf-qs-chip, #sfFlowExRow button") : null;
+      if (chip) {
+        var label = (chip.textContent || "").trim();
+        if (/ISO 9001/i.test(label)) pendingExample = EXAMPLES["ISO 9001"];
+        else if (/FSSAI/i.test(label)) pendingExample = EXAMPLES["FSSAI"];
+        else if (/NABH/i.test(label)) pendingExample = EXAMPLES["NABH"];
+        setTimeout(enhanceModal, 140);
+        setTimeout(enhanceModal, 420);
+      }
+
+      if (t && t.closest && t.closest("button") && /Continue|Next|Back/i.test(t.closest("button").textContent || "")) {
+        setTimeout(enhanceModal, 120);
+      }
+    }, true);
+
+    var obs = new MutationObserver(enhanceModal);
+    obs.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("load", enhanceModal);
+  })();
+</script>
 </body> 
 </html>
 
