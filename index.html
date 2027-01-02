@@ -1178,7 +1178,7 @@ document.getElementById("progressStatusLabel").textContent = "All 6 Stages Valid
         const fileInput = document.getElementById("refFile");
         let attachmentObj = null;
         if (fileInput && fileInput.files && fileInput.files.length > 0) {
-          const file = fileInput.files.at(0), maxBytes = file.type.startsWith("video/") ? 12 * 1024 * 1024 : 4 * 1024 * 1024;
+          const file = fileInput.files[0], maxBytes = file.type.startsWith("video/") ? 12 * 1024 * 1024 : 4 * 1024 * 1024;
           if (file.size > maxBytes) throw new Error("Attached file exceeds size limit.");
           attachmentObj = await fileToBase64Object(file);
         }
@@ -2236,6 +2236,33 @@ if (params.get("open") === "1") openFormModal();
     splitFooter();
     document.addEventListener("DOMContentLoaded", splitFooter);
     window.addEventListener("load", splitFooter);
+  })();
+</script>
+<script id="sfFriendlyInputGuard">
+  (function () {
+    var origAlert = window.alert;
+    window.alert = function (msg) {
+      var text = String(msg || "");
+      if (/files\.at is not a function/i.test(text)) {
+        return origAlert.call(
+          window,
+          "Could not read the optional attachment on this browser. Please continue without a file or re-select it."
+        );
+      }
+      if (/Generation Paused:/i.test(text)) {
+        var scopeEl = document.querySelector(
+          'textarea[id*="bottleneck" i], textarea[name*="bottleneck" i], textarea[placeholder*="workflow" i], textarea[placeholder*="process" i], textarea'
+        );
+        var val = scopeEl ? String(scopeEl.value || "").trim() : "";
+        if (val.length < 15 || /^(abc|test|asdf|qwerty|\d+)[\s\w]{0,20}$/i.test(val)) {
+          return origAlert.call(
+            window,
+            "Please enter real process steps, checks, or equipment details in Workflow Scope (at least 15 meaningful characters) to generate your SOP."
+          );
+        }
+      }
+      return origAlert.call(window, msg);
+    };
   })();
 </script>
 </body> 
